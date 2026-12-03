@@ -1,6 +1,7 @@
 /* Community Wellbeing Hub – global stylesheet
         Contains style used by all html files
         contains global declarations of fonts and colours
+*/
 
 /* -------------------------------------------------------------------------------------
    1. Font files – Geologica Regular and Bold
@@ -295,7 +296,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);              /* space between icon and text */
+  gap: var(--space-1);   /* space between icon and text */
   min-height: var(--control-height);
   min-width: var(--target-min);
   padding: 0 var(--space-3);
@@ -312,6 +313,7 @@ a:hover {
 }
 
 .btn:hover {
+  color: var(--color-ocean);
   background-color: var(--color-pale-sky);
 }
 
@@ -350,7 +352,32 @@ a:hover {
   gap: 4px;
   min-height: var(--target-min);
   color: var(--color-white);
-  font-weight: var(--font-bold);
+}
+
+/* Message: warning icon, text and 112 stay together */
+.emergency-banner__message {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+}
+
+/* Mobile and tablet: short message, no dividers, so the banner stays short */
+.emergency-banner__long,
+.emergency-banner__divider {
+  display: none;
+}
+
+/* Desktop: full message with dividers on one row */
+@media (min-width: 1100px) {
+  .emergency-banner__long,
+  .emergency-banner__divider {
+    display: inline;
+  }
+
+  .emergency-banner__short {
+    display: none;
+  }
 }
 
 /* Focus ring turns white so it's visible on red */
@@ -404,4 +431,12 @@ a:hover {
   width: var(--icon-size);
   height: var(--icon-size);
   vertical-align: -0.2em;         /* line up with the middle of the text */
+}
+
+
+/* -------------------------------------------------------------------------------------
+   Simple text pages (privacy policy, accessibility statement) – space above and below
+*/
+.page-content {
+  padding-block: var(--space-6);
 }

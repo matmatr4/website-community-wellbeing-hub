@@ -1,0 +1,259 @@
+/* -------------------------------------------------------------------------------------
+   Header and main menu
+   Emergency banner and language bar (above the header) are in style.css.
+
+   JavaScript is only used to flip aria-expanded on the Menu button (menu.js);
+   CSS does the rest. Without JS the menu is simply always shown.
+   The Help dropdown is a native <details> element – no JS needed.
+*/
+
+/* <header> – white bar with a thin line underneath */
+.site-header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+/* Grid holding logo, menu and actions */
+.site-header__inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "logo actions"
+    "nav  nav";
+  align-items: center;
+  column-gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+
+
+/* --- Logo – links to the homepage ------------------------------------------------- */
+.logo {
+  grid-area: logo;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  font-weight: var(--font-bold);
+  line-height: 1.15;
+  color: var(--color-ocean);
+  text-decoration: none;
+}
+
+/* Logo mark (heart icon) */
+.logo__mark {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+/* Logo text on two lines: "Community / Wellbeing Hub" */
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-small);
+}
+
+/* Very narrow screens (and 400% zoom): only the mark is shown, the name is
+   still read by screen readers, so Book now and Menu always fit */
+@media (max-width: 479px) {
+  .logo__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+
+/* --- Actions – Book now + Menu button ---------------------------------------------- */
+.site-header__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+/* Slightly narrower buttons in the header so everything fits on 360px screens */
+.site-header__actions .btn {
+  padding-inline: var(--space-2);
+}
+
+/* Menu button – hidden without JS (menu is always shown instead) */
+.menu-toggle {
+  display: none;
+}
+
+.js .menu-toggle {
+  display: inline-flex;
+}
+
+/* Swap icon and label: "☰ Menu" when closed, "✕ Close" when open */
+.menu-toggle__close,
+.menu-toggle[aria-expanded="true"] .menu-toggle__open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.menu-toggle__open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+
+/* --- Main menu --------------------------------------------------------------------- */
+.main-nav {
+  grid-area: nav;
+}
+
+/* Mobile with JS: hidden until the Menu button is set to aria-expanded="true" */
+.js .main-nav {
+  display: none;
+}
+
+.js .site-header:has(.menu-toggle[aria-expanded="true"]) .main-nav {
+  display: block;
+}
+
+/* Menu list – stacked on mobile, each link a full-width row */
+.main-nav__list {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-card-border);
+}
+
+.main-nav__list > li {
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+/* Menu links and the Help button look the same */
+.main-nav a,
+.nav-dropdown__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-height);
+  padding: 0 var(--space-1);
+  font-size: var(--text-body);
+  color: var(--color-ocean);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Hover – colour change + underline, same as other links */
+.main-nav a:hover,
+.nav-dropdown__toggle:hover {
+  color: var(--color-blue-grey);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Current page – bold AND underlined (never colour alone) */
+.main-nav a[aria-current="page"] {
+  font-weight: var(--font-bold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+
+/* --- Help dropdown – <details> with FAQ, How to cancel, Emergency help ----------- */
+.nav-dropdown {
+  position: relative;
+}
+
+/* <summary> – remove the browser's default triangle, we use our own arrow */
+.nav-dropdown__toggle {
+  list-style: none;
+}
+
+.nav-dropdown__toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* Arrow points down when closed, up when open */
+.nav-dropdown__arrow {
+  margin-left: auto;
+}
+
+.nav-dropdown[open] .nav-dropdown__arrow {
+  transform: rotate(180deg);
+}
+
+/* Sub-menu – indented under Help on mobile */
+.nav-dropdown__menu {
+  margin: 0;
+  padding: 0 0 var(--space-1) var(--space-3);
+  list-style: none;
+}
+
+
+/* --- Tablet and up: menu always visible as a row under the logo ------------------- */
+@media (min-width: 768px) {
+  .js .menu-toggle {
+    display: none;
+  }
+
+  .js .main-nav {
+    display: block;
+  }
+
+  .main-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 var(--space-1);
+    margin-top: var(--space-1);
+    border-top: 0;
+  }
+
+  .main-nav__list > li {
+    border-bottom: 0;
+  }
+
+  .main-nav a,
+  .nav-dropdown__toggle {
+    min-height: var(--target-min);
+  }
+
+  .nav-dropdown__arrow {
+    margin-left: 0;
+  }
+
+  /* Sub-menu floats below Help as a small box */
+  .nav-dropdown__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    min-width: 15rem;
+    padding: var(--space-1);
+    background-color: var(--color-white);
+    border: var(--border-width) solid var(--color-ocean);
+    border-radius: var(--radius);
+  }
+}
+
+
+/* --- Desktop: logo, menu and Book now on one row --------------------------------- */
+@media (min-width: 1100px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav actions";
+  }
+
+  .main-nav__list {
+    justify-content: center;
+    margin-top: 0;
+  }
+}

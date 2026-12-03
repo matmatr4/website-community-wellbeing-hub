@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  Entry point of the website – no visible page.
+  Sends the visitor straight to the home page in their browser language:
+  Polish → pl/, Ukrainian → uk/, English or any other language → en/
+  (English is the common language for other foreign residents).
+  Without JavaScript → pl/ (Polish is the default language).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Wellbeing Hub Wrocław</title>
+  <meta name="description" content="Community Wellbeing Hub Wrocław - free local wellbeing events and support. Polski, English, українська.">
+
+  <!-- Browser tab icon -->
+  <link rel="icon" href="assets/icons/logo/logo.svg" type="image/svg+xml">
+
+  <!-- Language versions for search engines (replace with full https:// URLs once hosted) -->
+  <link rel="alternate" hreflang="pl" href="pl/">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="alternate" hreflang="uk" href="uk/">
+  <link rel="alternate" hreflang="x-default" href="./">
+
+  <!-- Redirect to the visitor's browser language -->
+  <script>
+
+    // Wrapped in a function that runs straight away, so its variables don't leak into the rest of the page
+    (function () {
+      // Languages the site has – these match the folder names pl/, uk/, en/
+      var supported = ["pl", "uk", "en"];
+
+      // The visitor's preferred languages from their browser settings, in order (e.g. ["uk-UA", "pl", "en-GB"]). Older browsers only give one language
+      var langs = navigator.languages || [navigator.language || "en"];
+
+      // Default if none of the visitor's languages are supported
+      var target = "en";
+
+      // Go through the visitor's languages in order of preference
+      for (var i = 0; i < langs.length; i++) {
+        // Keep only the first two letters, lower case: "uk-UA" → "uk"
+        var code = String(langs[i]).toLowerCase().slice(0, 2);
+
+        // First language the site supports wins – stop looking
+        if (supported.indexOf(code) !== -1) {
+          target = code;
+          break;
+        }
+      }
+
+      // On a server "pl/" opens pl/index.html by itself; when the file is opened straight from the computer (file://) the "index.html" has to be added
+      var file = window.location.protocol === "file:" ? "index.html" : "";
+
+      // Go to the chosen language. replace() keeps this page out of the browser history, so the Back button doesn't bounce the visitor here again
+      window.location.replace(target + "/" + file);
+    })();
+
+  </script>
+
+  <!-- JavaScript off: go to the default language (Polish) -->
+  <noscript><meta http-equiv="refresh" content="0; url=pl/index.html"></noscript>
+</head>
+<body>
+  <!-- Only seen for a moment, or if the redirect is blocked -->
+  <p><a href="pl/index.html" lang="pl">Polski</a> · <a href="en/index.html" lang="en">English</a> · <a href="uk/index.html" lang="uk">Українська</a></p>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* -------------------------------------------------------------------------------------
+   Footer – deep blue, on every page
+   Columns: Contact the Hub | Pages (sitemap) | Help and information | Urgent help
+   1 column on mobile, 2 on tablet, 4 on desktop.
+*/
+
+/* <footer> – white text on deep ocean blue */
+.site-footer {
+  margin-top: var(--space-8);
+  padding-block: var(--space-6) var(--space-3);
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+}
+
+/* Footer column grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .footer-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Column headings – white, card-title size */
+.site-footer h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h3);
+  color: var(--color-white);
+}
+
+/* Links – white on dark blue (about 11:1 contrast); text is already white */
+.site-footer a {
+  color: var(--color-white);
+}
+
+/* Hover – keep white (blue-grey would fail contrast here), thicker underline */
+.site-footer a:hover {
+  color: var(--color-white);
+  text-decoration-thickness: 2px;
+}
+
+/* Focus ring turns white so it's visible on dark blue */
+.site-footer :focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Link and detail lists – no bullets */
+.footer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each link – full 44px touch target */
+.footer-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+}
+
+/* Contact details: icon + text rows */
+.footer-contact {
+  font-style: normal;            /* <address> is italic by default */
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: center;           /* icon centred next to its text or link */
+  gap: 12px;
+  min-height: var(--target-min);
+  padding-block: 4px;
+}
+
+/* "Urgent help" column – white box so it stands out from the sitemap */
+.footer-urgent {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-white);
+  border-radius: var(--radius);
+}
+
+/* Bottom line – copyright, separated by a faint line */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: var(--text-small);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
