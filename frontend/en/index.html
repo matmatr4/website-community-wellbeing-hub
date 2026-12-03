@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header.css">
   <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +116,86 @@
   </header>
 
   <main id="main">
-    <!-- Homepage content goes here -->
+    <!-- Welcome – what the Hub is, with a link to the About page (F01).
+         Text on the left and the photo on the right on desktop; photo below the text on mobile -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="container welcome__inner">
+        <div class="welcome__text">
+          <!-- Short summary above the heading; the dots are hidden from screen readers -->
+          <p class="welcome__eyebrow">Free <span aria-hidden="true">·</span> Local <span aria-hidden="true">·</span> For everyone</p>
+          <h1 id="welcome-title">Support for your wellbeing, close to home</h1>
+          <p class="welcome__intro">The Community Wellbeing Hub brings people in Wrocław together. Join free events, from yoga in the park to support groups, and find local services that can help you. Everyone is welcome, in Polish, English or Ukrainian.</p>
+          <p><a href="../en/about/">Find out more about the Hub</a></p>
+        </div>
+        <div class="welcome__media">
+          <!-- Photo by cottonbro studio (Pexels, photo 9730346), cropped to 4:3 and saved as WebP.
+               The browser picks the 800px file on phones and the 1600px one on large or sharp screens -->
+          <img src="../assets/images/home-welcome-800.webp"
+               srcset="../assets/images/home-welcome-800.webp 800w, ../assets/images/home-welcome-1600.webp 1600w"
+               sizes="(min-width: 1100px) 50vw, 100vw"
+               alt="Four people potting plants together at an outdoor table, laughing and raising their gloved hands." width="1600" height="1200">
+        </div>
+      </div>
+    </section>
+
+    <!-- Four large task buttons (Design 1) – the main things people come to do -->
+    <section class="tasks" aria-labelledby="tasks-title">
+      <div class="container">
+        <h2 id="tasks-title">What do you need today?</h2>
+        <ul class="task-grid" role="list">
+          <li>
+            <a class="btn task-btn" href="../en/booking/">
+              <img class="icon" src="../assets/icons/ocean/calendar-days.svg" alt="" width="20" height="20">
+              Book an event
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../en/services/">
+              <img class="icon" src="../assets/icons/ocean/hand-holding-heart.svg" alt="" width="20" height="20">
+              Find a service
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../en/news/">
+              <img class="icon" src="../assets/icons/ocean/newspaper.svg" alt="" width="20" height="20">
+              News and stories
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../en/contact/">
+              <img class="icon" src="../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+              Contact us
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How booking works (Design 3) – what is asked and what happens next, before the form (F10) -->
+    <section class="how-booking" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How booking works</h2>
+        <!-- role="list" keeps the list announced in Safari, which drops it when bullets are removed with CSS -->
+        <ol class="card-grid steps" role="list">
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">1</span> Choose an event</h3>
+            <p>Pick the event you want to join, and tell us if you are booking for yourself or for someone else.</p>
+          </li>
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">2</span> Enter your details</h3>
+            <p>We only ask for a name, email address and phone number.</p>
+          </li>
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">3</span> Get your confirmation</h3>
+            <p>We email it to you straight away. You can download or print it.</p>
+          </li>
+        </ol>
+        <div class="how-booking__footer">
+          <p>Changed your mind? You can cancel at any time with the link in your confirmation email. <a href="../en/cancel/">How to cancel a booking</a></p>
+          <a class="btn" href="../en/events/">Browse events</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

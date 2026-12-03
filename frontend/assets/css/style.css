@@ -323,6 +323,41 @@ a:hover {
 }
 
 /* -------------------------------------------------------------------------------------
+   Cards and card grid – used for content on every page (steps, services, events, news)
+   Style guide: 1px pale border, 20px padding, same structure everywhere
+   (title, details, tags, buttons at the bottom). 1 column mobile, 2 tablet, 3 desktop.
+*/
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  padding: 20px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+}
+
+/* No extra space under the last line inside a card */
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* -------------------------------------------------------------------------------------
    9. Emergency signpost banner
    Red is reserved for emergency and errors.
 */

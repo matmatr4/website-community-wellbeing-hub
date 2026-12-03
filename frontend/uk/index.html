@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header.css">
   <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +116,86 @@
   </header>
 
   <main id="main">
-    <!-- Homepage content goes here -->
+    <!-- Welcome – what the Hub is, with a link to the About page (F01).
+         Text on the left and the photo on the right on desktop; photo below the text on mobile -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="container welcome__inner">
+        <div class="welcome__text">
+          <!-- Short summary above the heading; the dots are hidden from screen readers -->
+          <p class="welcome__eyebrow">Безкоштовно <span aria-hidden="true">·</span> Поруч <span aria-hidden="true">·</span> Для всіх</p>
+          <h1 id="welcome-title">Підтримка вашого добробуту поруч із домом</h1>
+          <p class="welcome__intro"><span lang="en">Community Wellbeing Hub</span> обʼєднує людей у Вроцлаві. Долучайтеся до безкоштовних заходів, від йоги в парку до груп підтримки, і знаходьте місцеві послуги, які можуть вам допомогти. Ми раді кожному: польською, англійською чи українською.</p>
+          <p><a href="../uk/pro-nas/">Дізнатися більше про нас</a></p>
+        </div>
+        <div class="welcome__media">
+          <!-- Photo by cottonbro studio (Pexels, photo 9730346), cropped to 4:3 and saved as WebP.
+               The browser picks the 800px file on phones and the 1600px one on large or sharp screens -->
+          <img src="../assets/images/home-welcome-800.webp"
+               srcset="../assets/images/home-welcome-800.webp 800w, ../assets/images/home-welcome-1600.webp 1600w"
+               sizes="(min-width: 1100px) 50vw, 100vw"
+               alt="Четверо людей разом садять рослини за столом надворі, сміються й піднімають руки в рукавичках." width="1600" height="1200">
+        </div>
+      </div>
+    </section>
+
+    <!-- Four large task buttons (Design 1) – the main things people come to do -->
+    <section class="tasks" aria-labelledby="tasks-title">
+      <div class="container">
+        <h2 id="tasks-title">Що вам потрібно сьогодні?</h2>
+        <ul class="task-grid" role="list">
+          <li>
+            <a class="btn task-btn" href="../uk/broniuvannia/">
+              <img class="icon" src="../assets/icons/ocean/calendar-days.svg" alt="" width="20" height="20">
+              Забронювати захід
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../uk/posluhy/">
+              <img class="icon" src="../assets/icons/ocean/hand-holding-heart.svg" alt="" width="20" height="20">
+              Знайти послугу
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../uk/novyny/">
+              <img class="icon" src="../assets/icons/ocean/newspaper.svg" alt="" width="20" height="20">
+              Новини та історії
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../uk/kontakty/">
+              <img class="icon" src="../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+              Звʼязатися з нами
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How booking works (Design 3) – what is asked and what happens next, before the form (F10) -->
+    <section class="how-booking" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">Як працює бронювання</h2>
+        <!-- role="list" keeps the list announced in Safari, which drops it when bullets are removed with CSS -->
+        <ol class="card-grid steps" role="list">
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">1</span> Оберіть захід</h3>
+            <p>Оберіть захід, до якого хочете долучитися, і вкажіть, чи бронюєте ви для себе, чи для іншої людини.</p>
+          </li>
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">2</span> Вкажіть свої дані</h3>
+            <p>Ми просимо лише імʼя, адресу електронної пошти та номер телефону.</p>
+          </li>
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">3</span> Отримайте підтвердження</h3>
+            <p>Ми одразу надішлемо його електронною поштою. Ви можете завантажити або роздрукувати його.</p>
+          </li>
+        </ol>
+        <div class="how-booking__footer">
+          <p>Плани змінилися? Скасувати бронювання можна будь-коли за посиланням у листі з підтвердженням. <a href="../uk/yak-skasuvaty-broniuvannia/">Як скасувати бронювання</a></p>
+          <a class="btn" href="../uk/zakhody/">Переглянути заходи</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

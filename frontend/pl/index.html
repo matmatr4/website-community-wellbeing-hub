@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/header.css">
   <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +116,86 @@
   </header>
 
   <main id="main">
-    <!-- Homepage content goes here -->
+    <!-- Welcome – what the Hub is, with a link to the About page (F01).
+         Text on the left and the photo on the right on desktop; photo below the text on mobile -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="container welcome__inner">
+        <div class="welcome__text">
+          <!-- Short summary above the heading; the dots are hidden from screen readers -->
+          <p class="welcome__eyebrow">Bezpłatnie <span aria-hidden="true">·</span> Lokalnie <span aria-hidden="true">·</span> Dla każdego</p>
+          <h1 id="welcome-title">Wsparcie dla Twojego dobrostanu, blisko domu</h1>
+          <p class="welcome__intro"><span lang="en">Community Wellbeing Hub</span> łączy mieszkańców Wrocławia. Dołącz do bezpłatnych wydarzeń, od jogi w parku po grupy wsparcia, i znajdź lokalne usługi, które mogą Ci pomóc. Każdy jest mile widziany, po polsku, angielsku lub ukraińsku.</p>
+          <p><a href="../pl/o-nas/">Dowiedz się więcej o nas</a></p>
+        </div>
+        <div class="welcome__media">
+          <!-- Photo by cottonbro studio (Pexels, photo 9730346), cropped to 4:3 and saved as WebP.
+               The browser picks the 800px file on phones and the 1600px one on large or sharp screens -->
+          <img src="../assets/images/home-welcome-800.webp"
+               srcset="../assets/images/home-welcome-800.webp 800w, ../assets/images/home-welcome-1600.webp 1600w"
+               sizes="(min-width: 1100px) 50vw, 100vw"
+               alt="Cztery osoby wspólnie sadzą rośliny przy stole na świeżym powietrzu, śmieją się i unoszą dłonie w rękawiczkach." width="1600" height="1200">
+        </div>
+      </div>
+    </section>
+
+    <!-- Four large task buttons (Design 1) – the main things people come to do -->
+    <section class="tasks" aria-labelledby="tasks-title">
+      <div class="container">
+        <h2 id="tasks-title">Czego dziś potrzebujesz?</h2>
+        <ul class="task-grid" role="list">
+          <li>
+            <a class="btn task-btn" href="../pl/rezerwacja/">
+              <img class="icon" src="../assets/icons/ocean/calendar-days.svg" alt="" width="20" height="20">
+              Zarezerwuj wydarzenie
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../pl/uslugi/">
+              <img class="icon" src="../assets/icons/ocean/hand-holding-heart.svg" alt="" width="20" height="20">
+              Znajdź usługę
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../pl/aktualnosci/">
+              <img class="icon" src="../assets/icons/ocean/newspaper.svg" alt="" width="20" height="20">
+              Aktualności i historie
+            </a>
+          </li>
+          <li>
+            <a class="btn task-btn" href="../pl/kontakt/">
+              <img class="icon" src="../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+              Skontaktuj się z nami
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How booking works (Design 3) – what is asked and what happens next, before the form (F10) -->
+    <section class="how-booking" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">Jak działa rezerwacja</h2>
+        <!-- role="list" keeps the list announced in Safari, which drops it when bullets are removed with CSS -->
+        <ol class="card-grid steps" role="list">
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">1</span> Wybierz wydarzenie</h3>
+            <p>Wybierz wydarzenie, na które chcesz przyjść, i zaznacz, czy rezerwujesz dla siebie, czy dla kogoś innego.</p>
+          </li>
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">2</span> Podaj swoje dane</h3>
+            <p>Prosimy tylko o imię i nazwisko, adres e-mail i numer telefonu.</p>
+          </li>
+          <li class="card step">
+            <h3 class="step__title"><span class="step__number" aria-hidden="true">3</span> Otrzymaj potwierdzenie</h3>
+            <p>Od razu wyślemy je e-mailem. Możesz je pobrać lub wydrukować.</p>
+          </li>
+        </ol>
+        <div class="how-booking__footer">
+          <p>Zmiana planów? Rezerwację możesz odwołać w każdej chwili przez link w e-mailu z potwierdzeniem. <a href="../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a></p>
+          <a class="btn" href="../pl/wydarzenia/">Przeglądaj wydarzenia</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

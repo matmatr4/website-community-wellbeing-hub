@@ -1,0 +1,165 @@
+/* -------------------------------------------------------------------------------------
+   Homepage – only loaded on the three home pages (en/, pl/, uk/)
+   Welcome (text + photo), four task buttons, "How booking works".
+   White sections with plenty of space between them; only "How booking works" has a
+   pale blue background, so two coloured sections never sit next to each other.
+*/
+
+/* Space around each section: 64px on mobile, 96px from tablet up (multiples of 8px) */
+.welcome,
+.tasks,
+.how-booking {
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .welcome,
+  .tasks,
+  .how-booking {
+    padding-block: calc(var(--space-8) * 1.5);
+  }
+}
+
+
+/* --- Welcome ---------------------------------------------------------------------- */
+/* More space above the welcome (below the header), less below it:
+   80px / 48px on mobile, 112px / 64px from tablet up */
+.welcome {
+  padding-top: calc(var(--space-5) * 2);
+  padding-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .welcome {
+    padding-top: calc(var(--space-8) * 1.75);
+    padding-bottom: var(--space-8);
+  }
+}
+
+/* Mobile: text, then photo underneath. Desktop: text left, photo right */
+.welcome__inner {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 1100px) {
+  .welcome__inner {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* Short summary above the heading – small bold capitals */
+.welcome__eyebrow {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Introduction a step larger than body text, so it reads as the lead paragraph */
+.welcome__intro {
+  max-width: 34em;
+  font-size: var(--text-h3);
+  line-height: var(--line-height-body);
+}
+
+/* Photo – rounded like the cards, fixed 4:3 shape, cropped to fit without stretching */
+.welcome__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+
+/* --- Four task buttons ------------------------------------------------------------------ */
+/* Section headings – more space before the content below them (40px) */
+.tasks h2,
+.how-booking h2 {
+  margin-bottom: var(--space-5);
+}
+
+/* 1 column on mobile, 2 x 2 from tablet – all the same size so no task looks more important */
+.task-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .task-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Large buttons (88px, much bigger than the standard 48px) – easy to see and hit (Fitts' law) */
+.task-btn {
+  justify-content: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 88px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-h3);
+  text-align: left;
+}
+
+.task-btn .icon {
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+
+/* --- How booking works ------------------------------------------------------------- */
+.how-booking {
+  background-color: var(--color-pale-sky);
+}
+
+/* The 3 steps are read in order: one column until desktop, then 3 in a row.
+   (The usual 2-column tablet grid would leave step 3 alone on its own row.) */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* Step title with its number in a circle */
+.step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.step__number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: var(--text-body);
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+}
+
+/* Cards a little roomier here */
+.how-booking .card {
+  padding: var(--space-3);
+}
+
+/* Cancel note and "Browse events" – side by side on desktop, stacked on mobile */
+.how-booking__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.how-booking__footer p {
+  margin: 0;
+}
