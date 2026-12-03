@@ -1,0 +1,673 @@
+/* -------------------------------------------------------------------------------------
+   Events page – only loaded on the three events pages
+   Search bar, filters (Clear all, Filters button, popular filters, accordion, active filters),
+   day tiles, list of events grouped by date, event rows, Load more.
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. Top of the page
+*/
+
+.events-intro {
+  margin-bottom: 0;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. Search bar
+   Visible label, magnifying glass inside the field (replaced by X after a search),
+   Search button always active
+*/
+
+.event-search {
+  margin-top: var(--space-4);
+}
+
+.event-search__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+}
+
+/* Field and button side by side; the button drops below on very narrow screens */
+.event-search__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  max-width: 40rem;
+}
+
+.event-search__field {
+  position: relative;
+  flex: 1 1 9rem;
+}
+
+/* The field – room on the left for the icon and on the right for the X */
+.event-search__field input {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 4px var(--target-min) 4px 40px;
+  font-size: var(--text-small);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-blue-grey);
+  border-radius: var(--radius);
+}
+
+.event-search__field input::placeholder {
+  color: var(--color-blue-grey);
+}
+
+/* Remove the browser's own clear (x) – we have our own */
+.event-search__field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.event-search__icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* X to clear the search – 44px touch target at the end of the field */
+.event-search__clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.event-search__clear[hidden],
+.event-search__icon[hidden] {
+  display: none;
+}
+
+/* Smaller Search button – still 44px tall to tap (core action, A06) */
+.event-search .btn {
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  font-size: var(--text-small);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. Filters
+   Filters button with an arrow, Clear all next to it, accordion of filter groups
+*/
+
+/* Filters under the search bar */
+.event-filters {
+  margin-top: var(--space-2);
+}
+
+.event-filters__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* Filters button – smaller than the main buttons (36px tall; not a core action, A06) */
+.event-filters__toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: var(--text-small);
+}
+
+.event-filters__toggle .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* Arrow turns up when the filters are open */
+.event-filters__toggle[aria-expanded="true"] .event-filters__arrow {
+  transform: rotate(180deg);
+}
+
+/* "Clear all filters" – looks like a link, works like a button */
+.link-button {
+  min-height: 36px;
+  padding: 0;
+  font-size: var(--text-small);
+  color: var(--color-ocean);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--color-blue-grey);
+  text-decoration-thickness: 2px;
+}
+
+/* The open filter panel – full width under the search box, groups in columns on bigger screens */
+.event-filters__panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+.event-filters__panel[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .event-filters__panel { grid-template-columns: repeat(2, 1fr); align-items: start; }
+}
+
+@media (min-width: 1100px) {
+  .event-filters__panel { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* One filter group – a native <details> accordion */
+.filter-group {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+}
+
+.filter-group__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.filter-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-group[open] .filter-group__arrow {
+  transform: rotate(180deg);
+}
+
+.filter-group__summary .icon {
+  width: 1em;
+  height: 1em;
+}
+
+.filter-group__options {
+  margin: 0;
+  padding: 0 12px 6px;
+  border: 0;
+}
+
+/* Checkboxes – the form style (style.css, 15. Forms) made smaller: 32px rows, 20px boxes, 16px text */
+.filter-group .form__check {
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding-block: 4px;
+}
+
+.filter-group .form__check input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-ocean);
+}
+
+.filter-group .form__check label {
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Chips – filter suggestions and active filters
+   Suggestions: white with a border. Active filters: bold with a dark border and an X.
+*/
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.chip-row__label {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-list li[hidden] {
+  display: none;
+}
+
+/* In the filters row the two lists act as one, so suggestions and active filters wrap together */
+.event-filters .chip-list {
+  display: contents;
+}
+
+/* .chip – popular and active filters, small: 30px tall with a thin border (not a core action, A06 allows 24px) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: var(--text-small);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-blue-grey);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--color-ocean);
+}
+
+/* Active filter – the reverse of a suggestion: dark background, white text and a white X */
+.chip--active {
+  font-weight: var(--font-bold);
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+  border-color: var(--color-ocean);
+}
+
+.chip--active:hover {
+  background-color: var(--color-blue-grey);
+  border-color: var(--color-blue-grey);
+}
+
+.chip--active .icon {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   5. Day tiles
+   "Showing 10 of 92 upcoming events" above. Every day in one row that scrolls sideways,
+   7 across on bigger screens, square arrow buttons on both sides that move one day.
+   The chosen day is dark; days with no events are greyed out.
+*/
+
+.week {
+  margin-top: var(--space-5);
+}
+
+.week[hidden] {
+  display: none;
+}
+
+.week__count[hidden] {
+  display: none;
+}
+
+.week__count {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+}
+
+/* On bigger screens the tiles stay at the top while scrolling, so a chosen day shows right under them */
+@media (min-width: 768px) and (min-height: 700px) {
+  .week {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: var(--space-2) var(--space-1);
+    background-color: var(--color-white);
+  }
+}
+
+.week__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+/* Arrow buttons – as tall as the tiles */
+.week__arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  margin: 2px 0 calc(var(--space-1) + 2px);   /* lines up with the tiles above the scrollbar */
+  padding: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.week__arrow:hover:not(:disabled) {
+  background-color: var(--color-pale-sky);
+}
+
+.week__arrow:disabled {
+  border-color: var(--color-card-border);
+  cursor: default;
+}
+
+.week__arrow:disabled .icon {
+  opacity: 0.3;
+}
+
+.week-strip {
+  display: grid;
+  flex: 1;
+  min-width: 0;                 /* lets the row scroll instead of stretching the page */
+  grid-auto-flow: column;
+  /* 7 days fit across on bigger screens; never narrower than "3 wydarzenia" */
+  grid-auto-columns: max(6.5rem, calc((100% - 6 * var(--space-1)) / 7));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 2px 2px var(--space-1);   /* room for the focus ring and the scrollbar */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.week-strip li {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .week-strip { scroll-behavior: smooth; }
+}
+
+/* One day – weekday, date and number of events */
+.day-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-height: 5.5rem;
+  padding: var(--space-1) 4px;
+  color: var(--color-ocean);
+  background-color: var(--color-pale-sky);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.day-tile:hover:not(:disabled) {
+  border-color: var(--color-ocean);
+}
+
+.day-tile__weekday {
+  font-size: var(--text-body);
+  font-weight: var(--font-bold);
+}
+
+.day-tile__date,
+.day-tile__count {
+  font-size: var(--text-small);
+}
+
+.day-tile__count {
+  color: var(--color-blue-grey);
+}
+
+/* Chosen day – dark with white text */
+.day-tile[aria-pressed="true"] {
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+  border-color: var(--color-ocean);
+}
+
+.day-tile[aria-pressed="true"] .day-tile__count {
+  color: var(--color-white);
+}
+
+/* No events – greyed out with a dashed border, can't be chosen */
+.day-tile:disabled {
+  color: var(--color-blue-grey);
+  background-color: var(--color-white);
+  border-style: dashed;
+  cursor: default;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   6. List of events, grouped by date
+*/
+
+.events {
+  margin-top: var(--space-3);
+}
+
+.event-day + .event-day {
+  margin-top: var(--space-4);
+}
+
+/* Date heading, e.g. "Thursday 3 December", with a line under it */
+.event-day__title {
+  margin-bottom: 0;
+  padding-bottom: var(--space-1);
+  font-size: var(--text-body);
+  border-bottom: 1px solid var(--color-card-border);
+  scroll-margin-top: var(--space-2);
+}
+
+/* Choosing a day scrolls to it – smoothly, unless the visitor prefers less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* On bigger screens the tiles stay at the top, so leave room for them above the day */
+@media (min-width: 768px) and (min-height: 700px) {
+  .event-day__title { scroll-margin-top: 11rem; }
+}
+
+.event-day__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Message when nothing matches */
+.events-message {
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+.events-message[hidden] {
+  display: none;
+}
+
+.events-message p {
+  margin-inline: auto;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   7. Event row
+   Time on the left, details in the middle, buttons on the right, a line between events.
+   On small screens: time above the title, buttons under the details.
+*/
+
+.event-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+/* Events hidden by the search, filters or Load more */
+.event-row[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .event-row {
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: start;
+  }
+}
+
+/* Start time large, end time small under it */
+.event-row__time {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--font-bold);
+}
+
+.event-row__end {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: var(--font-regular);
+  color: var(--color-blue-grey);
+}
+
+@media (max-width: 767px) {
+  .event-row__end { display: inline; margin-left: 4px; }
+}
+
+.event-row__title {
+  margin: 0 0 4px;
+  font-size: var(--text-h3);
+}
+
+/* Place and group size, each with an icon */
+.event-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-2);
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
+
+.event-row__meta span,
+.event-row__access {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-row__meta .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* Tags – look like labels, not buttons */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 2px 12px;
+  font-size: var(--text-small);
+  background-color: var(--color-pale-yellow);
+  border-radius: 999px;
+}
+
+/* Accessibility – always on its own row below the tags */
+.event-row__access {
+  align-items: flex-start;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+}
+
+.event-row__access .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Buttons one under the other, the same width */
+.event-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .event-row__actions { flex-direction: column; align-items: stretch; min-width: 9.5rem; }
+}
+
+.event-row__actions .btn {
+  min-height: var(--target-min);
+  font-size: var(--text-small);
+}
+
+/* "Fully booked" – a label in place of the Book button, not clickable */
+.event-row__full {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+  color: var(--color-blue-grey);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   8. Load more
+*/
+
+.events-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+.events-more [hidden] {
+  display: none;
+}
+
+.events-more__end {
+  margin: 0;
+  color: var(--color-blue-grey);
+}

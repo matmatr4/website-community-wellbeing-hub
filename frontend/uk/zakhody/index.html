@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/events.css">
+  <script src="../../assets/js/events.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +117,725 @@
   </header>
 
   <main id="main">
-    <!-- Events page content goes here -->
+    <!-- Events page (Table 5.3.1): search bar, filters (suggestions, accordion, active filters),
+         day tiles, list grouped by date, Load more.
+         The events are written in the page; events.js only hides and shows them -->
+    <div class="container page">
+
+      <h1>Заходи</h1>
+      <p class="events-intro">Знайдіть захід за днем або скористайтеся пошуком і фільтрами, щоб обрати те, що вам підходить.</p>
+
+      <!-- Search – visible label, magnifying glass inside the field, button always active.
+           After a search the X replaces the magnifying glass to clear it -->
+      <form class="event-search" id="event-search" role="search">
+        <label class="event-search__label" for="event-search-input">Пошук заходів</label>
+        <div class="event-search__row">
+          <div class="event-search__field">
+            <img class="icon event-search__icon" src="../../assets/icons/ocean/magnifying-glass.svg" alt="" width="20" height="20">
+            <input id="event-search-input" type="search" name="q" autocomplete="off" placeholder="напр. йога, батьківство, прогулянка">
+            <button class="event-search__clear" id="event-search-clear" type="button" hidden>
+              <img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="20" height="20">
+              <span class="visually-hidden">Очистити пошук</span>
+            </button>
+          </div>
+          <button class="btn btn--primary" type="submit">Шукати</button>
+        </div>
+      </form>
+
+      <!-- Filters and popular filters under the search bar -->
+      <div class="event-filters">
+        <!-- Clear all, then the Filters button with an arrow that opens the accordion -->
+        <div class="event-filters__bar">
+          <button class="link-button" id="filters-clear" type="button">Очистити всі фільтри</button>
+          <button class="btn event-filters__toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+            <img class="icon" src="../../assets/icons/ocean/sliders.svg" alt="" width="20" height="20">
+            Фільтри
+            <img class="icon event-filters__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </button>
+        </div>
+
+        <!-- Suggestions and active filters in one line that wraps.
+             Suggestions are white; active filters are dark with an X (events.js shows the ones in use) -->
+        <div class="chip-row">
+          <p class="chip-row__label" id="suggest-label">Популярні:</p>
+          <ul class="chip-list" id="filter-suggestions" role="list" aria-labelledby="suggest-label">
+            <li><button class="chip" type="button" data-group="category" data-value="mental-health">Психічне здоровʼя</button></li>
+            <li><button class="chip" type="button" data-group="category" data-value="physical-activity">Фізична активність</button></li>
+            <li><button class="chip" type="button" data-group="cost" data-value="free">Безкоштовно</button></li>
+            <li><button class="chip" type="button" data-group="equipment" data-value="none">Спорядження: Не потрібне</button></li>
+          </ul>
+          <p class="visually-hidden" id="active-label">Активні фільтри</p>
+          <ul class="chip-list" id="active-filters" role="list" aria-labelledby="active-label">
+            <li id="active-search" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Пошук: «<span id="active-search-text"></span>»</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Очистити пошук</span></button></li>
+            <li data-for="filter-category-mental-health" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Психічне здоровʼя</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Психічне здоровʼя</span></button></li>
+            <li data-for="filter-category-family-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Підтримка сімʼї</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Підтримка сімʼї</span></button></li>
+            <li data-for="filter-category-physical-activity" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Фізична активність</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Фізична активність</span></button></li>
+            <li data-for="filter-category-community-social" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Спільнота і зустрічі</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Спільнота і зустрічі</span></button></li>
+            <li data-for="filter-category-learning-skills" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Навчання і навички</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Навчання і навички</span></button></li>
+            <li data-for="filter-category-advice-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Поради та підтримка</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Поради та підтримка</span></button></li>
+            <li data-for="filter-cost-free" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Безкоштовно</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Безкоштовно</span></button></li>
+            <li data-for="filter-cost-paid" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Платно</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Платно</span></button></li>
+            <li data-for="filter-equipment-none" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Спорядження: Не потрібне</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Спорядження: Не потрібне</span></button></li>
+            <li data-for="filter-equipment-provided" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Спорядження: Надаємо</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Спорядження: Надаємо</span></button></li>
+            <li data-for="filter-equipment-bring-own" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Спорядження: Своє</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Спорядження: Своє</span></button></li>
+            <li data-for="filter-accessibility-step-free" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Вхід без сходів</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Вхід без сходів</span></button></li>
+            <li data-for="filter-accessibility-hearing-loop" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Індукційна петля</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Індукційна петля</span></button></li>
+            <li data-for="filter-accessibility-sign-language" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Мова жестів</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Мова жестів</span></button></li>
+            <li data-for="filter-accessibility-wheelchair" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Доступно для візків</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Доступно для візків</span></button></li>
+            <li data-for="filter-accessibility-assistance-dogs" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Собаки-помічники вітаються</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Собаки-помічники вітаються</span></button></li>
+            <li data-for="filter-location-indoor" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">У приміщенні</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: У приміщенні</span></button></li>
+            <li data-for="filter-location-outdoor" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Надворі</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Надворі</span></button></li>
+            <li data-for="filter-location-remote" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Дистанційно</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Дистанційно</span></button></li>
+            <li data-for="filter-groupSize-big" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Велика група</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Велика група</span></button></li>
+            <li data-for="filter-groupSize-small" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Мала група</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Мала група</span></button></li>
+            <li data-for="filter-groupSize-one-to-one" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Індивідуально</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Прибрати фільтр: Індивідуально</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- The open filters – full width under the search, so the groups have room -->
+      <div class="event-filters__panel" id="filters-panel" hidden>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Категорія
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Категорія</legend>
+            <div class="form__check">
+              <input id="filter-category-mental-health" type="checkbox" name="category" value="mental-health">
+              <label for="filter-category-mental-health">Психічне здоровʼя</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-family-support" type="checkbox" name="category" value="family-support">
+              <label for="filter-category-family-support">Підтримка сімʼї</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-physical-activity" type="checkbox" name="category" value="physical-activity">
+              <label for="filter-category-physical-activity">Фізична активність</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-community-social" type="checkbox" name="category" value="community-social">
+              <label for="filter-category-community-social">Спільнота і зустрічі</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-learning-skills" type="checkbox" name="category" value="learning-skills">
+              <label for="filter-category-learning-skills">Навчання і навички</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-advice-support" type="checkbox" name="category" value="advice-support">
+              <label for="filter-category-advice-support">Поради та підтримка</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Вартість
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Вартість</legend>
+            <div class="form__check">
+              <input id="filter-cost-free" type="checkbox" name="cost" value="free">
+              <label for="filter-cost-free">Безкоштовно</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-cost-paid" type="checkbox" name="cost" value="paid">
+              <label for="filter-cost-paid">Платно</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Спорядження
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Спорядження</legend>
+            <div class="form__check">
+              <input id="filter-equipment-none" type="checkbox" name="equipment" value="none">
+              <label for="filter-equipment-none">Не потрібне</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-equipment-provided" type="checkbox" name="equipment" value="provided">
+              <label for="filter-equipment-provided">Надаємо</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-equipment-bring-own" type="checkbox" name="equipment" value="bring-own">
+              <label for="filter-equipment-bring-own">Своє</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Доступність
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Доступність</legend>
+            <div class="form__check">
+              <input id="filter-accessibility-step-free" type="checkbox" name="accessibility" value="step-free">
+              <label for="filter-accessibility-step-free">Вхід без сходів</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-hearing-loop" type="checkbox" name="accessibility" value="hearing-loop">
+              <label for="filter-accessibility-hearing-loop">Індукційна петля</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-sign-language" type="checkbox" name="accessibility" value="sign-language">
+              <label for="filter-accessibility-sign-language">Мова жестів</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-wheelchair" type="checkbox" name="accessibility" value="wheelchair">
+              <label for="filter-accessibility-wheelchair">Доступно для візків</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-assistance-dogs" type="checkbox" name="accessibility" value="assistance-dogs">
+              <label for="filter-accessibility-assistance-dogs">Собаки-помічники вітаються</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Місце
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Місце</legend>
+            <div class="form__check">
+              <input id="filter-location-indoor" type="checkbox" name="location" value="indoor">
+              <label for="filter-location-indoor">У приміщенні</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-location-outdoor" type="checkbox" name="location" value="outdoor">
+              <label for="filter-location-outdoor">Надворі</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-location-remote" type="checkbox" name="location" value="remote">
+              <label for="filter-location-remote">Дистанційно</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Розмір групи
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Розмір групи</legend>
+            <div class="form__check">
+              <input id="filter-groupSize-big" type="checkbox" name="groupSize" value="big">
+              <label for="filter-groupSize-big">Велика група</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-groupSize-small" type="checkbox" name="groupSize" value="small">
+              <label for="filter-groupSize-small">Мала група</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-groupSize-one-to-one" type="checkbox" name="groupSize" value="one-to-one">
+              <label for="filter-groupSize-one-to-one">Індивідуально</label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <!-- Day tiles – one row that scrolls sideways; the arrows move one day.
+           Days with no events are greyed out and can't be chosen.
+           Choosing a day highlights it and scrolls to that day, right under the tiles -->
+      <section class="week" aria-labelledby="days-title">
+        <h2 class="visually-hidden" id="days-title">Оберіть день</h2>
+        <p class="week__count" id="events-count">Показано <span id="events-shown">10</span> з <span id="events-total">22</span> найближчих заходів</p>
+        <div class="week__row">
+          <button class="week__arrow" id="week-prev" type="button">
+            <img class="icon" src="../../assets/icons/ocean/chevron-left.svg" alt="" width="20" height="20">
+            <span class="visually-hidden">Попередній день</span>
+          </button>
+          <ul class="week-strip" id="week-strip" role="list">
+          <li><button class="day-tile" type="button" data-day="2027-02-01" aria-pressed="false">
+            <span class="day-tile__weekday">Пн</span>
+            <span class="day-tile__date">1 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-02" aria-pressed="false">
+            <span class="day-tile__weekday">Вт</span>
+            <span class="day-tile__date">2 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-03" aria-pressed="false">
+            <span class="day-tile__weekday">Ср</span>
+            <span class="day-tile__date">3 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-04" aria-pressed="false">
+            <span class="day-tile__weekday">Чт</span>
+            <span class="day-tile__date">4 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">3</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-05" aria-pressed="false">
+            <span class="day-tile__weekday">Пт</span>
+            <span class="day-tile__date">5 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">1</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-06" aria-pressed="false">
+            <span class="day-tile__weekday">Сб</span>
+            <span class="day-tile__date">6 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">1</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-07" disabled>
+            <span class="day-tile__weekday">Нд</span>
+            <span class="day-tile__date">7 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events" hidden>Заходи: <span class="day-tile__number">0</span></span>
+              <span class="day-tile__none">Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-08" aria-pressed="false">
+            <span class="day-tile__weekday">Пн</span>
+            <span class="day-tile__date">8 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-09" aria-pressed="false">
+            <span class="day-tile__weekday">Вт</span>
+            <span class="day-tile__date">9 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-10" aria-pressed="false">
+            <span class="day-tile__weekday">Ср</span>
+            <span class="day-tile__date">10 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">1</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-11" aria-pressed="false">
+            <span class="day-tile__weekday">Чт</span>
+            <span class="day-tile__date">11 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-12" aria-pressed="false">
+            <span class="day-tile__weekday">Пт</span>
+            <span class="day-tile__date">12 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-13" aria-pressed="false">
+            <span class="day-tile__weekday">Сб</span>
+            <span class="day-tile__date">13 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events">Заходи: <span class="day-tile__number">2</span></span>
+              <span class="day-tile__none" hidden>Немає заходів</span>
+            </span>
+          </button></li>
+          <li><button class="day-tile" type="button" data-day="2027-02-14" disabled>
+            <span class="day-tile__weekday">Нд</span>
+            <span class="day-tile__date">14 лют.</span>
+            <span class="day-tile__count">
+              <span class="day-tile__events" hidden>Заходи: <span class="day-tile__number">0</span></span>
+              <span class="day-tile__none">Немає заходів</span>
+            </span>
+          </button></li>
+          </ul>
+          <button class="week__arrow" id="week-next" type="button">
+            <img class="icon" src="../../assets/icons/ocean/chevron-right.svg" alt="" width="20" height="20">
+            <span class="visually-hidden">Наступний день</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Events grouped by day. The status line tells screen readers how many events match -->
+      <section class="events" aria-labelledby="results-title">
+        <h2 class="visually-hidden" id="results-title">Заходи</h2>
+        <p class="visually-hidden" id="events-status" role="status"></p>
+
+        <section class="event-day" id="day-2027-02-01" aria-labelledby="day-2027-02-01-title">
+          <h3 class="event-day__title" id="day-2027-02-01-title" tabindex="-1">Понеділок 1 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-parent-toddler-20270201" data-category="family-support" data-cost="free" data-equipment="provided" data-location="indoor" data-group-size="big" data-access="step-free wheelchair sign-language">
+              <p class="event-row__time">10:00<span class="event-row__end">– 11:30</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Ранок для батьків і малюків</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, ігрова кімната</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Підтримка сімʼї</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Мова жестів</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=parent-toddler-20270201">Детальніше<span class="visually-hidden">: Ранок для батьків і малюків, Понеділок 1 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=parent-toddler-20270201">Забронювати<span class="visually-hidden">: Ранок для батьків і малюків, Понеділок 1 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-online-stress-20270201" data-category="mental-health" data-cost="free" data-equipment="none" data-location="remote" data-group-size="big" data-access="">
+              <p class="event-row__time">19:00<span class="event-row__end">– 20:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Як упоратися зі стресом (онлайн)</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Онлайн – посилання надішлемо на пошту</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">Дистанційно</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Запитайте нас про доступність</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=online-stress-20270201">Детальніше<span class="visually-hidden">: Як упоратися зі стресом (онлайн), Понеділок 1 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=online-stress-20270201">Забронювати<span class="visually-hidden">: Як упоратися зі стресом (онлайн), Понеділок 1 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-02" aria-labelledby="day-2027-02-02-title">
+          <h3 class="event-day__title" id="day-2027-02-02-title" tabindex="-1">Вівторок 2 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-walking-group-20270202" data-category="physical-activity" data-cost="free" data-equipment="none" data-location="outdoor" data-group-size="big" data-access="step-free wheelchair assistance-dogs">
+              <p class="event-row__time">11:00<span class="event-row__end">– 12:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Група прогулянок</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Bulwar Dunikowskiego</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Фізична активність</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">Надворі</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Собаки-помічники вітаються</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=walking-group-20270202">Детальніше<span class="visually-hidden">: Група прогулянок, Вівторок 2 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=walking-group-20270202">Забронювати<span class="visually-hidden">: Група прогулянок, Вівторок 2 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-polish-cafe-20270202" data-category="learning-skills" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="small" data-access="step-free">
+              <p class="event-row__time">18:00<span class="event-row__end">– 19:30</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Розмовне кафе польської мови</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кафе</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Навчання і навички</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=polish-cafe-20270202">Детальніше<span class="visually-hidden">: Розмовне кафе польської мови, Вівторок 2 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=polish-cafe-20270202">Забронювати<span class="visually-hidden">: Розмовне кафе польської мови, Вівторок 2 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-03" aria-labelledby="day-2027-02-03-title">
+          <h3 class="event-day__title" id="day-2027-02-03-title" tabindex="-1">Середа 3 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-smartphone-skills-20270203" data-category="learning-skills" data-cost="free" data-equipment="bring-own" data-location="indoor" data-group-size="small" data-access="step-free hearing-loop wheelchair">
+              <p class="event-row__time">14:00<span class="event-row__end">– 15:30</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Смартфон з нуля</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната 1</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Навчання і навички</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Своє</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Індукційна петля · Доступно для візків</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=smartphone-skills-20270203">Детальніше<span class="visually-hidden">: Смартфон з нуля, Середа 3 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=smartphone-skills-20270203">Забронювати<span class="visually-hidden">: Смартфон з нуля, Середа 3 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-mindfulness-20270203" data-category="mental-health" data-cost="free" data-equipment="provided" data-location="indoor" data-group-size="small" data-access="step-free hearing-loop wheelchair">
+              <p class="event-row__time">18:00<span class="event-row__end">– 19:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Усвідомленість для початківців</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната 1</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Індукційна петля · Доступно для візків</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=mindfulness-20270203">Детальніше<span class="visually-hidden">: Усвідомленість для початківців, Середа 3 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=mindfulness-20270203">Забронювати<span class="visually-hidden">: Усвідомленість для початківців, Середа 3 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-04" aria-labelledby="day-2027-02-04-title">
+          <h3 class="event-day__title" id="day-2027-02-04-title" tabindex="-1">Четвер 4 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-advice-dropin-20270204" data-category="advice-support" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="one-to-one" data-access="step-free wheelchair hearing-loop">
+              <p class="event-row__time">10:00<span class="event-row__end">– 12:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Консультації: житло та виплати</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната консультацій</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Індивідуально</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Поради та підтримка</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=advice-dropin-20270204">Детальніше<span class="visually-hidden">: Консультації: житло та виплати, Четвер 4 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=advice-dropin-20270204">Забронювати<span class="visually-hidden">: Консультації: житло та виплати, Четвер 4 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-budget-cooking-20270204" data-category="learning-skills" data-cost="paid" data-equipment="provided" data-location="indoor" data-group-size="small" data-access="step-free wheelchair">
+              <p class="event-row__time">17:00<span class="event-row__end">– 19:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Готуємо з невеликим бюджетом</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кухня</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Навчання і навички</li><li class="tag">Вартість: 15 zł</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=budget-cooking-20270204">Детальніше<span class="visually-hidden">: Готуємо з невеликим бюджетом, Четвер 4 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=budget-cooking-20270204">Забронювати<span class="visually-hidden">: Готуємо з невеликим бюджетом, Четвер 4 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-anxiety-group-20270204" data-category="mental-health" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="small" data-access="step-free hearing-loop">
+              <p class="event-row__time">17:30<span class="event-row__end">– 19:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Група підтримки: тривога</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната 2</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=anxiety-group-20270204">Детальніше<span class="visually-hidden">: Група підтримки: тривога, Четвер 4 лютого</span></a>
+                <p class="event-row__full">Місць немає</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-05" aria-labelledby="day-2027-02-05-title">
+          <h3 class="event-day__title" id="day-2027-02-05-title" tabindex="-1">П’ятниця 5 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-chair-exercise-20270205" data-category="physical-activity" data-cost="paid" data-equipment="provided" data-location="indoor" data-group-size="small" data-access="step-free wheelchair hearing-loop">
+              <p class="event-row__time">11:00<span class="event-row__end">– 12:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Вправи на стільцях для старших людей</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, головна зала</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Фізична активність</li><li class="tag">Вартість: 10 zł</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=chair-exercise-20270205">Детальніше<span class="visually-hidden">: Вправи на стільцях для старших людей, П’ятниця 5 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=chair-exercise-20270205">Забронювати<span class="visually-hidden">: Вправи на стільцях для старших людей, П’ятниця 5 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-06" aria-labelledby="day-2027-02-06-title">
+          <h3 class="event-day__title" id="day-2027-02-06-title" tabindex="-1">Субота 6 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-park-yoga-20270206" data-category="physical-activity" data-cost="free" data-equipment="bring-own" data-location="outdoor" data-group-size="big" data-access="assistance-dogs">
+              <p class="event-row__time">10:00<span class="event-row__end">– 11:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Йога в парку</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Park Szczytnicki</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Фізична активність</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Своє</li><li class="tag">Надворі</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Собаки-помічники вітаються</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=park-yoga-20270206">Детальніше<span class="visually-hidden">: Йога в парку, Субота 6 лютого</span></a>
+                <p class="event-row__full">Місць немає</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-08" aria-labelledby="day-2027-02-08-title">
+          <h3 class="event-day__title" id="day-2027-02-08-title" tabindex="-1">Понеділок 8 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-parent-toddler-20270208" data-category="family-support" data-cost="free" data-equipment="provided" data-location="indoor" data-group-size="big" data-access="step-free wheelchair sign-language">
+              <p class="event-row__time">10:00<span class="event-row__end">– 11:30</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Ранок для батьків і малюків</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, ігрова кімната</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Підтримка сімʼї</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Мова жестів</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=parent-toddler-20270208">Детальніше<span class="visually-hidden">: Ранок для батьків і малюків, Понеділок 8 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=parent-toddler-20270208">Забронювати<span class="visually-hidden">: Ранок для батьків і малюків, Понеділок 8 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-online-stress-20270208" data-category="mental-health" data-cost="free" data-equipment="none" data-location="remote" data-group-size="big" data-access="">
+              <p class="event-row__time">19:00<span class="event-row__end">– 20:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Як упоратися зі стресом (онлайн)</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Онлайн – посилання надішлемо на пошту</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">Дистанційно</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Запитайте нас про доступність</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=online-stress-20270208">Детальніше<span class="visually-hidden">: Як упоратися зі стресом (онлайн), Понеділок 8 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=online-stress-20270208">Забронювати<span class="visually-hidden">: Як упоратися зі стресом (онлайн), Понеділок 8 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-09" aria-labelledby="day-2027-02-09-title">
+          <h3 class="event-day__title" id="day-2027-02-09-title" tabindex="-1">Вівторок 9 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-walking-group-20270209" data-category="physical-activity" data-cost="free" data-equipment="none" data-location="outdoor" data-group-size="big" data-access="step-free wheelchair assistance-dogs">
+              <p class="event-row__time">11:00<span class="event-row__end">– 12:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Група прогулянок</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Bulwar Dunikowskiego</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Фізична активність</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">Надворі</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Собаки-помічники вітаються</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=walking-group-20270209">Детальніше<span class="visually-hidden">: Група прогулянок, Вівторок 9 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=walking-group-20270209">Забронювати<span class="visually-hidden">: Група прогулянок, Вівторок 9 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-polish-cafe-20270209" data-category="learning-skills" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="small" data-access="step-free">
+              <p class="event-row__time">18:00<span class="event-row__end">– 19:30</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Розмовне кафе польської мови</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кафе</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Навчання і навички</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=polish-cafe-20270209">Детальніше<span class="visually-hidden">: Розмовне кафе польської мови, Вівторок 9 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=polish-cafe-20270209">Забронювати<span class="visually-hidden">: Розмовне кафе польської мови, Вівторок 9 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-10" aria-labelledby="day-2027-02-10-title">
+          <h3 class="event-day__title" id="day-2027-02-10-title" tabindex="-1">Середа 10 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-mindfulness-20270210" data-category="mental-health" data-cost="free" data-equipment="provided" data-location="indoor" data-group-size="small" data-access="step-free hearing-loop wheelchair">
+              <p class="event-row__time">18:00<span class="event-row__end">– 19:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Усвідомленість для початківців</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната 1</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Індукційна петля · Доступно для візків</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=mindfulness-20270210">Детальніше<span class="visually-hidden">: Усвідомленість для початківців, Середа 10 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=mindfulness-20270210">Забронювати<span class="visually-hidden">: Усвідомленість для початківців, Середа 10 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-11" aria-labelledby="day-2027-02-11-title">
+          <h3 class="event-day__title" id="day-2027-02-11-title" tabindex="-1">Четвер 11 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-advice-dropin-20270211" data-category="advice-support" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="one-to-one" data-access="step-free wheelchair hearing-loop">
+              <p class="event-row__time">10:00<span class="event-row__end">– 12:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Консультації: житло та виплати</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната консультацій</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Індивідуально</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Поради та підтримка</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=advice-dropin-20270211">Детальніше<span class="visually-hidden">: Консультації: житло та виплати, Четвер 11 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=advice-dropin-20270211">Забронювати<span class="visually-hidden">: Консультації: житло та виплати, Четвер 11 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-anxiety-group-20270211" data-category="mental-health" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="small" data-access="step-free hearing-loop">
+              <p class="event-row__time">17:30<span class="event-row__end">– 19:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Група підтримки: тривога</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, кімната 2</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=anxiety-group-20270211">Детальніше<span class="visually-hidden">: Група підтримки: тривога, Четвер 11 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=anxiety-group-20270211">Забронювати<span class="visually-hidden">: Група підтримки: тривога, Четвер 11 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-12" aria-labelledby="day-2027-02-12-title">
+          <h3 class="event-day__title" id="day-2027-02-12-title" tabindex="-1">П’ятниця 12 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-chair-exercise-20270212" data-category="physical-activity" data-cost="paid" data-equipment="provided" data-location="indoor" data-group-size="small" data-access="step-free wheelchair hearing-loop">
+              <p class="event-row__time">11:00<span class="event-row__end">– 12:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Вправи на стільцях для старших людей</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, головна зала</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Фізична активність</li><li class="tag">Вартість: 10 zł</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=chair-exercise-20270212">Детальніше<span class="visually-hidden">: Вправи на стільцях для старших людей, П’ятниця 12 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=chair-exercise-20270212">Забронювати<span class="visually-hidden">: Вправи на стільцях для старших людей, П’ятниця 12 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-community-evening-20270212" data-category="community-social" data-cost="free" data-equipment="none" data-location="indoor" data-group-size="big" data-access="step-free wheelchair hearing-loop">
+              <p class="event-row__time">18:00<span class="event-row__end">– 20:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Сусідський вечір</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, головна зала</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Спільнота і зустрічі</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Не потрібне</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів · Доступно для візків · Індукційна петля</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=community-evening-20270212">Детальніше<span class="visually-hidden">: Сусідський вечір, П’ятниця 12 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=community-evening-20270212">Забронювати<span class="visually-hidden">: Сусідський вечір, П’ятниця 12 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="event-day" id="day-2027-02-13" aria-labelledby="day-2027-02-13-title">
+          <h3 class="event-day__title" id="day-2027-02-13-title" tabindex="-1">Субота 13 лютого</h3>
+          <ul class="event-day__list" role="list">
+            <li class="event-row" id="event-park-yoga-20270213" data-category="physical-activity" data-cost="free" data-equipment="bring-own" data-location="outdoor" data-group-size="big" data-access="assistance-dogs">
+              <p class="event-row__time">10:00<span class="event-row__end">– 11:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Йога в парку</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Park Szczytnicki</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Велика група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Фізична активність</li><li class="tag">Вартість: Безкоштовно</li><li class="tag">Спорядження: Своє</li><li class="tag">Надворі</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Собаки-помічники вітаються</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=park-yoga-20270213">Детальніше<span class="visually-hidden">: Йога в парку, Субота 13 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=park-yoga-20270213">Забронювати<span class="visually-hidden">: Йога в парку, Субота 13 лютого</span></a>
+              </div>
+            </li>
+            <li class="event-row" id="event-art-therapy-20270213" data-category="mental-health" data-cost="paid" data-equipment="provided" data-location="indoor" data-group-size="small" data-access="step-free">
+              <p class="event-row__time">14:00<span class="event-row__end">– 16:00</span></p>
+              <div class="event-row__main">
+                <h4 class="event-row__title" tabindex="-1">Майстерня арттерапії</h4>
+                <p class="event-row__meta"><span><img class="icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">Hub, студія</span><span><img class="icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">Мала група</span></p>
+                <ul class="tag-list" role="list"><li class="tag">Категорія: Психічне здоровʼя</li><li class="tag">Вартість: 25 zł</li><li class="tag">Спорядження: Надаємо</li><li class="tag">У приміщенні</li></ul>
+                <p class="event-row__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Доступність:</strong> Вхід без сходів</span></p>
+              </div>
+              <div class="event-row__actions">
+                <a class="btn" href="../../uk/zakhody/detali/?id=art-therapy-20270213">Детальніше<span class="visually-hidden">: Майстерня арттерапії, Субота 13 лютого</span></a>
+                <a class="btn btn--primary" href="../../uk/broniuvannia/?event=art-therapy-20270213">Забронювати<span class="visually-hidden">: Майстерня арттерапії, Субота 13 лютого</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Shown when nothing matches the search and filters -->
+        <div class="events-message" id="events-none" hidden>
+          <h3>Немає заходів за вашим запитом</h3>
+          <p>Спробуйте інше слово, приберіть фільтр або очистьте всі фільтри.</p>
+        </div>
+
+        <div class="events-more" id="events-more">
+          <button class="btn" id="events-load-more" type="button">Показати більше заходів</button>
+          <p class="events-more__end" id="events-end" hidden>Більше найближчих заходів немає. Загляньте сюди пізніше.</p>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">
