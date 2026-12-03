@@ -1,0 +1,266 @@
+/* -------------------------------------------------------------------------------------
+   Emergency help page – only loaded on the three emergency pages
+   Desktop: the guide in the main column, every phone number in a side column.
+   Mobile: one column, with the side column after the guide.
+   Only the red alert and the side column have a background, and they never touch.
+*/
+
+/* Space above the page (below the header) */
+.page {
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .page { padding-top: var(--space-8); }
+}
+
+.page__intro {
+  max-width: 34em;
+  font-size: var(--text-h3);
+}
+
+
+/* --- Two columns ---------------------------------------------------------------------- */
+.emergency-layout {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 1100px) {
+  .emergency-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);   /* side column about 40% */
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+/* Space between the guide sections */
+.guide-section {
+  margin-top: var(--space-6);
+}
+
+.guide-section h2 {
+  margin-bottom: var(--space-2);
+}
+
+.guide-section p {
+  max-width: 40em;
+}
+
+
+/* --- Red alert – same red and icon as the banner ------------------------------------- */
+.emergency-alert {
+  padding: var(--space-4) var(--space-3);
+  color: var(--color-white);
+  background-color: var(--color-red);   /* white text on it is about 7:1 */
+  border-radius: var(--radius);
+}
+
+@media (min-width: 768px) {
+  .emergency-alert { padding: var(--space-5); }
+}
+
+/* Icon lines up with the first line of the heading when it wraps */
+.emergency-alert h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-white);
+}
+
+.emergency-alert h2 .icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.12em;
+}
+
+.emergency-alert p {
+  max-width: 40em;
+}
+
+.emergency-alert a {
+  color: var(--color-white);
+}
+
+.emergency-alert :focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Call 112 button and the crisis helplines link side by side */
+.emergency-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emergency-alert__actions a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+}
+
+/* Big white "112" button – the main action on this page */
+.emergency-alert .emergency-alert__call {
+  min-height: 56px;
+  padding-inline: var(--space-4);
+  font-size: var(--text-h2);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.emergency-alert .emergency-alert__call:hover {
+  background-color: var(--color-pale-sky);
+}
+
+
+/* --- Guide lists ------------------------------------------------------------------------ */
+.steps-list,
+.tick-list {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-3);
+}
+
+.steps-list li,
+.tick-list li {
+  margin-bottom: var(--space-1);
+  padding-left: var(--space-1);
+}
+
+/* "If you are thinking about ending your life…" – bold so it stands out */
+.emergency-note--strong {
+  margin-top: var(--space-3);
+  font-weight: var(--font-bold);
+}
+
+/* Hub links */
+.link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+/* Link with the outside-website icon after it */
+.link-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+/* --- Side column: phone numbers in groups ---------------------------------------------- */
+/* Pale blue panel; on tablet the groups sit two by two, on desktop one under another */
+.emergency-layout__aside {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-3);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .emergency-layout__aside {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5) var(--space-4);
+    padding: var(--space-5);
+  }
+}
+
+/* Group headings a step smaller than the main headings */
+.number-group h2 {
+  margin-bottom: 0;
+  font-size: var(--text-h3);
+}
+
+/* "Free, 24/7" under each group heading */
+.number-group__meta {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+  color: var(--color-blue-grey);
+}
+
+.number-group h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-body);
+}
+
+.number-group p {
+  margin-bottom: var(--space-1);
+}
+
+/* Each number – a white card */
+.number-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.number-item {
+  padding: var(--space-1) var(--space-2) 12px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+}
+
+.number-item > :last-child {
+  margin-bottom: 0;
+}
+
+/* Emergency numbers: 112 across the full width, then 999 / 997 / 998 side by side
+   (from 480px; on narrower screens they stay one under another) */
+@media (min-width: 480px) {
+  .number-group--emergency .number-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .number-group--emergency .number-item:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The phone number – big and bold, with the phone icon after it */
+.number-item__number {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  font-size: var(--text-h3);
+  font-weight: var(--font-bold);
+}
+
+.number-item__number .icon {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+/* Description under the number */
+.number-item p {
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+/* Note under the support lines */
+.number-group__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+}
+
+.number-group__note .link-external {
+  min-height: var(--target-min);
+}

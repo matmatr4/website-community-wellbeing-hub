@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/emergency.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +116,163 @@
   </header>
 
   <main id="main">
-    <!-- Emergency help page content goes here -->
+    <!-- Emergency help page (Table 5.3.1): the banner's content, extended with more numbers,
+         what to say, what to do and non-urgent help. Numbers checked on gov.pl, pacjent.gov.pl,
+         nfz.gov.pl and wroclaw.pl (December 2026).
+         Desktop: the guide in the main column, all phone numbers in a side column.
+         Mobile: the side column comes after the guide; 112 stays at the top in the red box. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../en/">Home</a></li>
+          <li>Help</li>
+          <li><a href="../../en/emergency/" aria-current="page">Emergency help</a></li>
+        </ol>
+      </nav>
+
+      <h1>Emergency help</h1>
+      <p class="page__intro">Use this page if you or someone else needs help now. The Community Wellbeing Hub is not an emergency service. We can’t send help, and we may not see urgent messages straight away.</p>
+
+      <div class="emergency-layout">
+
+        <div class="emergency-layout__main">
+
+          <!-- Same content as the banner, in the same red: 112, crisis helplines -->
+          <section class="emergency-alert" aria-labelledby="alert-title">
+            <h2 id="alert-title">
+              <img class="icon" src="../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+              In danger now? Call 112
+            </h2>
+            <p>Call 112 if someone’s life or health is in danger, or a crime is happening. The call is free and works from any phone, even without credit or a SIM card.</p>
+            <ul class="emergency-alert__actions" role="list">
+              <li><a class="btn emergency-alert__call" href="tel:112">
+                <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+                112
+              </a></li>
+              <li><a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">Crisis helplines <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            </ul>
+          </section>
+
+          <!-- Reassurance before the guide – people in distress may struggle to think clearly -->
+          <section class="guide-section" aria-labelledby="reassure-title">
+            <h2 id="reassure-title">Help is close</h2>
+          <p>If you feel scared, overwhelmed or unsure what to do, it’s okay to ask for help. You don’t need to find the right words. The people who answer are trained to listen, and they will guide you through the call.</p>
+          <p>All the 800 and 116 numbers on this page are free, and on 116 123 and 116 111 you don’t have to give your name.</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="say-title">
+            <h2 id="say-title">What to say when you call 112</h2>
+            <ol class="steps-list">
+            <li>What happened, for example someone has collapsed or there is a fire.</li>
+            <li>Where you are: town, street, building and flat number, or a landmark nearby.</li>
+            <li>Who needs help: how many people, and whether they are awake and breathing.</li>
+            <li>Your name and phone number.</li>
+            </ol>
+            <p>Answer the operator’s questions and don’t hang up until they tell you to.</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="wait-title">
+            <h2 id="wait-title">While you wait for help</h2>
+            <ul class="tick-list">
+            <li>Keep yourself safe. Don’t put yourself in danger to help someone.</li>
+            <li>If it is safe, stay with the person and do what the operator tells you.</li>
+            <li>Keep your phone free, in case the operator calls you back.</li>
+            <li>If you can, ask someone to meet the ambulance outside.</li>
+            </ul>
+            <p class="emergency-note emergency-note--strong">If you are thinking about ending your life and can’t keep yourself safe, call 112 or go to the nearest hospital emergency department (<span lang="pl">SOR</span>).</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="hub-title">
+            <h2 id="hub-title">Everyday support from the Hub</h2>
+            <p>Our events and local services can help with stress, loneliness and everyday wellbeing.</p>
+            <ul class="link-list">
+            <li><a href="../../en/services/">Find a service</a></li>
+            <li><a href="../../en/events/">Browse events</a></li>
+            <li><a href="../../en/contact/">Contact us</a></li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Side column with every phone number, grouped -->
+        <aside class="emergency-layout__aside" aria-label="Phone numbers">
+        <section class="number-group number-group--emergency" aria-labelledby="numbers-title">
+          <h2 id="numbers-title">Emergency numbers</h2>
+          <p class="number-group__meta">Free, 24/7</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:112">112 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Any emergency: ambulance, police or fire brigade. The operator sends the right service.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:999">999 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Ambulance</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:997">997 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Police</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:998">998 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Fire brigade</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="support-title">
+          <h2 id="support-title">If you are struggling and need to talk</h2>
+          <p class="number-group__meta">Free, 24/7</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800702222">800&nbsp;70&nbsp;2222 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Support for adults in a mental health crisis, and for the people close to them.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:116123">116&nbsp;123 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Emotional support for adults going through a difficult time.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:116111">116&nbsp;111 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Helpline for children and young people.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800120002">800&nbsp;120&nbsp;002 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p><span lang="pl">Niebieska Linia</span>: help if you experience or witness violence at home.</p>
+            </li>
+          </ul>
+          <p class="number-group__note">Most of these lines answer in Polish. To find a helpline in your language, see <a class="link-external" href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">Crisis helplines <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </section>
+        <section class="number-group" aria-labelledby="local-title">
+          <h2 id="local-title">In Wrocław</h2>
+          <p class="number-group__meta">24/7, normal call rate</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48717964085">71&nbsp;796&nbsp;40&nbsp;85 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Crisis Intervention Centre (<span lang="pl">Ośrodek Interwencji Kryzysowej</span>), <span lang="pl">ul. Rydygiera 45a</span>. Crisis support and safe shelter for people living in Wrocław.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48717766200">71&nbsp;776&nbsp;62&nbsp;00 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Lower Silesian Mental Health Centre (<span lang="pl">Dolnośląskie Centrum Zdrowia Psychicznego</span>), 24-hour duty line.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="nonurgent-title">
+          <h2 id="nonurgent-title">Help that isn’t urgent</h2>
+          <p class="number-group__meta">Free, 24/7</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800190590">800&nbsp;190&nbsp;590 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>NFZ patient helpline. Tells you where the nearest night and holiday doctor, hospital or pharmacy is. Consultants speak several languages, including Ukrainian.</p>
+            </li>
+          </ul>
+          <h3>Night and holiday doctor</h3>
+          <p>If you suddenly feel ill when your GP is closed (weekdays from 18:00 to 8:00, and all day at weekends and on public holidays), you can see a doctor at a night and holiday care point.</p>
+        </section>
+        </aside>
+
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

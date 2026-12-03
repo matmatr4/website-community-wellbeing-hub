@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/emergency.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +116,163 @@
   </header>
 
   <main id="main">
-    <!-- Emergency help page content goes here -->
+    <!-- Emergency help page (Table 5.3.1): the banner's content, extended with more numbers,
+         what to say, what to do and non-urgent help. Numbers checked on gov.pl, pacjent.gov.pl,
+         nfz.gov.pl and wroclaw.pl (December 2026).
+         Desktop: the guide in the main column, all phone numbers in a side column.
+         Mobile: the side column comes after the guide; 112 stays at the top in the red box. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
+        <ol>
+          <li><a href="../../uk/">Головна</a></li>
+          <li>Допомога</li>
+          <li><a href="../../uk/ekstrena-dopomoha/" aria-current="page">Екстрена допомога</a></li>
+        </ol>
+      </nav>
+
+      <h1>Екстрена допомога</h1>
+      <p class="page__intro">Скористайтеся цією сторінкою, якщо вам або комусь іншому потрібна допомога зараз. <span lang="en">Community Wellbeing Hub</span> не є екстреною службою. Ми не можемо надіслати допомогу і можемо не одразу побачити термінові повідомлення.</p>
+
+      <div class="emergency-layout">
+
+        <div class="emergency-layout__main">
+
+          <!-- Same content as the banner, in the same red: 112, crisis helplines -->
+          <section class="emergency-alert" aria-labelledby="alert-title">
+            <h2 id="alert-title">
+              <img class="icon" src="../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+              Небезпека зараз? Телефонуйте 112
+            </h2>
+            <p>Телефонуйте 112, якщо під загрозою чиєсь життя чи здоровʼя або відбувається злочин. Дзвінок безкоштовний і працює з будь-якого телефону, навіть без коштів на рахунку і без SIM-картки.</p>
+            <ul class="emergency-alert__actions" role="list">
+              <li><a class="btn emergency-alert__call" href="tel:112">
+                <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+                112
+              </a></li>
+              <li><a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">Гарячі лінії <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></li>
+            </ul>
+          </section>
+
+          <!-- Reassurance before the guide – people in distress may struggle to think clearly -->
+          <section class="guide-section" aria-labelledby="reassure-title">
+            <h2 id="reassure-title">Допомога поруч</h2>
+          <p>Якщо вам страшно, ви почуваєтеся пригніченими або не знаєте, що робити, ви можете попросити про допомогу. Не потрібно шукати правильних слів. Люди, які відповідають на дзвінки, вміють слухати і допоможуть вам під час розмови.</p>
+          <p>Усі номери на цій сторінці, що починаються на 800 і 116, безкоштовні, а на номерах 116 123 і 116 111 не потрібно називати своє імʼя.</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="say-title">
+            <h2 id="say-title">Що сказати, коли телефонуєте на 112</h2>
+            <ol class="steps-list">
+            <li>Що сталося, наприклад, комусь стало погано або сталася пожежа.</li>
+            <li>Де ви: місто, вулиця, номер будинку й квартири або помітне місце поруч.</li>
+            <li>Кому потрібна допомога: скільки людей і чи вони при свідомості й дихають.</li>
+            <li>Ваше імʼя та номер телефону.</li>
+            </ol>
+            <p>Відповідайте на запитання оператора і не кладіть слухавку, доки він вам цього не скаже.</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="wait-title">
+            <h2 id="wait-title">Поки чекаєте на допомогу</h2>
+            <ul class="tick-list">
+            <li>Подбайте про власну безпеку. Не ризикуйте собою, щоб допомогти іншим.</li>
+            <li>Якщо це безпечно, залишайтеся поруч із людиною і виконуйте вказівки оператора.</li>
+            <li>Не займайте телефон: оператор може передзвонити.</li>
+            <li>Якщо можете, попросіть когось зустріти швидку на вулиці.</li>
+            </ul>
+            <p class="emergency-note emergency-note--strong">Якщо ви думаєте про те, щоб покінчити з життям, і не можете подбати про свою безпеку, телефонуйте 112 або йдіть до найближчого приймального відділення лікарні (<span lang="pl">SOR</span>).</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="hub-title">
+            <h2 id="hub-title">Щоденна підтримка від нас</h2>
+            <p>Наші заходи та місцеві послуги можуть допомогти зі стресом, самотністю та щоденним самопочуттям.</p>
+            <ul class="link-list">
+            <li><a href="../../uk/posluhy/">Знайти послугу</a></li>
+            <li><a href="../../uk/zakhody/">Переглянути заходи</a></li>
+            <li><a href="../../uk/kontakty/">Звʼязатися з нами</a></li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Side column with every phone number, grouped -->
+        <aside class="emergency-layout__aside" aria-label="Номери телефонів">
+        <section class="number-group number-group--emergency" aria-labelledby="numbers-title">
+          <h2 id="numbers-title">Екстрені номери</h2>
+          <p class="number-group__meta">Безкоштовно, цілодобово</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:112">112 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Будь-яка надзвичайна ситуація: швидка допомога, поліція або пожежна служба. Оператор викличе потрібну службу.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:999">999 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Швидка допомога</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:997">997 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Поліція</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:998">998 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Пожежна служба</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="support-title">
+          <h2 id="support-title">Якщо вам важко і потрібно поговорити</h2>
+          <p class="number-group__meta">Безкоштовно, цілодобово</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800702222">800&nbsp;70&nbsp;2222 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Підтримка для дорослих у психічній кризі та для їхніх близьких.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:116123">116&nbsp;123 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Емоційна підтримка для дорослих у складний момент.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:116111">116&nbsp;111 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Телефон довіри для дітей і молоді.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800120002">800&nbsp;120&nbsp;002 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p><span lang="pl">Niebieska Linia</span>: допомога, якщо ви зазнаєте домашнього насильства або є його свідком.</p>
+            </li>
+          </ul>
+          <p class="number-group__note">Більшість цих ліній відповідає польською. Щоб знайти лінію підтримки вашою мовою, перегляньте <a class="link-external" href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">Гарячі лінії <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a>.</p>
+        </section>
+        <section class="number-group" aria-labelledby="local-title">
+          <h2 id="local-title">У Вроцлаві</h2>
+          <p class="number-group__meta">Цілодобово, оплата як за звичайний дзвінок</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48717964085">71&nbsp;796&nbsp;40&nbsp;85 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Центр кризового втручання (<span lang="pl">Ośrodek Interwencji Kryzysowej</span>), вул. <span lang="pl">Rydygiera</span> 45a. Підтримка в кризі та безпечний притулок для жителів Вроцлава.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48717766200">71&nbsp;776&nbsp;62&nbsp;00 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Нижньосілезький центр психічного здоровʼя (<span lang="pl">Dolnośląskie Centrum Zdrowia Psychicznego</span>), цілодобове чергування.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="nonurgent-title">
+          <h2 id="nonurgent-title">Допомога, яка не є терміновою</h2>
+          <p class="number-group__meta">Безкоштовно, цілодобово</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800190590">800&nbsp;190&nbsp;590 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Телефонна інформація для пацієнтів NFZ. Підкаже, де найближчий нічний і святковий лікар, лікарня чи аптека. Консультанти розмовляють кількома мовами, зокрема українською.</p>
+            </li>
+          </ul>
+          <h3>Нічний і святковий лікар</h3>
+          <p>Якщо ви раптово захворіли, коли ваша поліклініка зачинена (у будні з 18:00 до 8:00, а у вихідні та свята цілодобово), можна звернутися до пункту нічної і святкової медичної допомоги.</p>
+        </section>
+        </aside>
+
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

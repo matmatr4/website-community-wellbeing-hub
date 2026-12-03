@@ -358,6 +358,39 @@ a:hover {
 
 
 /* -------------------------------------------------------------------------------------
+   Breadcrumbs – "Home › Help › FAQ", shown on pages below the main menu (CP04)
+*/
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+/* Separator drawn by CSS, so screen readers don't read it */
+.breadcrumb li + li::before {
+  content: "›";
+  margin-inline: var(--space-1);
+  color: var(--color-blue-grey);
+}
+
+/* Links keep a 24px tap height (WCAG 2.5.8) */
+.breadcrumb a {
+  display: inline-block;
+  padding-block: 2px;
+}
+
+/* Current page – not underlined, bold, still a link to itself */
+.breadcrumb a[aria-current="page"] {
+  font-weight: var(--font-bold);
+  text-decoration: none;
+}
+
+
+/* -------------------------------------------------------------------------------------
    9. Emergency signpost banner
    Red is reserved for emergency and errors.
 */

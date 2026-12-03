@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/emergency.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +116,162 @@
   </header>
 
   <main id="main">
-    <!-- Emergency help page content goes here -->
+    <!-- Emergency help page (Table 5.3.1): the banner's content, extended with more numbers,
+         what to say, what to do and non-urgent help. Numbers checked on gov.pl, pacjent.gov.pl,
+         nfz.gov.pl and wroclaw.pl (December 2026).
+         Desktop: the guide in the main column, all phone numbers in a side column.
+         Mobile: the side column comes after the guide; 112 stays at the top in the red box. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+        <ol>
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li>Pomoc</li>
+          <li><a href="../../pl/pilna-pomoc/" aria-current="page">Pilna pomoc</a></li>
+        </ol>
+      </nav>
+
+      <h1>Pilna pomoc</h1>
+      <p class="page__intro">Skorzystaj z tej strony, jeśli Ty lub ktoś inny potrzebuje pomocy teraz. <span lang="en">Community Wellbeing Hub</span> nie jest służbą ratunkową. Nie możemy wysłać pomocy i możemy nie od razu zobaczyć pilne wiadomości.</p>
+
+      <div class="emergency-layout">
+
+        <div class="emergency-layout__main">
+
+          <!-- Same content as the banner, in the same red: 112, crisis helplines -->
+          <section class="emergency-alert" aria-labelledby="alert-title">
+            <h2 id="alert-title">
+              <img class="icon" src="../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+              Zagrożenie teraz? Zadzwoń pod 112
+            </h2>
+            <p>Dzwoń pod 112, gdy zagrożone jest czyjeś życie lub zdrowie albo dzieje się przestępstwo. Połączenie jest bezpłatne i działa z każdego telefonu, także bez środków na koncie i bez karty SIM.</p>
+            <ul class="emergency-alert__actions" role="list">
+              <li><a class="btn emergency-alert__call" href="tel:112">
+                <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+                112
+              </a></li>
+              <li><a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">Telefony zaufania <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+            </ul>
+          </section>
+
+          <!-- Reassurance before the guide – people in distress may struggle to think clearly -->
+          <section class="guide-section" aria-labelledby="reassure-title">
+            <h2 id="reassure-title">Pomoc jest blisko</h2>
+          <p>Jeśli czujesz strach, przytłoczenie albo nie wiesz, co zrobić, możesz poprosić o pomoc. Nie musisz szukać odpowiednich słów. Osoby, które odbierają telefon, są przygotowane, żeby słuchać, i przeprowadzą Cię przez rozmowę.</p>
+          <p>Wszystkie numery zaczynające się od 800 i 116 na tej stronie są bezpłatne, a pod numerami 116 123 i 116 111 nie musisz podawać imienia i nazwiska.</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="say-title">
+            <h2 id="say-title">Co powiedzieć, gdy dzwonisz pod 112</h2>
+            <ol class="steps-list">
+            <li>Co się stało, na przykład ktoś zasłabł albo wybuchł pożar.</li>
+            <li>Gdzie jesteś: miejscowość, ulica, numer budynku i mieszkania albo charakterystyczne miejsce w pobliżu.</li>
+            <li>Kto potrzebuje pomocy: ile osób i czy są przytomne i oddychają.</li>
+            <li>Swoje imię i nazwisko oraz numer telefonu.</li>
+            </ol>
+            <p>Odpowiadaj na pytania operatora i nie rozłączaj się, dopóki Ci tego nie powie.</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="wait-title">
+            <h2 id="wait-title">Zanim przyjedzie pomoc</h2>
+            <ul class="tick-list">
+            <li>Zadbaj o swoje bezpieczeństwo. Nie narażaj się, żeby komuś pomóc.</li>
+            <li>Jeśli to bezpieczne, zostań przy tej osobie i postępuj zgodnie z poleceniami operatora.</li>
+            <li>Nie zajmuj telefonu, bo operator może oddzwonić.</li>
+            <li>Jeśli możesz, poproś kogoś, żeby wyszedł na spotkanie karetki.</li>
+            </ul>
+            <p class="emergency-note emergency-note--strong">Jeśli myślisz o odebraniu sobie życia i nie możesz zadbać o swoje bezpieczeństwo, zadzwoń pod 112 albo idź na najbliższy szpitalny oddział ratunkowy (SOR).</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="hub-title">
+            <h2 id="hub-title">Codzienne wsparcie w Hubie</h2>
+            <p>Nasze wydarzenia i lokalne usługi mogą pomóc w stresie, samotności i codziennym samopoczuciu.</p>
+            <ul class="link-list">
+            <li><a href="../../pl/uslugi/">Znajdź usługę</a></li>
+            <li><a href="../../pl/wydarzenia/">Przeglądaj wydarzenia</a></li>
+            <li><a href="../../pl/kontakt/">Skontaktuj się z nami</a></li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Side column with every phone number, grouped -->
+        <aside class="emergency-layout__aside" aria-label="Numery telefonów">
+        <section class="number-group number-group--emergency" aria-labelledby="numbers-title">
+          <h2 id="numbers-title">Numery alarmowe</h2>
+          <p class="number-group__meta">Bezpłatnie, całą dobę</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:112">112 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Każdy nagły wypadek: pogotowie, policja lub straż pożarna. Operator powiadomi właściwe służby.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:999">999 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Pogotowie ratunkowe</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:997">997 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Policja</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:998">998 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Straż pożarna</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="support-title">
+          <h2 id="support-title">Gdy jest Ci ciężko i chcesz porozmawiać</h2>
+          <p class="number-group__meta">Bezpłatnie, całą dobę</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800702222">800&nbsp;70&nbsp;2222 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Wsparcie dla dorosłych w kryzysie psychicznym i dla ich bliskich.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:116123">116&nbsp;123 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Wsparcie emocjonalne dla dorosłych w trudnym momencie.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:116111">116&nbsp;111 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Telefon zaufania dla dzieci i młodzieży.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800120002">800&nbsp;120&nbsp;002 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Niebieska Linia: pomoc, gdy doświadczasz przemocy domowej lub jesteś jej świadkiem.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="local-title">
+          <h2 id="local-title">We Wrocławiu</h2>
+          <p class="number-group__meta">Całą dobę, opłata jak za zwykłe połączenie</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48717964085">71&nbsp;796&nbsp;40&nbsp;85 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Ośrodek Interwencji Kryzysowej, ul. Rydygiera 45a. Wsparcie w kryzysie i bezpieczne schronienie dla mieszkańców Wrocławia.</p>
+            </li>
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48717766200">71&nbsp;776&nbsp;62&nbsp;00 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Dolnośląskie Centrum Zdrowia Psychicznego, całodobowy dyżur.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="number-group" aria-labelledby="nonurgent-title">
+          <h2 id="nonurgent-title">Pomoc, która nie jest pilna</h2>
+          <p class="number-group__meta">Bezpłatnie, całą dobę</p>
+          <ul class="number-list" role="list">
+            <li class="number-item">
+              <a class="number-item__number" href="tel:+48800190590">800&nbsp;190&nbsp;590 <img class="icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20"></a>
+              <p>Telefoniczna Informacja Pacjenta NFZ. Powie Ci, gdzie jest najbliższy lekarz nocnej i świątecznej opieki, szpital lub apteka. Konsultanci mówią w kilku językach, także po ukraińsku.</p>
+            </li>
+          </ul>
+          <h3>Lekarz w nocy i w święta</h3>
+          <p>Jeśli nagle zachorujesz, gdy Twoja przychodnia jest zamknięta (w dni powszednie od 18:00 do 8:00 oraz całą dobę w weekendy i święta), możesz pójść do punktu nocnej i świątecznej opieki zdrowotnej.</p>
+        </section>
+        </aside>
+
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
