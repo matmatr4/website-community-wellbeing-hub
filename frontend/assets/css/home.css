@@ -119,6 +119,12 @@
   background-color: var(--color-pale-sky);
 }
 
+/* The last section has its own background, so the footer sits right below it
+   instead of leaving a white strip */
+.site-footer {
+  margin-top: 0;
+}
+
 /* The 3 steps are read in order: one column until desktop, then 3 in a row.
    (The usual 2-column tablet grid would leave step 3 alone on its own row.) */
 @media (min-width: 768px) and (max-width: 1099px) {

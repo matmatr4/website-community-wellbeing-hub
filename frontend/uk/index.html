@@ -202,7 +202,8 @@
     <div class="container">
       <div class="footer-grid">
 
-        <!-- Placeholder contact details – replace with the Hub's real ones -->
+        <!-- Placeholder contact details – replace with the Hub's real ones.
+             &nbsp; (non-breaking space) keeps the phone number on one line -->
         <section aria-labelledby="footer-contact">
           <h2 id="footer-contact">Звʼязатися з нами</h2>
           <address class="footer-contact">
@@ -213,7 +214,7 @@
               </li>
               <li>
                 <img class="icon" src="../assets/icons/white/phone.svg" alt="" width="20" height="20">
-                <a href="tel:+48710000000">+48 71 000 00 00</a>
+                <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a>
               </li>
               <li>
                 <img class="icon" src="../assets/icons/white/envelope.svg" alt="" width="20" height="20">
@@ -250,13 +251,28 @@
           </ul>
         </nav>
 
+        <!-- Urgent help – red like the emergency banner and with the same links (112, crisis helplines, emergency help page),
+             so it is recognised as the same thing -->
         <section class="footer-urgent" aria-labelledby="footer-urgent">
-          <h2 id="footer-urgent">Потрібна термінова допомога?</h2>
+          <h2 id="footer-urgent">
+            <img class="icon" src="../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+            Потрібна термінова допомога?
+          </h2>
           <p>Це не екстрений сайт.</p>
           <ul class="footer-list">
-            <li><a href="tel:112">Екстрений номер: 112</a></li>
-            <li><a href="tel:116123">Лінія підтримки для дорослих: 116 123</a></li>
-            <li><a href="../uk/ekstrena-dopomoha/">Більше екстреної допомоги</a></li>
+            <!-- Only the number is the link; the small phone icon comes after it, like the icon after "Crisis helplines" -->
+            <li>
+              Екстрений номер:
+              <a href="tel:112"><strong>112</strong> <img class="icon footer-urgent__phone" src="../assets/icons/white/phone.svg" alt="" width="16" height="16"></a>
+            </li>
+            <li>
+              <a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">
+                Гарячі лінії
+                <img class="icon" src="../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20">
+                <span class="visually-hidden">(відкривається в новій вкладці)</span>
+              </a>
+            </li>
+            <li><a href="../uk/ekstrena-dopomoha/"><strong>Екстрена допомога</strong></a></li>
           </ul>
         </section>
 

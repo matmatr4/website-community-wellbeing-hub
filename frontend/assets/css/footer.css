@@ -84,21 +84,43 @@
   padding-block: 4px;
 }
 
-/* Long details (the email address) may shrink and break onto a second line,
-   so nothing scrolls sideways at 320px / 400% zoom (WCAG 1.4.10) */
-.footer-contact li > * {
-  min-width: 0;
+/* Mobile only (one column): the email address may break onto a second line,
+   so nothing scrolls sideways at 320px / 400% zoom (WCAG 1.4.10).
+   On wider screens there is room, so it stays on one line. */
+@media (max-width: 767px) {
+  .footer-contact li > * {
+    min-width: 0;
+  }
+
+  .footer-contact a {
+    overflow-wrap: anywhere;
+  }
 }
 
-.footer-contact a {
-  overflow-wrap: anywhere;
-}
-
-/* "Urgent help" column – white box so it stands out from the sitemap */
+/* "Urgent help" column – red box so it stands out from the sitemap */
 .footer-urgent {
+  align-self: start;             /* box only as tall as its content */
   padding: var(--space-3);
-  border: var(--border-width) solid var(--color-white);
+  background-color: var(--color-red);   /* same red as the emergency banner; white text on it is about 7:1 */
   border-radius: var(--radius);
+}
+
+/* Heading with the warning icon in front, like the banner */
+.footer-urgent h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Links with their icon after the text */
+.footer-urgent .footer-list a {
+  gap: var(--space-1);
+}
+
+/* Phone icon after 112 – a bit smaller than the other icons */
+.footer-urgent__phone {
+  width: 1em;
+  height: 1em;
 }
 
 /* Bottom line – copyright, separated by a faint line */

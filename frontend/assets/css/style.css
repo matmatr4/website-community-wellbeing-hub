@@ -367,13 +367,15 @@ a:hover {
   font-size: var(--text-small);
 }
 
-/* Banner content: icon, message and links in a row, wrapping on mobile */
+/* Banner content: icon, message and links in a centred row, wrapping on mobile */
 .emergency-banner .container {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;       /* centred on every screen size */
   gap: var(--space-1) var(--space-2);
   padding-block: var(--space-1);
+  text-align: center;            /* wrapped lines stay centred too */
 }
 
 /* Banner links (112, crisis helplines, Emergency Help page) */
