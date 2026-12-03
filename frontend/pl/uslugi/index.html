@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usługi - Community Wellbeing Hub Wrocław</title>
+  <meta name="description" content="Usługi - Community Wellbeing Hub Wrocław: bezpłatne wydarzenia, grupy i usługi wsparcia we Wrocławiu.">
+
+  <!-- Language versions (replace with full https:// URLs once the site is hosted) -->
+  <link rel="alternate" hreflang="pl" href="../../pl/uslugi/">
+  <link rel="alternate" hreflang="en" href="../../en/services/">
+  <link rel="alternate" hreflang="uk" href="../../uk/posluhy/">
+  <link rel="alternate" hreflang="x-default" href="../../">
+
+  <!-- Marks that JS works, so the mobile menu can collapse (header.css) -->
+  <script>
+    // Add the class "js" to <html>. Runs before the page is drawn, so the mobile menu starts closed without flashing open first
+    document.documentElement.classList.add("js");
+  </script>
+
+  <!-- Menu button script – "defer" runs it after the page has loaded -->
+  <script src="../../assets/js/menu.js" defer></script>
+
+  <!-- Browser tab icon -->
+  <link rel="icon" href="../../assets/icons/logo/logo.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/header.css">
+  <link rel="stylesheet" href="../../assets/css/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści głównej</a>
+
+  <!-- Emergency signpost – on every page.
+       Links to other websites open in a new tab (target="_blank"); rel="noopener noreferrer" stops the
+       other site from controlling this tab, and hidden text tells screen-reader users about the new tab -->
+  <div class="emergency-banner" role="region" aria-label="Informacje alarmowe">
+    <div class="container">
+      <!-- Shorter wording below desktop width (1100px) so the banner doesn't fill the screen; only one version is shown and read out.
+           "Call 112" sits in a no-wrap span, so 112 never ends up alone on a line -->
+      <span class="emergency-banner__message">
+        <img class="icon" src="../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+        <span class="emergency-banner__long">To nie jest strona ratunkowa. W nagłym wypadku <span class="emergency-banner__call">dzwoń <a href="tel:112"><strong>112</strong></a></span></span>
+        <span class="emergency-banner__short">To nie jest strona ratunkowa. <span class="emergency-banner__call">Dzwoń <a href="tel:112"><strong>112</strong></a></span></span>
+      </span>
+      <span class="emergency-banner__divider" aria-hidden="true">|</span>
+      <a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">
+        Telefony zaufania
+        <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20">
+        <span class="visually-hidden">(otwiera się w nowej karcie)</span>
+      </a>
+      <span class="emergency-banner__divider" aria-hidden="true">|</span>
+      <a href="../../pl/pilna-pomoc/"><strong>Pilna pomoc</strong></a>
+    </div>
+  </div>
+
+  <!-- Language switcher – visible at every width, links to the same page in each language -->
+  <nav class="lang-bar" aria-label="Język">
+    <div class="container">
+      <ul>
+        <li><a href="../../pl/uslugi/" hreflang="pl" lang="pl" aria-current="true">PL<span class="visually-hidden"> - Polski</span></a></li>
+        <li><a href="../../en/services/" hreflang="en" lang="en">EN<span class="visually-hidden"> - English</span></a></li>
+        <li><a href="../../uk/posluhy/" hreflang="uk" lang="uk">UA<span class="visually-hidden"> - Українська</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a class="logo" href="../../pl/">
+        <img class="logo__mark" src="../../assets/icons/logo/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text" lang="en"><span>Community</span> <span>Wellbeing Hub</span></span>
+      </a>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="../../pl/rezerwacja/">Zarezerwuj</a>
+        <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-toggle__open">
+            <img class="icon" src="../../assets/icons/ocean/bars.svg" alt="" width="20" height="20">
+            Menu
+          </span>
+          <span class="menu-toggle__close">
+            <img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="20" height="20">
+            Zamknij
+          </span>
+        </button>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="Menu główne">
+        <ul class="main-nav__list">
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li><a href="../../pl/wydarzenia/">Wydarzenia</a></li>
+          <li><a href="../../pl/uslugi/" aria-current="page">Usługi</a></li>
+          <li><a href="../../pl/kontakt/">Kontakt</a></li>
+          <li><a href="../../pl/aktualnosci/">Aktualności</a></li>
+          <li><a href="../../pl/o-nas/">O nas</a></li>
+          <li>
+            <details class="nav-dropdown">
+              <summary class="nav-dropdown__toggle">
+                Pomoc
+                <img class="icon nav-dropdown__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+              </summary>
+              <ul class="nav-dropdown__menu">
+                <li><a href="../../pl/najczestsze-pytania/">Najczęstsze pytania</a></li>
+                <li><a href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a></li>
+                <li><a href="../../pl/pilna-pomoc/">Pilna pomoc</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Services page content goes here -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Placeholder contact details – replace with the Hub's real ones -->
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Kontakt z nami</h2>
+          <address class="footer-contact">
+            <ul class="footer-list">
+              <li>
+                <img class="icon" src="../../assets/icons/white/location-dot.svg" alt="" width="20" height="20">
+                <span>ul. Przykładowa 1<br>50-001 Wrocław</span>
+              </li>
+              <li>
+                <img class="icon" src="../../assets/icons/white/phone.svg" alt="" width="20" height="20">
+                <a href="tel:+48710000000">+48 71 000 00 00</a>
+              </li>
+              <li>
+                <img class="icon" src="../../assets/icons/white/envelope.svg" alt="" width="20" height="20">
+                <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>
+              </li>
+              <li>
+                <img class="icon" src="../../assets/icons/white/clock.svg" alt="" width="20" height="20">
+                <span>Od poniedziałku do piątku, od 9:00 do 17:00<br>W soboty od 10:00 do 14:00</span>
+              </li>
+            </ul>
+          </address>
+        </section>
+
+        <nav aria-labelledby="footer-pages">
+          <h2 id="footer-pages">Strony</h2>
+          <ul class="footer-list">
+            <li><a href="../../pl/">Strona główna</a></li>
+            <li><a href="../../pl/wydarzenia/">Wydarzenia</a></li>
+            <li><a href="../../pl/uslugi/" aria-current="page">Usługi</a></li>
+            <li><a href="../../pl/rezerwacja/">Zarezerwuj wydarzenie</a></li>
+            <li><a href="../../pl/aktualnosci/">Aktualności i historie</a></li>
+            <li><a href="../../pl/o-nas/">O nas</a></li>
+            <li><a href="../../pl/kontakt/">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-help">
+          <h2 id="footer-help">Pomoc i informacje</h2>
+          <ul class="footer-list">
+            <li><a href="../../pl/najczestsze-pytania/">Najczęstsze pytania</a></li>
+            <li><a href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a></li>
+            <li><a href="../../pl/polityka-prywatnosci/">Polityka prywatności</a></li>
+            <li><a href="../../pl/deklaracja-dostepnosci/">Deklaracja dostępności</a></li>
+          </ul>
+        </nav>
+
+        <section class="footer-urgent" aria-labelledby="footer-urgent">
+          <h2 id="footer-urgent">Potrzebujesz pilnej pomocy?</h2>
+          <p>To nie jest strona ratunkowa.</p>
+          <ul class="footer-list">
+            <li><a href="tel:112">Numer alarmowy: 112</a></li>
+            <li><a href="tel:116123">Telefon zaufania dla dorosłych: 116 123</a></li>
+            <li><a href="../../pl/pilna-pomoc/">Więcej o pilnej pomocy</a></li>
+          </ul>
+        </section>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Community Wellbeing Hub, Wrocław</p>
+        <p>Ikony: <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener noreferrer">Font Awesome <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a> (CC BY 4.0)</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

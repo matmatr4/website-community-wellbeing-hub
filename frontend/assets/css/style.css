@@ -171,14 +171,10 @@ h4 {
   color: var(--color-ocean);
 }
 
-h1 { font-size: var(--text-h1); } 
-/* page title – one per page */
-h2 { font-size: var(--text-h2); }
-/* section titles */
-h3 { font-size: var(--text-h3); }
-/* card / sub-section titles */
-h4 { font-size: var(--text-body); }
-/* small headings, same size as body */
+h1 { font-size: var(--text-h1); }    /* page title – one per page */
+h2 { font-size: var(--text-h2); }    /* section titles */
+h3 { font-size: var(--text-h3); }    /* card / sub-section titles */
+h4 { font-size: var(--text-body); }  /* small headings, same size as body */
 
 /* <p> – space below each paragraph, lines kept to a readable length as 45-75 characters are easiest to read in one line */
 p {
@@ -354,12 +350,14 @@ a:hover {
   color: var(--color-white);
 }
 
-/* Message: warning icon, text and 112 stay together */
-.emergency-banner__message {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 4px;
+/* Message: warning icon and text flow as one sentence */
+.emergency-banner__message .icon {
+  margin-right: 4px;
+}
+
+/* "Call 112" never breaks across lines, so 112 is never left alone */
+.emergency-banner__call {
+  white-space: nowrap;
 }
 
 /* Mobile and tablet: short message, no dividers, so the banner stays short */
@@ -431,12 +429,4 @@ a:hover {
   width: var(--icon-size);
   height: var(--icon-size);
   vertical-align: -0.2em;         /* line up with the middle of the text */
-}
-
-
-/* -------------------------------------------------------------------------------------
-   Simple text pages (privacy policy, accessibility statement) – space above and below
-*/
-.page-content {
-  padding-block: var(--space-6);
 }

@@ -45,6 +45,12 @@
   text-decoration-thickness: 2px;
 }
 
+/* Current page – bold AND thicker underline, same as the header menu (never colour alone) */
+.site-footer a[aria-current="page"] {
+  font-weight: var(--font-bold);
+  text-decoration-thickness: 2px;
+}
+
 /* Focus ring turns white so it's visible on dark blue */
 .site-footer :focus-visible {
   outline-color: var(--color-white);
@@ -76,6 +82,16 @@
   gap: 12px;
   min-height: var(--target-min);
   padding-block: 4px;
+}
+
+/* Long details (the email address) may shrink and break onto a second line,
+   so nothing scrolls sideways at 320px / 400% zoom (WCAG 1.4.10) */
+.footer-contact li > * {
+  min-width: 0;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
 }
 
 /* "Urgent help" column – white box so it stands out from the sitemap */

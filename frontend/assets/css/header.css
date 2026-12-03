@@ -81,6 +81,34 @@
   padding-inline: var(--space-2);
 }
 
+/* Narrow phones and 400% zoom (below 400px): tighter spacing so the longer Polish and
+   Ukrainian labels ("Zamknij", "Закрити") fit without sideways scrolling (WCAG 1.4.10) */
+@media (max-width: 399px) {
+  .site-header__inner {
+    column-gap: var(--space-1);
+  }
+
+  .site-header__actions {
+    gap: 4px;
+  }
+
+  .site-header__actions .btn {
+    padding-inline: var(--space-1);
+  }
+
+  .menu-toggle__open,
+  .menu-toggle[aria-expanded="true"] .menu-toggle__close {
+    gap: 4px;
+  }
+}
+
+/* Below 360px (320px = 400% zoom): a little less button padding for the Ukrainian "Закрити" */
+@media (max-width: 359px) {
+  .site-header__actions .btn {
+    padding-inline: 6px;
+  }
+}
+
 /* Menu button – hidden without JS (menu is always shown instead) */
 .menu-toggle {
   display: none;
@@ -212,7 +240,7 @@
   .main-nav__list {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0 var(--space-1);
+    gap: 0;                       /* links have 8px padding each side, so text is 16px apart – leaves room for longer Polish and Ukrainian words */
     margin-top: var(--space-1);
     border-top: 0;
   }
@@ -250,6 +278,7 @@
   .site-header__inner {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "logo nav actions";
+    column-gap: var(--space-1);   /* 8px – the Polish menu needs the extra room at 1100px */
   }
 
   .main-nav__list {
