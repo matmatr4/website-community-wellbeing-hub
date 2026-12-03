@@ -1,6 +1,14 @@
 /* Community Wellbeing Hub – global stylesheet
         Contains style used by all html files
         contains global declarations of fonts and colours
+
+        Order:
+        1–6   element styles – fonts, shared values, base elements, text, focus, screen-reader helpers
+        7–8   site-wide strips above the header – emergency banner and language bar
+              (the header and footer have their own files: header.css, footer.css)
+        9–16  global classes reused on many pages – container, page layout, icons, links,
+              buttons, cards, forms, breadcrumbs
+        Page-specific styles are in their own files: home.css, emergency.css, contact.css
 */
 
 /* -------------------------------------------------------------------------------------
@@ -27,11 +35,11 @@
   font-display: swap;
 }
 
-
 /* -------------------------------------------------------------------------------------
    2. Shared values – colours, text sizes, spacing, shapes
    Use these variables everywhere instead of typing hex codes or px values.
 */
+
 :root {
   /* Main palette – 60 / 30 / 10 rule */
   --color-white: #FFFFFF;          /* 60% – page background, cards, text on dark */
@@ -91,7 +99,6 @@
 @media (min-width: 1100px) {
   :root { --gutter: var(--space-4); }
 }
-
 
 /* -------------------------------------------------------------------------------------
    3. Base element defaults
@@ -155,7 +162,6 @@ textarea {
   }
 }
 
-
 /* -------------------------------------------------------------------------------------
    4. Text – headings, paragraphs and links
 */
@@ -213,7 +219,6 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-
 /* -------------------------------------------------------------------------------------
    5. Keyboard focus ring
    Square, 3px deep purple with a 2px gap – a colour used for nothing else
@@ -229,7 +234,6 @@ a:hover {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
-
 
 /* -------------------------------------------------------------------------------------
    6. Screen reader and keyboard helpers
@@ -268,9 +272,111 @@ a:hover {
   transform: none;
 }
 
+/* -------------------------------------------------------------------------------------
+   7. Emergency signpost banner
+   On every page, above the language bar. Red is reserved for emergency and errors.
+*/
+
+/* .emergency-banner – red strip at the very top of every page */
+.emergency-banner {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-size: var(--text-small);
+}
+
+/* Banner content: icon, message and links in a centred row, wrapping on mobile */
+.emergency-banner .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;       /* centred on every screen size */
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-1);
+  text-align: center;            /* wrapped lines stay centred too */
+}
+
+/* Banner links (112, crisis helplines, Emergency Help page) */
+.emergency-banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target-min);
+  color: var(--color-white);
+}
+
+/* Message: warning icon and text flow as one sentence */
+.emergency-banner__message .icon {
+  margin-right: 4px;
+}
+
+/* "Call 112" never breaks across lines, so 112 is never left alone */
+.emergency-banner__call {
+  white-space: nowrap;
+}
+
+/* Mobile and tablet: short message, no dividers, so the banner stays short */
+.emergency-banner__long,
+.emergency-banner__divider {
+  display: none;
+}
+
+/* Desktop: full message with dividers on one row */
+@media (min-width: 1100px) {
+  .emergency-banner__long,
+  .emergency-banner__divider {
+    display: inline;
+  }
+
+  .emergency-banner__short {
+    display: none;
+  }
+}
+
+/* Focus ring turns white so it's visible on red */
+.emergency-banner :focus-visible {
+  outline-color: var(--color-white);
+}
 
 /* -------------------------------------------------------------------------------------
-   7. Page width container
+   8. Language switcher bar – PL / EN / UA, visible at every width
+*/
+
+/* .lang-bar – pale blue strip under the banner */
+.lang-bar {
+  background-color: var(--color-pale-sky);
+  font-size: var(--text-small);
+}
+
+/* List of languages, aligned right */
+.lang-bar ul {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each language link – full 44px touch target */
+.lang-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  text-decoration: none;
+}
+
+/* Current language – bold AND underlined, never colour alone */
+.lang-bar a[aria-current="true"],
+.lang-bar a[aria-current="page"] {
+  font-weight: var(--font-bold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* -------------------------------------------------------------------------------------
+   9. Page width container
 */
 
 /* .container – centres content, max 1200px wide, with side padding */
@@ -281,9 +387,53 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
+/* -------------------------------------------------------------------------------------
+   10. Inner pages – page spacing and introduction
+   Used by every page except the homepage (emergency help, contact, …)
+*/
+
+/* .page – inner pages: space between the header and the page heading (48px mobile, 64px from tablet) */
+.page {
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .page { padding-top: var(--space-8); }
+}
+
+/* .page__intro – the introduction under the h1, one step larger than body text */
+.page__intro {
+  max-width: 34em;
+  font-size: var(--text-h3);
+}
 
 /* -------------------------------------------------------------------------------------
-   8. Buttons
+   11. Icons
+*/
+
+/* .icon – Font Awesome SVG icons used as <img>, sized to the text next to them */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;                 /* don't get squashed inside buttons/flex rows */
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: -0.2em;         /* line up with the middle of the text */
+}
+
+/* -------------------------------------------------------------------------------------
+   12. External links
+   Links to other websites open in a new tab and show the icon (see 11)
+*/
+
+/* .link-external – a link with the "opens another website" icon after it (Crisis helplines, Google Maps) */
+.link-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* -------------------------------------------------------------------------------------
+   13. Buttons
    Same shape everywhere: 8px corners, 48px high, 2px border (works on <a> and <button>)
 */
 
@@ -308,6 +458,7 @@ a:hover {
   cursor: pointer;
 }
 
+/* .btn on hover – pale blue background */
 .btn:hover {
   color: var(--color-ocean);
   background-color: var(--color-pale-sky);
@@ -318,15 +469,19 @@ a:hover {
   background-color: var(--color-sunflower);
 }
 
+/* .btn--primary on hover – darker yellow */
 .btn--primary:hover {
   background-color: var(--color-sunflower-hover);
 }
 
 /* -------------------------------------------------------------------------------------
-   Cards and card grid – used for content on every page (steps, services, events, news)
+   14. Cards and card grid
+   Used for content on many pages (steps, numbers, services, events, news).
    Style guide: 1px pale border, 20px padding, same structure everywhere
-   (title, details, tags, buttons at the bottom). 1 column mobile, 2 tablet, 3 desktop.
+   (title, details, tags, buttons at the bottom).
 */
+
+/* .card-grid – list of cards: 1 column on mobile, 2 on tablet, 3 on desktop */
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -344,6 +499,7 @@ a:hover {
   .card-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* .card – white box with a 1px pale border and 20px padding */
 .card {
   padding: 20px;
   background-color: var(--color-white);
@@ -356,45 +512,25 @@ a:hover {
   margin-bottom: 0;
 }
 
-
 /* -------------------------------------------------------------------------------------
-   Inner pages – space below the header and a larger introduction under the h1
+   15. Forms
+   Label above the field, hint (format indicator) below it, privacy box and
+   required consents at the end (contact form, booking form).
 */
-.page {
-  padding-top: var(--space-6);
-}
 
-@media (min-width: 768px) {
-  .page { padding-top: var(--space-8); }
-}
-
-.page__intro {
-  max-width: 34em;
-  font-size: var(--text-h3);
-}
-
-/* Link with the outside-website icon after it */
-.link-external {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-
-/* -------------------------------------------------------------------------------------
-   Forms – label above the field, hint (format indicator) below it
-   Fields: 48px high, 2px blue-grey border (3:1 against white), 8px corners
-*/
+/* .form__field – one label + field (+ hint) group */
 .form__field {
   margin-bottom: var(--space-3);
 }
 
+/* Labels – bold, above the field */
 .form label {
   display: block;
   margin-bottom: var(--space-1);
   font-weight: var(--font-bold);
 }
 
+/* Text fields – 48px high, 2px blue-grey border (3:1 against white), 8px corners */
 .form input,
 .form textarea {
   display: block;
@@ -408,6 +544,7 @@ a:hover {
   border-radius: var(--radius);
 }
 
+/* <textarea> – can only be resized taller, never wider than the page */
 .form textarea {
   resize: vertical;
 }
@@ -478,10 +615,12 @@ a:hover {
   cursor: pointer;
 }
 
-
 /* -------------------------------------------------------------------------------------
-   Breadcrumbs – "Home › Help › FAQ", shown on pages below the main menu (CP04)
+   16. Breadcrumbs
+   "Home › Help › FAQ" – shown on pages below the main menu (CP04)
 */
+
+/* .breadcrumb – the list in a row, wrapping on small screens */
 .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
@@ -509,116 +648,4 @@ a:hover {
 .breadcrumb a[aria-current="page"] {
   font-weight: var(--font-bold);
   text-decoration: none;
-}
-
-
-/* -------------------------------------------------------------------------------------
-   9. Emergency signpost banner
-   Red is reserved for emergency and errors.
-*/
-.emergency-banner {
-  background-color: var(--color-red);
-  color: var(--color-white);
-  font-size: var(--text-small);
-}
-
-/* Banner content: icon, message and links in a centred row, wrapping on mobile */
-.emergency-banner .container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;       /* centred on every screen size */
-  gap: var(--space-1) var(--space-2);
-  padding-block: var(--space-1);
-  text-align: center;            /* wrapped lines stay centred too */
-}
-
-/* Banner links (112, crisis helplines, Emergency Help page) */
-.emergency-banner a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: var(--target-min);
-  color: var(--color-white);
-}
-
-/* Message: warning icon and text flow as one sentence */
-.emergency-banner__message .icon {
-  margin-right: 4px;
-}
-
-/* "Call 112" never breaks across lines, so 112 is never left alone */
-.emergency-banner__call {
-  white-space: nowrap;
-}
-
-/* Mobile and tablet: short message, no dividers, so the banner stays short */
-.emergency-banner__long,
-.emergency-banner__divider {
-  display: none;
-}
-
-/* Desktop: full message with dividers on one row */
-@media (min-width: 1100px) {
-  .emergency-banner__long,
-  .emergency-banner__divider {
-    display: inline;
-  }
-
-  .emergency-banner__short {
-    display: none;
-  }
-}
-
-/* Focus ring turns white so it's visible on red */
-.emergency-banner :focus-visible {
-  outline-color: var(--color-white);
-}
-
-
-/* -------------------------------------------------------------------------------------
-   10. Language switcher bar – PL / EN / UA, visible at every width
-*/
-.lang-bar {
-  background-color: var(--color-pale-sky);
-  font-size: var(--text-small);
-}
-
-/* List of languages, aligned right */
-.lang-bar ul {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Each language link – full 44px touch target */
-.lang-bar a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--target-min);
-  min-height: var(--target-min);
-  text-decoration: none;
-}
-
-/* Current language – bold AND underlined, never colour alone */
-.lang-bar a[aria-current="true"],
-.lang-bar a[aria-current="page"] {
-  font-weight: var(--font-bold);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-/* -------------------------------------------------------------------------------------
-   11. SVG icons
-*/
-.icon {
-  display: inline-block;
-  flex-shrink: 0;                 /* don't get squashed inside buttons/flex rows */
-  width: var(--icon-size);
-  height: var(--icon-size);
-  vertical-align: -0.2em;         /* line up with the middle of the text */
 }
