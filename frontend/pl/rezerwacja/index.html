@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/booking.css">
+  <script src="../../assets/js/booking.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +117,372 @@
   </header>
 
   <main id="main">
-    <!-- Book an event page content goes here -->
+    <!-- Booking page: three numbered steps with a progress indicator,
+         booking guide and running summary, checks when leaving a field or pressing Next,
+         a check-your-booking step with Edit buttons and a double-booking warning,
+         then the confirmation. Progress is kept while the browser tab is open.
+         All text is written here; booking.js only shows, hides and copies it -->
+    <div class="container page booking">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li><a href="../../pl/rezerwacja/" aria-current="page">Rezerwacja</a></li>
+        </ol>
+      </nav>
+
+      <h1>Rezerwacja</h1>
+      <p class="booking__intro">Zarezerwuj miejsce na wydarzeniu w trzech krótkich krokach. Zajmie to około 2 minut.</p>
+
+      <!-- Progress indicator – the current step has aria-current="step", finished steps say "completed" -->
+      <ol class="booking-steps" aria-label="Kroki rezerwacji">
+        <li class="booking-steps__step" id="progress-1"><span class="booking-steps__number" aria-hidden="true">1</span> Wydarzenie<span class="visually-hidden booking-steps__done" hidden> (ukończono)</span></li>
+        <li class="booking-steps__step" id="progress-2"><span class="booking-steps__number" aria-hidden="true">2</span> Twoje dane<span class="visually-hidden booking-steps__done" hidden> (ukończono)</span></li>
+        <li class="booking-steps__step" id="progress-3"><span class="booking-steps__number" aria-hidden="true">3</span> Sprawdź i wyślij<span class="visually-hidden booking-steps__done" hidden> (ukończono)</span></li>
+      </ol>
+
+      <div class="booking__layout">
+        <div class="booking__main">
+
+          <!-- Error summary – shown when Next or Send is pressed with something missing or wrong -->
+          <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+            <h2 class="error-summary__title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Popraw te pola, aby przejść dalej</h2>
+            <ul>
+              <li data-error="event-required" hidden><a href="#event">Wybierz wydarzenie</a></li>
+              <li data-error="session-required" hidden><a href="#session-placeholder">Wybierz datę i godzinę</a></li>
+              <li data-error="who-required" hidden><a href="#who-me">Wybierz, dla kogo rezerwujesz</a></li>
+              <li data-error="attendee-name-required" hidden><a href="#attendee-name">Wpisz imię i nazwisko</a></li>
+              <li data-error="attendee-name-format" hidden><a href="#attendee-name">Imię i nazwisko może zawierać tylko litery, spacje, łączniki (-) i apostrofy ('). Na przykład: Anna Kowalska</a></li>
+              <li data-error="attendee-email-required" hidden><a href="#attendee-email">Wpisz adres e-mail</a></li>
+              <li data-error="attendee-email-format" hidden><a href="#attendee-email">Wpisz adres e-mail ze znakiem @ i kropką. Na przykład: anna.kowalska@example.com</a></li>
+              <li data-error="attendee-phone-required" hidden><a href="#attendee-phone">Wpisz numer telefonu</a></li>
+              <li data-error="attendee-phone-format" hidden><a href="#attendee-phone">Wpisz numer telefonu zaczynający się od + i numeru kierunkowego kraju. Na przykład: +48 600 123 456</a></li>
+              <li data-error="booker-name-required" hidden><a href="#booker-name">Osoba rezerwująca: Wpisz imię i nazwisko</a></li>
+              <li data-error="booker-name-format" hidden><a href="#booker-name">Osoba rezerwująca: Imię i nazwisko może zawierać tylko litery, spacje, łączniki (-) i apostrofy ('). Na przykład: Anna Kowalska</a></li>
+              <li data-error="booker-email-required" hidden><a href="#booker-email">Osoba rezerwująca: Wpisz adres e-mail</a></li>
+              <li data-error="booker-email-format" hidden><a href="#booker-email">Osoba rezerwująca: Wpisz adres e-mail ze znakiem @ i kropką. Na przykład: anna.kowalska@example.com</a></li>
+              <li data-error="consent-privacy-required" hidden><a href="#consent-privacy">Zaznacz to pole, aby zaakceptować politykę prywatności</a></li>
+              <li data-error="consent-attendee-required" hidden><a href="#consent-attendee">Zaznacz to pole, aby potwierdzić zgodę tej osoby</a></li>
+            </ul>
+          </div>
+
+          <!-- Sent to the backend later. Every field's name is what the backend receives, e.g. session=yoga-0213.
+               "lang" tells the backend which language to write the confirmation email in. -->
+          <form class="form booking-form" id="booking-form" method="post" novalidate>
+            <input type="hidden" name="lang" value="pl">
+
+            <!-- Step 1 – event, date and time, and who the booking is for -->
+            <section class="booking-step card" id="step-1" aria-labelledby="step-1-title">
+              <p class="booking-step__count">Krok 1 z 3</p>
+              <h2 id="step-1-title" tabindex="-1">Wybierz wydarzenie</h2>
+
+              <div class="form__field" id="field-event">
+                <label for="event">Wydarzenie <span class="form__required">(wymagane)</span></label>
+                <select id="event" name="event" required>
+                  <option value="">Wybierz wydarzenie</option>
+                  <option value="toddlers" data-place="Hub, sala zabaw" data-cost="Bezpłatnie">Poranek dla rodziców i maluchów</option>
+                  <option value="stress" data-place="Online – link wyślemy e-mailem" data-cost="Bezpłatnie">Jak radzić sobie ze stresem (online)</option>
+                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Bezpłatnie">Grupa spacerowa</option>
+                  <option value="parents" data-place="Hub, sala 2" data-cost="Bezpłatnie">Grupa wsparcia dla samodzielnych rodziców</option>
+                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Bezpłatnie">Joga w parku</option>
+                  <option value="art" data-place="Hub, pracownia" data-cost="25 zł">Warsztaty arteterapii</option>
+                </select>
+                <div class="form__errors" aria-live="polite">
+                  <p class="form__error" id="event-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wybierz wydarzenie</p>
+                </div>
+              </div>
+
+              <!-- Date and time – one list per event; only the list for the chosen event is shown -->
+              <div class="form__field" id="field-session">
+                <label for="session-placeholder" id="session-label">Data i godzina <span class="form__required">(wymagane)</span></label>
+                <select class="session-select" id="session-placeholder" aria-describedby="session-hint" disabled>
+                  <option value="">Najpierw wybierz wydarzenie</option>
+                </select>
+                <select class="session-select" id="session-toddlers" name="session" data-event="toddlers" aria-describedby="session-hint" hidden disabled>
+                  <option value="">Wybierz datę i godzinę</option>
+                  <option value="toddlers-0201" data-date="Poniedziałek 1 lutego" data-time="10:00–11:30">Poniedziałek 1 lutego, 10:00–11:30</option>
+                  <option value="toddlers-0208" data-date="Poniedziałek 8 lutego" data-time="10:00–11:30">Poniedziałek 8 lutego, 10:00–11:30</option>
+                </select>
+                <select class="session-select" id="session-stress" name="session" data-event="stress" aria-describedby="session-hint" hidden disabled>
+                  <option value="">Wybierz datę i godzinę</option>
+                  <option value="stress-0201" data-date="Poniedziałek 1 lutego" data-time="19:00–20:00">Poniedziałek 1 lutego, 19:00–20:00</option>
+                  <option value="stress-0208" data-date="Poniedziałek 8 lutego" data-time="19:00–20:00">Poniedziałek 8 lutego, 19:00–20:00</option>
+                </select>
+                <select class="session-select" id="session-walk" name="session" data-event="walk" aria-describedby="session-hint" hidden disabled>
+                  <option value="">Wybierz datę i godzinę</option>
+                  <option value="walk-0202" data-date="Wtorek 2 lutego" data-time="11:00–12:00">Wtorek 2 lutego, 11:00–12:00</option>
+                  <option value="walk-0209" data-date="Wtorek 9 lutego" data-time="11:00–12:00">Wtorek 9 lutego, 11:00–12:00</option>
+                </select>
+                <select class="session-select" id="session-parents" name="session" data-event="parents" aria-describedby="session-hint" hidden disabled>
+                  <option value="">Wybierz datę i godzinę</option>
+                  <option value="parents-0203" data-date="Środa 3 lutego" data-time="17:30–19:00">Środa 3 lutego, 17:30–19:00</option>
+                  <option value="parents-0210" data-date="Środa 10 lutego" data-time="17:30–19:00">Środa 10 lutego, 17:30–19:00</option>
+                </select>
+                <select class="session-select" id="session-yoga" name="session" data-event="yoga" aria-describedby="session-hint" hidden disabled>
+                  <option value="">Wybierz datę i godzinę</option>
+                  <option value="yoga-0206" disabled>Sobota 6 lutego, 10:00–11:00 (brak miejsc)</option>
+                  <option value="yoga-0213" data-date="Sobota 13 lutego" data-time="10:00–11:00">Sobota 13 lutego, 10:00–11:00</option>
+                </select>
+                <select class="session-select" id="session-art" name="session" data-event="art" aria-describedby="session-hint" hidden disabled>
+                  <option value="">Wybierz datę i godzinę</option>
+                  <option value="art-0206" data-date="Sobota 6 lutego" data-time="14:00–16:00">Sobota 6 lutego, 14:00–16:00</option>
+                  <option value="art-0213" disabled>Sobota 13 lutego, 14:00–16:00 (brak miejsc)</option>
+                </select>
+                <p class="form__hint" id="session-hint">Nie można wybrać terminów, na które nie ma już miejsc.</p>
+                <div class="form__errors" aria-live="polite">
+                  <p class="form__error" id="session-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wybierz datę i godzinę</p>
+                </div>
+              </div>
+
+              <fieldset class="form__field form__group" id="field-who" aria-describedby="who-hint">
+                <legend>Dla kogo rezerwujesz? <span class="form__required">(wymagane)</span></legend>
+                <p class="form__hint" id="who-hint">Jeśli rezerwujesz dla innej osoby, poprosimy o jej dane i Twoje.</p>
+                <div class="form__check">
+                  <input id="who-me" name="who" type="radio" value="me" required>
+                  <label for="who-me">Dla siebie</label>
+                </div>
+                <div class="form__check">
+                  <input id="who-other" name="who" type="radio" value="other">
+                  <label for="who-other">Dla innej osoby</label>
+                </div>
+                <div class="form__errors" aria-live="polite">
+                  <p class="form__error" id="who-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wybierz, dla kogo rezerwujesz</p>
+                </div>
+              </fieldset>
+
+              <div class="booking-step__buttons">
+                <button class="btn btn--primary" type="button" id="next-1">Dalej: Twoje dane</button>
+              </div>
+            </section>
+
+            <!-- Step 2 – details of the person coming, and of the person booking if it's someone else,
+                 then the privacy box with the required consents and an optional, unticked news box -->
+            <section class="booking-step card" id="step-2" aria-labelledby="step-2-title">
+              <p class="booking-step__count">Krok 2 z 3</p>
+              <h2 id="step-2-title" tabindex="-1">Wpisz dane</h2>
+
+              <fieldset class="booking-form__group">
+                <legend><span class="for-me">Twoje dane</span><span class="for-other" hidden>Dane osoby, która przyjdzie</span></legend>
+                <div class="form__field" id="field-attendee-name">
+                  <label for="attendee-name">Imię i nazwisko <span class="form__required">(wymagane)</span></label>
+                  <input id="attendee-name" name="attendee_name" type="text" autocomplete="name" required aria-describedby="attendee-name-hint" data-check="name">
+                  <p class="form__hint" id="attendee-name-hint">Na przykład: Anna Kowalska</p>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="attendee-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz imię i nazwisko</p>
+                    <p class="form__error" id="attendee-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Imię i nazwisko może zawierać tylko litery, spacje, łączniki (-) i apostrofy ('). Na przykład: Anna Kowalska</p>
+                  </div>
+                </div>
+                <div class="form__field" id="field-attendee-email">
+                  <label for="attendee-email">Adres e-mail <span class="form__required">(wymagane)</span></label>
+                  <input id="attendee-email" name="attendee_email" type="email" autocomplete="email" required aria-describedby="attendee-email-hint" spellcheck="false">
+                  <p class="form__hint" id="attendee-email-hint">Tu wyślemy potwierdzenie. Na przykład: anna.kowalska@example.com</p>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="attendee-email-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz adres e-mail</p>
+                    <p class="form__error" id="attendee-email-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz adres e-mail ze znakiem @ i kropką. Na przykład: anna.kowalska@example.com</p>
+                  </div>
+                </div>
+                <div class="form__field" id="field-attendee-phone">
+                  <label for="attendee-phone">Numer telefonu <span class="form__required">(wymagane)</span></label>
+                  <input id="attendee-phone" name="attendee_phone" type="tel" autocomplete="tel" required aria-describedby="attendee-phone-hint">
+                  <p class="form__hint" id="attendee-phone-hint">Tylko do kontaktu w sprawie tej rezerwacji. Zacznij od + i numeru kierunkowego kraju. Na przykład: +48 600 123 456</p>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="attendee-phone-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz numer telefonu</p>
+                    <p class="form__error" id="attendee-phone-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz numer telefonu zaczynający się od + i numeru kierunkowego kraju. Na przykład: +48 600 123 456</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Only shown when booking for someone else -->
+              <fieldset class="booking-form__group for-other" id="booker" hidden>
+                <legend>Twoje dane (osoby rezerwującej)</legend>
+                <div class="form__field" id="field-booker-name">
+                  <label for="booker-name">Imię i nazwisko <span class="form__required">(wymagane)</span></label>
+                  <input id="booker-name" name="booker_name" type="text" autocomplete="name" required aria-describedby="booker-name-hint" data-check="name">
+                  <p class="form__hint" id="booker-name-hint">Na przykład: Anna Kowalska</p>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="booker-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz imię i nazwisko</p>
+                    <p class="form__error" id="booker-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Imię i nazwisko może zawierać tylko litery, spacje, łączniki (-) i apostrofy ('). Na przykład: Anna Kowalska</p>
+                  </div>
+                </div>
+                <div class="form__field" id="field-booker-email">
+                  <label for="booker-email">Adres e-mail <span class="form__required">(wymagane)</span></label>
+                  <input id="booker-email" name="booker_email" type="email" autocomplete="email" required aria-describedby="booker-email-hint" spellcheck="false">
+                  <p class="form__hint" id="booker-email-hint">Tu wyślemy kopię potwierdzenia. Na przykład: jan.nowak@example.com</p>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="booker-email-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz adres e-mail</p>
+                    <p class="form__error" id="booker-email-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wpisz adres e-mail ze znakiem @ i kropką. Na przykład: anna.kowalska@example.com</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__consent">
+                <legend>Jak używamy tych danych</legend>
+                <ul class="form__consent-info">
+                  <li>Używamy ich tylko do tej rezerwacji: aby wysłać potwierdzenie i skontaktować się, jeśli wydarzenie się zmieni.</li>
+                  <li>Widzą je tylko pracownicy Hubu. Nigdy ich nie udostępniamy ani nie sprzedajemy.</li>
+                  <li>Usuwamy je 30 dni po wydarzeniu.</li>
+                  <li>W każdej chwili możesz poprosić o ich wgląd, zmianę lub usunięcie.</li>
+                </ul>
+                <p class="form__consent-more">Wszystkie szczegóły znajdziesz w naszej <a href="../../pl/polityka-prywatnosci/">polityce prywatności</a>.</p>
+                <div class="form__field" id="field-consent-privacy">
+                  <div class="form__check">
+                    <input id="consent-privacy" name="consent_privacy" type="checkbox" value="yes" required>
+                    <label for="consent-privacy">Akceptuję politykę prywatności i zgadzam się, aby Hub użył tych danych do tej rezerwacji. <span class="form__required">(wymagane)</span></label>
+                  </div>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="consent-privacy-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Zaznacz to pole, aby zaakceptować politykę prywatności</p>
+                  </div>
+                </div>
+                <div class="for-other" hidden>
+                <div class="form__field" id="field-consent-attendee">
+                  <div class="form__check">
+                    <input id="consent-attendee" name="consent_attendee" type="checkbox" value="yes" required>
+                    <label for="consent-attendee">Osoba, dla której rezerwuję, zgadza się na tę rezerwację i na użycie jej danych przez Hub. <span class="form__required">(wymagane)</span></label>
+                  </div>
+                  <div class="form__errors" aria-live="polite">
+                    <p class="form__error" id="consent-attendee-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Zaznacz to pole, aby potwierdzić zgodę tej osoby</p>
+                  </div>
+                </div>
+                </div>
+                <div class="form__field" id="field-consent-news">
+                  <div class="form__check">
+                    <input id="consent-news" name="consent_news" type="checkbox" value="yes">
+                    <label for="consent-news">Wysyłajcie mi e-maile o nowych wydarzeniach (opcjonalne). Mogę z nich zrezygnować w każdej chwili.</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="booking-step__buttons">
+                <button class="btn" type="button" id="back-2">Wstecz</button>
+                <button class="btn btn--primary" type="button" id="next-2">Dalej: sprawdź rezerwację</button>
+              </div>
+            </section>
+
+            <!-- Step 3 – check everything, with Edit buttons and a double-booking warning -->
+            <section class="booking-step card" id="step-3" aria-labelledby="step-3-title">
+              <p class="booking-step__count">Krok 3 z 3</p>
+              <h2 id="step-3-title" tabindex="-1">Sprawdź rezerwację</h2>
+              <p>Sprawdź, czy wszystko się zgadza. Użyj przycisku Zmień, aby coś poprawić.</p>
+
+              <!-- Event, then Details with a subsection for each person. Everything under a heading
+                   is indented by one step; each line is "Label: value" -->
+              <div class="booking-check">
+                <div class="booking-check__head">
+                  <h3>Wydarzenie</h3>
+                  <button class="btn booking-check__edit" type="button" id="edit-event"><img class="icon" src="../../assets/icons/ocean/pen-to-square.svg" alt="" width="20" height="20"> Zmień wydarzenie</button>
+                </div>
+                <dl class="booking-review">
+                  <div><dt>Wydarzenie:</dt><dd class="show-event"></dd></div>
+                  <div><dt>Data:</dt><dd class="show-date"></dd></div>
+                  <div><dt>Godzina:</dt><dd class="show-time"></dd></div>
+                  <div><dt>Miejsce:</dt><dd class="show-place"></dd></div>
+                  <div><dt>Koszt:</dt><dd class="show-cost"></dd></div>
+                  <div><dt>Rezerwacja dla:</dt><dd class="show-who"></dd></div>
+                </dl>
+              </div>
+
+              <div class="booking-check">
+                <div class="booking-check__head">
+                  <h3>Dane</h3>
+                  <button class="btn booking-check__edit" type="button" id="edit-details"><img class="icon" src="../../assets/icons/ocean/pen-to-square.svg" alt="" width="20" height="20"> Zmień dane</button>
+                </div>
+                <div class="booking-review__person">
+                  <h4>Osoba, która przyjdzie</h4>
+                  <dl class="booking-review">
+                    <div><dt>Imię i nazwisko:</dt><dd class="show-attendee-name"></dd></div>
+                    <div><dt>Adres e-mail:</dt><dd class="show-attendee-email"></dd></div>
+                    <div><dt>Numer telefonu:</dt><dd class="show-attendee-phone"></dd></div>
+                  </dl>
+                </div>
+                <div class="booking-review__person for-other" hidden>
+                  <h4>Osoba rezerwująca</h4>
+                  <dl class="booking-review">
+                    <div><dt>Imię i nazwisko:</dt><dd class="show-booker-name"></dd></div>
+                    <div><dt>Adres e-mail:</dt><dd class="show-booker-email"></dd></div>
+                  </dl>
+                </div>
+                <dl class="booking-review">
+                  <div><dt>E-maile o nowych wydarzeniach:</dt><dd><span id="show-news-yes" hidden>Tak</span><span id="show-news-no">Nie</span></dd></div>
+                </dl>
+              </div>
+
+              <!-- Shown if this date of this event was already booked in this browser -->
+              <p class="booking-warning" id="double-booking" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Masz już rezerwację na to wydarzenie w tym terminie. Jeśli wyślesz tę rezerwację, będziesz mieć dwa miejsca.</p>
+
+              <div class="booking-step__buttons">
+                <button class="btn" type="button" id="back-3">Wstecz</button>
+                <button class="btn btn--primary" type="submit">Wyślij rezerwację</button>
+              </div>
+            </section>
+          </form>
+
+          <!-- Confirmation – shown after Send booking.
+               Later the backend saves the booking, makes the booking number and sends the emails -->
+          <section class="booking-done card" id="booking-done" aria-labelledby="done-title" hidden>
+            <h2 class="booking-done__title" id="done-title" tabindex="-1">
+              <img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Rezerwacja potwierdzona
+            </h2>
+            <p>Dziękujemy, <span id="done-name"></span>. Wysłaliśmy e-mail z potwierdzeniem na adres <span id="done-email"></span>.</p>
+            <p class="for-other" hidden>Kopię wysłaliśmy też osobie, która przyjdzie.</p>
+
+            <h3>Co dalej</h3>
+            <ul>
+              <li>Sprawdź skrzynkę e-mail. Jeśli nie ma tam potwierdzenia, zajrzyj do folderu spam.</li>
+              <li>Przyjdź na miejsce podane powyżej około 10 minut przed początkiem.</li>
+              <li>Napiszemy do Ciebie, jeśli coś w wydarzeniu się zmieni.</li>
+            </ul>
+
+            <h3>Chcesz odwołać?</h3>
+            <p>Użyj linku do odwołania w e-mailu z potwierdzeniem. To nic nie kosztuje, a miejsce dostanie ktoś inny. <a href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a></p>
+
+            <div class="booking-step__buttons">
+              <button class="btn btn--primary" type="button" id="print">
+                <img class="icon" src="../../assets/icons/ocean/print.svg" alt="" width="20" height="20"> Drukuj lub zapisz jako PDF
+              </button>
+              <a class="btn" href="../../pl/wydarzenia/">Zobacz inne wydarzenia</a>
+              <a class="btn" href="../../pl/">Wróć na stronę główną</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Booking guide and running summary – beside the form on desktop, under it on phones.
+             The summary is shown from step 2 and is updated each time Next is pressed -->
+        <aside class="booking__aside">
+          <section class="booking-guide" aria-labelledby="guide-title">
+            <h2 id="guide-title">Jak zarezerwować</h2>
+            <p class="booking-guide__text" data-step="1">Wybierz wydarzenie, datę i godzinę oraz osobę, dla której jest miejsce. Jeśli przyszłaś lub przyszedłeś ze strony wydarzenia, jest już wybrane – nadal możesz je zmienić.</p>
+            <p class="booking-guide__text" data-step="2">Wpisz imię i nazwisko, adres e-mail i numer telefonu osoby, która przyjdzie. Jeśli rezerwujesz dla innej osoby, dodaj też swoje imię, nazwisko i e-mail.</p>
+            <p class="booking-guide__text" data-step="3">Sprawdź wszystko. Użyj przycisku Zmień, aby coś poprawić, a potem naciśnij Wyślij rezerwację.</p>
+            <details class="booking-guide__more">
+              <summary>Czego się spodziewać</summary>
+              <ul>
+                <li>Prosimy tylko o imię i nazwisko, adres e-mail i numer telefonu – o nic więcej.</li>
+                <li>Co zabrać, znajdziesz na stronie każdego wydarzenia i w e-mailu z potwierdzeniem.</li>
+                <li>Nie musisz się spieszyć. Nic nie zniknie, jeśli wrócisz do poprzedniego kroku.</li>
+                <li>Po wysłaniu od razu dostaniesz e-mail z potwierdzeniem i linkiem do odwołania.</li>
+              </ul>
+            </details>
+          </section>
+
+          <section class="booking-summary card" aria-labelledby="summary-title">
+            <h2 id="summary-title">Twoja rezerwacja</h2>
+            <dl class="booking-list">
+              <div><dt>Wydarzenie</dt><dd class="show-event">Jeszcze nie wybrano</dd></div>
+              <div><dt>Data</dt><dd class="show-date">Jeszcze nie wybrano</dd></div>
+              <div><dt>Godzina</dt><dd class="show-time">Jeszcze nie wybrano</dd></div>
+              <div><dt>Miejsce</dt><dd class="show-place">Jeszcze nie wybrano</dd></div>
+              <div><dt>Koszt</dt><dd class="show-cost">Jeszcze nie wybrano</dd></div>
+              <div><dt>Rezerwacja dla</dt><dd class="show-who">Jeszcze nie wybrano</dd></div>
+              <div><dt>Osoba, która przyjdzie</dt><dd class="show-attendee-name">Jeszcze nie wybrano</dd></div>
+              <div class="for-other" hidden><dt>Osoba rezerwująca</dt><dd class="show-booker-name">Jeszcze nie wybrano</dd></div>
+            </dl>
+          </section>
+
+          <!-- The words for "not chosen yet", copied by booking.js into empty lines of the summary -->
+          <p id="not-yet" hidden>Jeszcze nie wybrano</p>
+        </aside>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

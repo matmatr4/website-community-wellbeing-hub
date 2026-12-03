@@ -4,14 +4,14 @@
 // Until then nothing is requested from Google. The button replaces the notice with the map.
 
 // The consent notice box that sits where the map will go
-var consent = document.getElementById("map-consent");
+const consent = document.getElementById("map-consent");
 
 // Only run on pages that have the notice (and if the notice is still there)
 if (consent) {
   // When the "show map" button inside the notice is clicked
   consent.querySelector(".map-consent__button").addEventListener("click", function () {
     // Build the map frame
-    var frame = document.createElement("iframe");
+    const frame = document.createElement("iframe");
     frame.className = "map-frame"; // styled in contact.css
     frame.src = consent.dataset.mapSrc; // map address, kept in the HTML (data-map-src)
     frame.title = consent.dataset.mapTitle; // screen readers announce what the frame is (data-map-title, translated)
@@ -23,7 +23,7 @@ if (consent) {
 
     // Tell screen-reader users that the map has appeared (the button they pressed is gone).
     // #map-status is a live region, so changing its text gets read out.
-    var status = document.getElementById("map-status");
+    const status = document.getElementById("map-status");
     status.textContent = status.dataset.loaded; // translated message, kept in the HTML (data-loaded)
   });
 }
@@ -34,7 +34,7 @@ if (consent) {
 // This stops the page from reloading and losing what was typed.
 
 // The contact form
-var form = document.getElementById("contact-form");
+const form = document.getElementById("contact-form");
 
 // Only run on pages that have the form
 if (form) {

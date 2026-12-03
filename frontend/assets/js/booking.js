@@ -1,0 +1,658 @@
+// =====================================================================================
+// Booking page
+// Everything is already written in the HTML, in the page's language. This file:
+//   - shows one step at a time and updates the progress indicator and booking guide
+//   - picks the event (and the date, if the link has one) from the link: booking/?event=yoga-0206 or ?event=yoga
+//   - shows the dates for the chosen event, and the extra fields for "someone else"
+//   - checks the fields when you leave them or press Next / Send (shows the error messages)
+//   - fills in the running summary (from step 2, updated when Next is pressed) and the "Check your booking" step
+//   - keeps what was typed while the browser tab is open (sessionStorage), so nothing is lost
+//   - shows the confirmation after Send booking (the backend will send the emails later)
+// =====================================================================================
+
+
+// -------------------------------------------------------------------------------------
+// 1. Parts of the page this file uses
+// -------------------------------------------------------------------------------------
+
+const form = document.getElementById("booking-form");
+const steps = [document.getElementById("step-1"), document.getElementById("step-2"), document.getElementById("step-3")];
+const progress = [document.getElementById("progress-1"), document.getElementById("progress-2"), document.getElementById("progress-3")];
+const guideTexts = document.querySelectorAll(".booking-guide__text");
+const errorSummary = document.getElementById("error-summary");
+const errorSummaryLines = document.querySelectorAll("#error-summary li");
+const doneSection = document.getElementById("booking-done");
+const summaryBox = document.querySelector(".booking-summary");   // "Your booking" beside the form
+
+// Step 1
+const eventSelect = document.getElementById("event");
+const placeholderSelect = document.getElementById("session-placeholder");
+const sessionLabel = document.getElementById("session-label");
+const sessionSelects = document.querySelectorAll("select[data-event]");   // one list of dates per event
+const whoMe = document.getElementById("who-me");
+const whoOther = document.getElementById("who-other");
+
+// Things only shown when booking for someone else (booker details, extra consent, summary lines)
+const forOther = document.querySelectorAll(".for-other");
+const forMe = document.querySelectorAll(".for-me");
+
+// Step 3
+const doubleBooking = document.getElementById("double-booking");
+const notYet = document.getElementById("not-yet").textContent;   // "Not chosen yet" in this language
+
+
+// -------------------------------------------------------------------------------------
+// 2. Small helpers
+// -------------------------------------------------------------------------------------
+
+// The list of dates for the chosen event (or null if no event is chosen)
+function currentSessionSelect() {
+  for (const select of sessionSelects) {
+    if (select.dataset.event === eventSelect.value) {
+      return select;
+    }
+  }
+  return null;
+}
+
+// The chosen date as an <option> (or null)
+function chosenSession() {
+  const select = currentSessionSelect();
+  if (select === null || select.value === "") {
+    return null;
+  }
+  return select.options[select.selectedIndex];
+}
+
+// Puts the same text into every element with this class (the summary and step 3 both use them)
+function show(className, text) {
+  for (const element of document.querySelectorAll("." + className)) {
+    element.textContent = text;
+  }
+}
+
+
+// -------------------------------------------------------------------------------------
+// 3. Showing the right parts of step 1 and 2
+// -------------------------------------------------------------------------------------
+
+// Shows the list of dates for the chosen event and hides the others
+function showSessionSelect() {
+  const select = currentSessionSelect();
+
+  for (const other of sessionSelects) {
+    other.hidden = true;
+    other.disabled = true;   // hidden lists aren't sent with the form
+  }
+  placeholderSelect.hidden = select !== null;
+
+  if (select !== null) {
+    select.hidden = false;
+    select.disabled = false;
+    sessionLabel.htmlFor = select.id;   // the "Date and time" label points to the list that's shown
+  } else {
+    sessionLabel.htmlFor = placeholderSelect.id;
+  }
+}
+
+// Booking for someone else shows the booker's details and the extra consent.
+// When booking for yourself those fields are also switched off (disabled), so they aren't sent with the form
+// even if something was typed in them earlier – the backend only gets booker details for "someone else".
+function showWhoFor() {
+  document.getElementById("booker").disabled = !whoOther.checked;
+  document.getElementById("consent-attendee").disabled = !whoOther.checked;
+
+  for (const element of forOther) {
+    element.hidden = !whoOther.checked;
+  }
+  for (const element of forMe) {
+    element.hidden = whoOther.checked;
+  }
+}
+
+
+// -------------------------------------------------------------------------------------
+// 4. Running summary and the "Check your booking" step
+// -------------------------------------------------------------------------------------
+
+function updateSummary() {
+  const eventOption = eventSelect.options[eventSelect.selectedIndex];
+  const session = chosenSession();
+
+  if (eventSelect.value === "") {
+    show("show-event", notYet);
+    show("show-place", notYet);
+    show("show-cost", notYet);
+  } else {
+    show("show-event", eventOption.textContent);
+    show("show-place", eventOption.dataset.place);
+    show("show-cost", eventOption.dataset.cost);
+  }
+
+  if (session === null) {
+    show("show-date", notYet);
+    show("show-time", notYet);
+  } else {
+    show("show-date", session.dataset.date);
+    show("show-time", session.dataset.time);
+  }
+
+  // "Booking for" uses the text of the chosen radio button ("Myself" / "Someone else")
+  if (whoMe.checked) {
+    show("show-who", document.querySelector('label[for="who-me"]').textContent.trim());
+  } else if (whoOther.checked) {
+    show("show-who", document.querySelector('label[for="who-other"]').textContent.trim());
+  } else {
+    show("show-who", notYet);
+  }
+
+  // Names, emails and phone – "Not chosen yet" until something is typed
+  const fields = ["attendee-name", "attendee-email", "attendee-phone", "booker-name", "booker-email"];
+  for (const id of fields) {
+    const value = document.getElementById(id).value.trim();
+    if (value === "") {
+      show("show-" + id, notYet);
+    } else {
+      show("show-" + id, value);
+    }
+  }
+
+  // Emails about new events: Yes or No
+  const news = document.getElementById("consent-news").checked;
+  document.getElementById("show-news-yes").hidden = !news;
+  document.getElementById("show-news-no").hidden = news;
+}
+
+
+// -------------------------------------------------------------------------------------
+// 5. Checking the fields
+// Each field has its error messages already in the HTML, hidden:
+//   <p class="form__error" id="attendee-email-required">  – the field is empty
+//   <p class="form__error" id="attendee-email-format">    – the field is filled in wrongly
+// -------------------------------------------------------------------------------------
+
+// Letters in any language (also Polish and Ukrainian), spaces, hyphens, apostrophes and dots
+const namePattern = /^[\p{L}][\p{L}\s'’.-]*$/u;
+// something@something.something
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// A + and the country code, then the number: 9 to 15 digits in total (spaces, dashes and brackets are removed first)
+const phonePattern = /^\+[0-9]{9,15}$/;
+
+// What's wrong with a field: "required", "format" or "" (nothing wrong)
+function problemWith(field) {
+  if (field.type === "checkbox") {
+    if (field.checked) {
+      return "";
+    }
+    return "required";
+  }
+
+  const value = field.value.trim();
+  if (value === "") {
+    return "required";
+  }
+  if (field.dataset.check === "name" && !namePattern.test(value)) {
+    return "format";
+  }
+  if (field.type === "email" && !emailPattern.test(value)) {
+    return "format";
+  }
+  if (field.type === "tel" && !phonePattern.test(value.replace(/[\s()-]/g, ""))) {
+    return "format";
+  }
+  return "";
+}
+
+// Shows or hides the error messages under one field.
+// errorId is the start of the error messages' ids (e.g. "attendee-email"), problem is "required", "format" or ""
+function showProblem(field, errorId, problem) {
+  const required = document.getElementById(errorId + "-required");
+  const format = document.getElementById(errorId + "-format");
+  // The hint under the field (format example), e.g. "attendee-email-hint" or "session-hint"
+  let hint = document.getElementById(field.id + "-hint");
+  if (hint === null) {
+    hint = document.getElementById(errorId + "-hint");
+  }
+
+  required.hidden = problem !== "required";
+  if (format !== null) {
+    format.hidden = problem !== "format";
+  }
+
+  // Red border and warning icon (booking.css), and tell screen readers which message belongs to the field
+  document.getElementById("field-" + errorId).classList.toggle("form__field--error", problem !== "");
+  if (problem === "") {
+    field.removeAttribute("aria-invalid");
+  } else {
+    field.setAttribute("aria-invalid", "true");
+  }
+
+  // The ids of the hint and the error message, joined with a space: "attendee-email-hint attendee-email-format"
+  const ids = [];
+  if (hint !== null) {
+    ids.push(hint.id);
+  }
+  if (problem !== "") {
+    ids.push(errorId + "-" + problem);
+  }
+  if (ids.length === 0) {
+    field.removeAttribute("aria-describedby");
+  } else {
+    field.setAttribute("aria-describedby", ids.join(" "));
+  }
+}
+
+// Checks one field and shows its errors. Returns true if it's fine.
+function checkField(field) {
+  const problem = problemWith(field);
+  showProblem(field, field.id, problem);
+  return problem === "";
+}
+
+// The event and the date (selects)
+function checkEvent() {
+  let problem = "";
+  if (eventSelect.value === "") {
+    problem = "required";
+  }
+  showProblem(eventSelect, "event", problem);
+  return problem === "";
+}
+
+function checkSession() {
+  let field = currentSessionSelect();
+  if (field === null) {
+    field = placeholderSelect;
+  }
+  let problem = "";
+  if (field.value === "") {
+    problem = "required";
+  }
+  showProblem(field, "session", problem);
+  return problem === "";
+}
+
+// Who the booking is for (radio buttons)
+function checkWho() {
+  let problem = "";
+  if (!whoMe.checked && !whoOther.checked) {
+    problem = "required";
+  }
+  // Both radio buttons get the error, so a screen reader announces it on either one
+  showProblem(whoMe, "who", problem);
+  showProblem(whoOther, "who", problem);
+  return problem === "";
+}
+
+// Checks every field in a step. Returns true if the whole step is fine.
+function checkStep(number) {
+  let allFine = true;
+
+  if (number === 1) {
+    if (!checkEvent()) { allFine = false; }
+    if (!checkSession()) { allFine = false; }
+    if (!checkWho()) { allFine = false; }
+  }
+
+  if (number === 2) {
+    const fields = ["attendee-name", "attendee-email", "attendee-phone", "consent-privacy"];
+    if (whoOther.checked) {
+      fields.push("booker-name", "booker-email", "consent-attendee");
+    }
+    for (const id of fields) {
+      if (!checkField(document.getElementById(id))) {
+        allFine = false;
+      }
+    }
+  }
+
+  return allFine;
+}
+
+// Error summary at the top: one line for each error message that is showing in this step
+function showErrorSummary(number) {
+  let anyErrors = false;
+  for (const line of errorSummaryLines) {
+    const message = document.getElementById(line.dataset.error);
+    const inThisStep = steps[number - 1].contains(message);   // steps are numbered 1–3, but the list starts at 0
+    line.hidden = !(inThisStep && !message.hidden);
+    if (!line.hidden) {
+      anyErrors = true;
+    }
+  }
+  errorSummary.hidden = !anyErrors;
+  if (anyErrors) {
+    errorSummary.focus();   // screen readers read the list out, keyboard users start from it
+  }
+}
+
+
+// -------------------------------------------------------------------------------------
+// 6. Moving between steps
+// -------------------------------------------------------------------------------------
+
+let currentStep = 1;
+
+// One step in the progress indicator: done steps get a tick and say "completed" to screen readers,
+// the current step has aria-current="step"
+function markProgress(i, isDone, isCurrent) {
+  progress[i].classList.toggle("booking-steps__step--done", isDone);
+  progress[i].querySelector(".booking-steps__done").hidden = !isDone;
+  if (isCurrent) {
+    progress[i].setAttribute("aria-current", "step");
+  } else {
+    progress[i].removeAttribute("aria-current");
+  }
+}
+
+function goToStep(number, moveFocus) {
+  currentStep = number;
+
+  // Steps are numbered 1, 2, 3 but the lists start at 0, so step "number" is steps[number - 1]
+  for (let i = 0; i < steps.length; i++) {
+    steps[i].hidden = i !== number - 1;
+    markProgress(i, i < number - 1, i === number - 1);   // the steps before this one are done
+  }
+
+  // The running summary is shown from step 2 (step 1 only has the booking guide)
+  summaryBox.hidden = number === 1;
+
+  // Booking guide text for this step
+  for (const text of guideTexts) {
+    text.hidden = text.dataset.step !== String(number);
+  }
+
+  // Step 3: warn if this date was already booked in this browser
+  if (number === 3) {
+    const session = chosenSession();
+    const booked = sessionStorage.getItem("booked") || "";
+    doubleBooking.hidden = session === null || !booked.split(" ").includes(session.value);
+  }
+
+  errorSummary.hidden = true;
+  sessionStorage.setItem("booking-step", number);
+
+  if (moveFocus) {
+    const heading = document.getElementById("step-" + number + "-title");
+    heading.scrollIntoView();
+    heading.focus({ preventScroll: true });
+  }
+}
+
+// Next: only moves on if the step has no errors. The running summary is updated here, not while typing.
+function next(number) {
+  if (checkStep(number)) {
+    updateSummary();
+    goToStep(number + 1, true);
+  } else {
+    showErrorSummary(number);
+  }
+}
+
+document.getElementById("next-1").addEventListener("click", function () { next(1); });
+document.getElementById("next-2").addEventListener("click", function () { next(2); });
+document.getElementById("back-2").addEventListener("click", function () { goToStep(1, true); });
+document.getElementById("back-3").addEventListener("click", function () { goToStep(2, true); });
+document.getElementById("edit-event").addEventListener("click", function () { goToStep(1, true); });
+document.getElementById("edit-details").addEventListener("click", function () { goToStep(2, true); });
+
+
+// -------------------------------------------------------------------------------------
+// 7. Keeping what was typed (sessionStorage – kept until the browser tab is closed)
+// -------------------------------------------------------------------------------------
+
+// Each field is saved as "booking-" + a key. Radio buttons share one name ("who"), so they and the
+// checkboxes are saved by name; the other fields by id (the date lists all have the name "session",
+// one per event, so they need their own id). That's why clearSavedFields removes both.
+function saveField(field) {
+  if (field.type === "checkbox") {
+    sessionStorage.setItem("booking-" + field.name, field.checked ? "yes" : "");
+  } else if (field.type === "radio") {
+    if (field.checked) {
+      sessionStorage.setItem("booking-" + field.name, field.value);
+    }
+  } else {
+    sessionStorage.setItem("booking-" + field.id, field.value);
+  }
+}
+
+function restoreFields() {
+  for (const field of form.elements) {
+    if (field.name === "") {
+      continue;   // buttons
+    }
+    if (field.type === "checkbox") {
+      field.checked = sessionStorage.getItem("booking-" + field.name) === "yes";
+    } else if (field.type === "radio") {
+      field.checked = sessionStorage.getItem("booking-" + field.name) === field.value;
+    } else {
+      const saved = sessionStorage.getItem("booking-" + field.id);
+      if (saved !== null) {
+        field.value = saved;
+      }
+    }
+  }
+}
+
+function clearSavedFields() {
+  for (const field of form.elements) {
+    sessionStorage.removeItem("booking-" + field.name);
+    sessionStorage.removeItem("booking-" + field.id);
+  }
+  sessionStorage.removeItem("booking-step");
+}
+
+
+// -------------------------------------------------------------------------------------
+// 8. When something changes in the form
+// -------------------------------------------------------------------------------------
+
+eventSelect.addEventListener("change", function () {
+  showSessionSelect();
+  checkEvent();
+});
+
+for (const select of sessionSelects) {
+  select.addEventListener("change", checkSession);
+}
+
+// "Myself" / "Someone else": show the right fields and clear the error
+function whoChanged() {
+  showWhoFor();
+  checkWho();
+}
+whoMe.addEventListener("change", whoChanged);
+whoOther.addEventListener("change", whoChanged);
+
+// Text fields: checked when you leave them; once an error shows, checked again while you type
+for (const field of document.querySelectorAll("#booking-form input[type=text], #booking-form input[type=email], #booking-form input[type=tel]")) {
+  field.addEventListener("blur", function () {
+    checkField(field);
+  });
+  field.addEventListener("input", function () {
+    if (field.getAttribute("aria-invalid") === "true") {
+      checkField(field);
+    }
+  });
+}
+
+// Consent boxes: checked when ticked or unticked
+for (const id of ["consent-privacy", "consent-attendee"]) {
+  const box = document.getElementById(id);
+  box.addEventListener("change", function () {
+    checkField(box);
+  });
+}
+
+// Any change: save it (the summary is only updated when Next is pressed)
+form.addEventListener("input", function (event) {
+  saveField(event.target);
+});
+form.addEventListener("change", function (event) {
+  saveField(event.target);
+});
+
+// Links in the error summary: move to the field
+for (const line of errorSummaryLines) {
+  const link = line.querySelector("a");
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    // The link is "#attendee-email" – remove the # to get the field's id
+    const field = document.getElementById(link.getAttribute("href").slice(1));
+    if (field.id === "session-placeholder" && currentSessionSelect() !== null) {
+      currentSessionSelect().focus();
+    } else {
+      field.focus();
+    }
+  });
+}
+
+
+// -------------------------------------------------------------------------------------
+// 9. Send booking – for now shows the confirmation; later the form is sent to the backend
+//
+// The form already sends everything the backend needs (field names in the HTML):
+//   lang, event, session (e.g. "yoga-0213" – the id the database saves), who ("me" / "other"),
+//   attendee_name, attendee_email, attendee_phone, booker_name, booker_email (only for "other"),
+//   consent_privacy, consent_attendee (only for "other"), consent_news ("yes" or not sent)
+// When the backend is ready:
+//   1. add action="/bookings" (its address) to the <form>
+//   2. send the form with fetch(form.action, { method: "POST", body: new FormData(form) })
+//      where the "nothing is sent yet" line is, and only show the confirmation if it worked
+//      (otherwise show a "Your booking could not be sent" message)
+//   3. the backend checks everything again (same rules as section 5), checks the date isn't full
+//      or already booked by this email, saves the booking and sends the confirmation email
+// -------------------------------------------------------------------------------------
+
+form.addEventListener("submit", function (event) {
+  // Pressing Enter in a field also sends the form. Before step 3 it works like Next instead.
+  if (currentStep !== 3) {
+    event.preventDefault();
+    next(currentStep);
+    return;
+  }
+
+  // Safety check: step 1 and 2 were checked by Next, but check them again before sending.
+  // If something is missing, go back to that step and show what's wrong.
+  for (const number of [1, 2]) {
+    if (!checkStep(number)) {
+      event.preventDefault();
+      goToStep(number, true);
+      showErrorSummary(number);
+      return;
+    }
+  }
+
+  event.preventDefault();   // nothing is sent yet – remove this line when the backend is ready
+
+  // Remember this date as booked, for the double-booking warning
+  const session = chosenSession();
+  const booked = sessionStorage.getItem("booked") || "";
+  sessionStorage.setItem("booked", booked + " " + session.value);
+
+  // "Thank you, [name]. We've sent a confirmation email to [email]." – to the booker if booking for someone else
+  if (whoOther.checked) {
+    document.getElementById("done-name").textContent = document.getElementById("booker-name").value.trim();
+    document.getElementById("done-email").textContent = document.getElementById("booker-email").value.trim();
+  } else {
+    document.getElementById("done-name").textContent = document.getElementById("attendee-name").value.trim();
+    document.getElementById("done-email").textContent = document.getElementById("attendee-email").value.trim();
+  }
+
+  // Hide the form, mark every step as done, show the confirmation (the summary stays beside it)
+  form.hidden = true;
+  for (let i = 0; i < steps.length; i++) {
+    markProgress(i, true, false);
+  }
+  document.querySelector(".booking-guide").hidden = true;   // no more steps to explain
+  summaryBox.hidden = false;
+  doneSection.hidden = false;
+  clearSavedFields();
+
+  const title = document.getElementById("done-title");
+  title.scrollIntoView();
+  title.focus({ preventScroll: true });
+});
+
+// Print or save as PDF (the browser's print window has "Save as PDF")
+document.getElementById("print").addEventListener("click", function () {
+  window.print();
+});
+
+
+// -------------------------------------------------------------------------------------
+// 10. Start
+// -------------------------------------------------------------------------------------
+
+// An event from the link (Book on the events page or an event's page) replaces the one saved earlier.
+// Returns true if it chose the event from the link, so the booking starts again at step 1.
+function useEventFromLink(fromLink) {
+  if (fromLink === null) {
+    return false;
+  }
+
+  // The link doesn't matter if it's the same event or date as the one already chosen
+  // (otherwise reloading the page would always jump back to step 1)
+  const saved = chosenSession();
+  if (saved !== null && (fromLink === saved.value || fromLink === eventSelect.value)) {
+    return false;
+  }
+
+  const kind = fromLink.split("-")[0];   // "yoga-0206" → "yoga"
+  if (eventSelect.querySelector('option[value="' + kind + '"]') === null) {
+    return false;   // not an event on this page
+  }
+
+  eventSelect.value = kind;
+  showSessionSelect();
+  // From the events list the link has the exact date ("yoga-0206") – choose it (unless it's fully booked).
+  // From an event's page it only has the event ("yoga") – the person chooses the date themselves.
+  const select = currentSessionSelect();
+  const exact = select.querySelector('option[value="' + fromLink + '"]:not([disabled])');
+  if (exact !== null) {
+    select.value = fromLink;
+  } else {
+    select.value = "";
+  }
+  saveField(eventSelect);
+  saveField(select);
+  return true;
+}
+
+const fromLink = new URLSearchParams(window.location.search).get("event");   // e.g. "yoga-0206", "yoga" or null
+
+// How the page was opened: "navigate" (a link or the address bar), "reload" or "back_forward"
+// (if the browser doesn't say, treat it as a fresh visit)
+const navigation = performance.getEntriesByType("navigation")[0];
+let howOpened = "navigate";
+if (navigation !== undefined) {
+  howOpened = navigation.type;
+}
+
+// Opening the page fresh with no event in the link ("Book now" in the header) starts an empty booking.
+// Reloading the page or using the browser's back button keeps what was typed.
+if (fromLink === null && howOpened === "navigate") {
+  clearSavedFields();
+}
+
+// "Myself" / "Someone else" is always asked again when the page is opened from a link
+// (it may be a different person this time). Reloading or going back keeps it.
+if (howOpened === "navigate") {
+  sessionStorage.removeItem("booking-who");
+}
+
+// Bring back anything typed earlier in this tab
+restoreFields();
+showSessionSelect();
+
+// Start at the saved step when the page is reloaded or reached with the back button.
+// Opened from a link it always starts at step 1, because "Myself" / "Someone else" was cleared above.
+let startStep = Number(sessionStorage.getItem("booking-step")) || 1;
+const linkChangedEvent = useEventFromLink(fromLink);
+if (linkChangedEvent || howOpened === "navigate") {
+  startStep = 1;
+}
+
+showWhoFor();
+updateSummary();
+goToStep(startStep, false);

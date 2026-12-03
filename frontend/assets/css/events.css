@@ -57,10 +57,6 @@
   border-radius: var(--radius);
 }
 
-.event-search__field input::placeholder {
-  color: var(--color-blue-grey);
-}
-
 /* Remove the browser's own clear (x) – we have our own */
 .event-search__field input::-webkit-search-cancel-button {
   display: none;
@@ -96,7 +92,7 @@
   display: none;
 }
 
-/* Smaller Search button – still 44px tall to tap (core action, A06) */
+/* Smaller Search button – still 44px tall to tap, as it's a main action */
 .event-search .btn {
   min-height: var(--target-min);
   padding: 0 var(--space-2);
@@ -121,7 +117,7 @@
   gap: var(--space-1) var(--space-3);
 }
 
-/* Filters button – smaller than the main buttons (36px tall; not a core action, A06) */
+/* Filters button – smaller than the main buttons (36px tall, as it's not a main action) */
 .event-filters__toggle {
   min-height: 36px;
   padding: 0 12px;
@@ -275,7 +271,7 @@
   display: contents;
 }
 
-/* .chip – popular and active filters, small: 30px tall with a thin border (not a core action, A06 allows 24px) */
+/* .chip – popular and active filters, small: 30px tall with a thin border (not a main action, so 24px or more is enough) */
 .chip {
   display: inline-flex;
   align-items: center;

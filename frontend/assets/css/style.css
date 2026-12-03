@@ -11,6 +11,7 @@
         Page-specific styles are in their own files: home.css, emergency.css, contact.css
 */
 
+
 /* -------------------------------------------------------------------------------------
    1. Font files – Geologica Regular and Bold
    Self-hosted, so no user IP is sent to Google (GDPR). Covers Latin, Polish
@@ -35,6 +36,7 @@
   font-display: swap;
 }
 
+
 /* -------------------------------------------------------------------------------------
    2. Shared values – colours, text sizes, spacing, shapes
    Use these variables everywhere instead of typing hex codes or px values.
@@ -46,6 +48,7 @@
   --color-pale-sky: #E3F0FA;       /* 30% – section backgrounds, secondary hover */
   --color-ocean: #0B3C5D;          /* 30% – main text, borders, footer */
   --color-blue-grey: #4A6275;      /* hints, secondary text, input borders */
+  --color-placeholder: #5F7686;    /* placeholder text in fields – lighter than hints, still 4.7:1 on white */
   --color-sunflower: #F5B700;      /* 10% – primary buttons only */
   --color-sunflower-hover: #D9A200;
   --color-pale-yellow: #FFF1C2;    /* event tags */
@@ -99,6 +102,7 @@
 @media (min-width: 1100px) {
   :root { --gutter: var(--space-4); }
 }
+
 
 /* -------------------------------------------------------------------------------------
    3. Base element defaults
@@ -162,6 +166,7 @@ textarea {
   }
 }
 
+
 /* -------------------------------------------------------------------------------------
    4. Text – headings, paragraphs and links
 */
@@ -219,6 +224,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+
 /* -------------------------------------------------------------------------------------
    5. Keyboard focus ring
    Square, 3px deep purple with a 2px gap – a colour used for nothing else
@@ -234,6 +240,7 @@ a:hover {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
+
 
 /* -------------------------------------------------------------------------------------
    6. Screen reader and keyboard helpers
@@ -271,6 +278,7 @@ a:hover {
 .skip-link:focus-visible {
   transform: none;
 }
+
 
 /* -------------------------------------------------------------------------------------
    7. Emergency signpost banner
@@ -337,6 +345,7 @@ a:hover {
   outline-color: var(--color-white);
 }
 
+
 /* -------------------------------------------------------------------------------------
    8. Language switcher bar – PL / EN / UA, visible at every width
 */
@@ -375,6 +384,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+
 /* -------------------------------------------------------------------------------------
    9. Page width container
 */
@@ -386,6 +396,7 @@ a:hover {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+
 
 /* -------------------------------------------------------------------------------------
    10. Inner pages – page spacing and introduction
@@ -407,6 +418,7 @@ a:hover {
   font-size: var(--text-h3);
 }
 
+
 /* -------------------------------------------------------------------------------------
    11. Icons
 */
@@ -420,6 +432,7 @@ a:hover {
   vertical-align: -0.2em;         /* line up with the middle of the text */
 }
 
+
 /* -------------------------------------------------------------------------------------
    12. External links
    Links to other websites open in a new tab and show the icon (see 11)
@@ -431,6 +444,7 @@ a:hover {
   align-items: center;
   gap: 4px;
 }
+
 
 /* -------------------------------------------------------------------------------------
    13. Buttons
@@ -474,6 +488,7 @@ a:hover {
   background-color: var(--color-sunflower-hover);
 }
 
+
 /* -------------------------------------------------------------------------------------
    14. Cards and card grid
    Used for content on many pages (steps, numbers, services, events, news).
@@ -512,6 +527,7 @@ a:hover {
   margin-bottom: 0;
 }
 
+
 /* -------------------------------------------------------------------------------------
    15. Forms
    Label above the field, hint (format indicator) below it, privacy box and
@@ -542,6 +558,12 @@ a:hover {
   background-color: var(--color-white);
   border: var(--border-width) solid var(--color-blue-grey);
   border-radius: var(--radius);
+}
+
+/* Placeholder text (e.g. "e.g. yoga, parenting, walk") – lighter than what the visitor types */
+::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;                  /* Firefox makes placeholders paler by default */
 }
 
 /* <textarea> – can only be resized taller, never wider than the page */
@@ -615,9 +637,10 @@ a:hover {
   cursor: pointer;
 }
 
+
 /* -------------------------------------------------------------------------------------
    16. Breadcrumbs
-   "Home › Help › FAQ" – shown on pages below the main menu (CP04)
+   "Home › Help › FAQ" – shown on pages below the main menu
 */
 
 /* .breadcrumb – the list in a row, wrapping on small screens */

@@ -1,0 +1,481 @@
+/* -------------------------------------------------------------------------------------
+   Booking page – only loaded on the three booking pages
+   Progress indicator, layout with the booking guide and running summary, form steps,
+   dropdowns and radio buttons, errors, check-your-booking lists, confirmation, printing.
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. Intro and progress indicator
+   Three numbered steps in a row. The current step is dark, finished steps are pale blue
+   with their number ticked off. They wrap under each other on narrow screens.
+*/
+
+.booking__intro {
+  margin-bottom: var(--space-4);
+}
+
+.booking-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.booking-steps__step {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+}
+
+.booking-steps__number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-weight: var(--font-bold);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+/* Finished step */
+.booking-steps__step--done {
+  color: var(--color-ocean);
+  background-color: var(--color-pale-sky);
+}
+
+/* Current step – dark with white text (also has aria-current="step") */
+.booking-steps__step[aria-current="step"] {
+  font-weight: var(--font-bold);
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+  border-color: var(--color-ocean);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. Layout – form on the left, booking guide and summary on the right (under the form below 1024px)
+*/
+
+.booking__layout {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .booking__layout { grid-template-columns: minmax(0, 1fr) 22rem; }
+}
+
+/* Anything with hidden stays hidden, even if it has its own display style */
+.booking [hidden] {
+  display: none !important;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. Form steps
+*/
+
+.booking-step {
+  padding: var(--space-3);
+}
+
+.booking-step__count {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
+
+.booking-step h2 {
+  margin-bottom: var(--space-3);
+}
+
+/* Groups of fields – "Your details", "Your details (the person booking)" */
+.booking-form__group {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+}
+
+.booking-form__group legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--font-bold);
+}
+
+/* "(required)" after a label, written out instead of an asterisk */
+.form__required {
+  font-size: var(--text-small);
+  font-weight: var(--font-regular);
+  color: var(--color-blue-grey);
+}
+
+/* Back and Next – side by side, wrapping on narrow screens */
+.booking-step__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Dropdowns and radio buttons – same size and border as the text fields (style.css, 15. Forms)
+*/
+
+.booking select {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  min-height: var(--control-height);
+  padding: var(--space-1) 12px;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-blue-grey);
+  border-radius: var(--radius);
+}
+
+/* Nothing chosen yet ("Choose an event", "Choose a date and time") – lighter, like a placeholder */
+.booking select:has(option[value=""]:checked) {
+  color: var(--color-placeholder);
+}
+
+/* The options in the open list keep the normal colour */
+.booking select option {
+  color: var(--color-ocean);
+}
+
+.booking select:disabled {
+  color: var(--color-blue-grey);
+  background-color: var(--color-pale-sky);
+}
+
+/* Text fields not wider than they need to be */
+.booking-form input[type="text"],
+.booking-form input[type="email"],
+.booking-form input[type="tel"] {
+  max-width: 32rem;
+}
+
+/* "Who are you booking for?" – a group of radio buttons */
+.form__group {
+  padding: 0;
+  border: 0;
+}
+
+.form__group legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-weight: var(--font-bold);
+}
+
+/* Radio buttons drawn by the page, so they look the same in every browser and the red error ring
+   and focus ring can follow their round shape: a 24px circle, with a dark dot when chosen */
+.form .form__check input[type="radio"] {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-blue-grey);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.form .form__check input[type="radio"]:checked {
+  border-color: var(--color-ocean);
+  background: radial-gradient(circle, var(--color-ocean) 0 5px, var(--color-white) 6px);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   5. Errors (Errors and validation row)
+   Red border, red message with a warning icon under the field, error summary at the top
+*/
+
+.form__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+  color: var(--color-red);
+}
+
+.form__error .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form__field--error input,
+.form__field--error select {
+  border-color: var(--color-red);
+}
+
+.form__field--error input[type="checkbox"] {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* Radio buttons keep their own colour; only a round red ring is added around them */
+.form .form__field--error input[type="radio"] {
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-red);
+}
+
+/* Error summary – red box at the top with links to each field */
+.error-summary {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-white);
+  border: 3px solid var(--color-red);
+  border-radius: var(--radius);
+}
+
+.error-summary__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+  color: var(--color-red);
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: var(--space-3);
+}
+
+.error-summary a {
+  color: var(--color-red);
+  font-weight: var(--font-bold);
+}
+
+/* Double-booking warning in step 3 */
+.booking-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2);
+  font-weight: var(--font-bold);
+  color: var(--color-red);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-red);
+  border-radius: var(--radius);
+}
+
+.booking-warning .icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   6. Check your booking (step 3) and the running summary – label and value lists
+*/
+
+.booking-check {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-card-border);
+}
+
+.booking-check__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.booking-check__head h3 {
+  margin: 0;
+}
+
+/* Edit buttons – smaller (not a core action) */
+.booking-check__edit {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: var(--text-small);
+}
+
+.booking-check__edit .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* Step 3 – "Label: value" lines, indented one step under the Event and Details headings.
+   The two people are subsections (smaller headings) at the same indent */
+.booking-review,
+.booking-review__person {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-3);
+}
+
+.booking-review__person .booking-review {
+  margin-top: var(--space-1);
+  padding-left: 0;             /* the person's lines start at the same place as its heading */
+}
+
+.booking-review__person h4 {
+  margin: 0;
+  font-size: var(--text-body);
+}
+
+.booking-review > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
+}
+
+.booking-review > div + div {
+  margin-top: 4px;
+}
+
+.booking-review dt {
+  color: var(--color-blue-grey);
+}
+
+.booking-review dd {
+  margin: 0;
+  font-weight: var(--font-bold);
+  overflow-wrap: anywhere;
+}
+
+/* Label above its value (running summary) */
+.booking-list {
+  margin: var(--space-2) 0 0;
+}
+
+.booking-list > div + div {
+  margin-top: var(--space-1);
+}
+
+.booking-list dt {
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
+
+.booking-list dd {
+  margin: 0;
+  font-weight: var(--font-bold);
+  overflow-wrap: anywhere;   /* long email addresses wrap instead of sticking out */
+}
+
+
+/* -------------------------------------------------------------------------------------
+   7. Booking guide and running summary (beside the form)
+*/
+
+.booking__aside {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.booking-guide {
+  padding: var(--space-3);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+.booking-guide h2,
+.booking-summary h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+}
+
+.booking-guide__more {
+  margin-top: var(--space-2);
+}
+
+.booking-guide__more summary {
+  min-height: var(--target-min);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.booking-guide__more ul {
+  margin: 0;
+  padding-left: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.booking-summary {
+  padding: var(--space-3);
+}
+
+.booking-summary .booking-list {
+  margin-top: 0;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   8. Confirmation – green title with a tick icon (colour never on its own)
+*/
+
+.booking-done {
+  padding: var(--space-3);
+  border-top: 6px solid var(--color-green);
+}
+
+.booking-done__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-green);
+}
+
+.booking-done__title .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.booking-done h3 {
+  margin-top: var(--space-4);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   9. Printing the confirmation – only the confirmation and the summary
+*/
+
+@media print {
+  .emergency-banner,
+  .lang-bar,
+  .site-header,
+  .site-footer,
+  .breadcrumb,
+  .booking > h1,
+  .booking__intro,
+  .booking-steps,
+  .booking-guide,
+  .booking-step__buttons,
+  .skip-link {
+    display: none !important;
+  }
+
+  .booking__layout {
+    display: block;
+  }
+
+  .booking-summary {
+    margin-top: var(--space-3);
+  }
+}
