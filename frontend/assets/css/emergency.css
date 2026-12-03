@@ -5,21 +5,6 @@
    Only the red alert and the side column have a background, and they never touch.
 */
 
-/* Space above the page (below the header) */
-.page {
-  padding-top: var(--space-6);
-}
-
-@media (min-width: 768px) {
-  .page { padding-top: var(--space-8); }
-}
-
-.page__intro {
-  max-width: 34em;
-  font-size: var(--text-h3);
-}
-
-
 /* --- Two columns ---------------------------------------------------------------------- */
 .emergency-layout {
   display: grid;
@@ -151,13 +136,6 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
-}
-
-/* Link with the outside-website icon after it */
-.link-external {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 

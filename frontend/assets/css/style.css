@@ -358,6 +358,128 @@ a:hover {
 
 
 /* -------------------------------------------------------------------------------------
+   Inner pages – space below the header and a larger introduction under the h1
+*/
+.page {
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .page { padding-top: var(--space-8); }
+}
+
+.page__intro {
+  max-width: 34em;
+  font-size: var(--text-h3);
+}
+
+/* Link with the outside-website icon after it */
+.link-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   Forms – label above the field, hint (format indicator) below it
+   Fields: 48px high, 2px blue-grey border (3:1 against white), 8px corners
+*/
+.form__field {
+  margin-bottom: var(--space-3);
+}
+
+.form label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: var(--font-bold);
+}
+
+.form input,
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-1) 12px;
+  font-size: var(--text-body);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-blue-grey);
+  border-radius: var(--radius);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+/* Hint below the field – format indicator */
+.form__hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
+
+/* Privacy box – what happens to the details, then the required consents */
+.form__consent {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-pale-sky);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.form__consent legend {
+  float: left;                 /* keeps the legend inside the box */
+  width: 100%;
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-weight: var(--font-bold);
+}
+
+.form__consent-info {
+  clear: both;
+  margin: 0 0 var(--space-1);
+  padding-left: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.form__consent-info li {
+  margin-bottom: 4px;
+}
+
+.form__consent-more {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+}
+
+/* Checkbox with its label beside it – 24px box, the whole row is at least 44px tall to tap */
+.form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: var(--target-min);
+  padding-block: 10px;
+}
+
+.form .form__check input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-ocean);
+}
+
+.form .form__check label {
+  display: inline;
+  margin: 0;
+  font-weight: var(--font-regular);
+  cursor: pointer;
+}
+
+
+/* -------------------------------------------------------------------------------------
    Breadcrumbs – "Home › Help › FAQ", shown on pages below the main menu (CP04)
 */
 .breadcrumb ol {

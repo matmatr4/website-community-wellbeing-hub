@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <script src="../../assets/js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +117,127 @@
   </header>
 
   <main id="main">
-    <!-- Contact page content goes here -->
+    <!-- Contact page (Table 5.3.1): phone, email, address, opening hours, contact form,
+         and a Google map that only loads after the visitor agrees to Google's cookies (GDPR).
+         Placeholder contact details – replace with the Hub's real ones -->
+    <div class="container page">
+
+      <h1>Contact</h1>
+      <p class="page__intro">Have a question? Call us, send an email, use the form below or visit us.</p>
+
+      <div class="contact-layout">
+
+        <!-- Contact details – 2 x 2 cards; phone first, as some users (like Krystyna) prefer to call -->
+        <section class="contact-details" aria-labelledby="details-title">
+          <h2 id="details-title">Our contact details</h2>
+          <ul class="contact-list" role="list">
+            <li class="contact-item">
+              <img class="icon contact-item__icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+              <div>
+                <h3>Phone</h3>
+                <p><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></p>
+              </div>
+            </li>
+            <li class="contact-item">
+              <img class="icon contact-item__icon" src="../../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+              <div>
+                <h3>Email</h3>
+                <p><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></p>
+              </div>
+            </li>
+            <li class="contact-item">
+              <img class="icon contact-item__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
+              <div>
+                <h3>Address</h3>
+                <p>ul. Przykładowa 1<br>50-001 Wrocław</p>
+              </div>
+            </li>
+            <li class="contact-item">
+              <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+              <div>
+                <h3>Opening hours</h3>
+                <p>Monday to Friday, 9:00 to 17:00<br>Saturday, 10:00 to 14:00</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Contact form – static for now; sending is added with the backend (Section 6).
+             Hints sit below each field and are linked to it with aria-describedby -->
+        <section class="contact-form card" aria-labelledby="form-title">
+          <h2 id="form-title">Send us a message</h2>
+          <p>We’ll reply by email.</p>
+          <p class="contact-form__emergency">Please don’t use this form in an emergency. Call 112 or see <a href="../../en/emergency/"><strong>Emergency help</strong></a>.</p>
+
+          <form class="form" id="contact-form" method="post">
+            <div class="form__field">
+              <label for="contact-name">Your name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="form__field">
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="contact-email-hint">
+              <p class="form__hint" id="contact-email-hint">For example: name@example.com</p>
+            </div>
+
+            <div class="form__field">
+              <label for="contact-phone">Phone number (optional)</label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="contact-phone-hint">
+              <p class="form__hint" id="contact-phone-hint">If you’d like us to call you back. For example: 600 123 456</p>
+            </div>
+
+            <div class="form__field">
+              <label for="contact-message">Your message</label>
+              <textarea id="contact-message" name="message" rows="6" required></textarea>
+            </div>
+
+            <!-- Privacy: what happens to the details, in short sentences, then two required consents
+                 (same pattern as the booking form). The link sits outside the checkbox labels,
+                 so clicking it doesn't tick the box -->
+            <fieldset class="form__consent">
+              <legend>How we use your details</legend>
+              <ul class="form__consent-info">
+                <li>We use your name, email and phone number only to reply to your message.</li>
+                <li>Only Hub staff can see them. We never share or sell them.</li>
+                <li>We keep your message only as long as we need to answer it, then delete it.</li>
+                <li>You can ask us to see, change or delete your details at any time.</li>
+              </ul>
+              <p class="form__consent-more">Full details are in our <a href="../../en/privacy/">privacy policy</a>.</p>
+
+              <div class="form__check">
+                <input id="contact-consent-policy" name="consent_policy" type="checkbox" required>
+                <label for="contact-consent-policy">I accept the privacy policy.</label>
+              </div>
+              <div class="form__check">
+                <input id="contact-consent-store" name="consent_store" type="checkbox" required>
+                <label for="contact-consent-store">I agree that the Hub can store my details to reply to my message.</label>
+              </div>
+            </fieldset>
+
+            <button class="btn btn--primary" type="submit">Send message</button>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- Map – nothing is loaded from Google until the visitor presses the button.
+           Without JavaScript only the "Open in Google Maps" link is shown -->
+      <section class="map-section" aria-labelledby="map-title">
+        <h2 id="map-title">How to find us</h2>
+        <p>ul. Przykładowa 1, 50-001 Wrocław</p>
+        <div class="map-consent" id="map-consent" data-map-src="https://www.google.com/maps?q=Rynek%2C+50-001+Wroc%C5%82aw&output=embed&hl=en" data-map-title="Map showing where the Hub is">
+          <img class="icon map-consent__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
+          <p>The map is provided by Google Maps. When it loads, Google may set cookies and collect information such as your IP address. We only load it if you agree.</p>
+          <p><a class="link-external" href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google’s privacy policy <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <button class="btn btn--primary map-consent__button" type="button">Agree and show the map</button>
+        </div>
+        <p class="map-section__open"><a class="link-external" href="https://www.google.com/maps/search/?api=1&query=Rynek%2C+50-001+Wroc%C5%82aw" target="_blank" rel="noopener noreferrer">Open in Google Maps <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        <!-- Screen readers hear this when the map has loaded -->
+        <p class="visually-hidden" id="map-status" role="status" data-loaded="The map has loaded."></p>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">
