@@ -395,3 +395,13 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* -------------------------------------------------------------------------------------
+   11. SVG icons
+*/
+.icon {
+  display: inline-block;
+  flex-shrink: 0;                 /* don't get squashed inside buttons/flex rows */
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: -0.2em;         /* line up with the middle of the text */
+}
