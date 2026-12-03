@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Йога в парку - Community Wellbeing Hub Wrocław</title>
+  <meta name="description" content="Мʼяка йога на свіжому повітрі для будь-якого рівня. Візьміть килимок і теплий одяг.">
+
+  <!-- Language versions (replace with full https:// URLs once the site is hosted) -->
+  <link rel="alternate" hreflang="pl" href="../../../pl/wydarzenia/yoga/">
+  <link rel="alternate" hreflang="en" href="../../../en/events/yoga/">
+  <link rel="alternate" hreflang="uk" href="../../../uk/zakhody/yoga/">
+  <link rel="alternate" hreflang="x-default" href="../../../">
+
+  <!-- Marks that JS works, so the mobile menu can collapse (header.css) -->
+  <script>
+    // Add the class "js" to <html>. Runs before the page is drawn, so the mobile menu starts closed without flashing open first
+    document.documentElement.classList.add("js");
+  </script>
+
+  <!-- Menu button script – "defer" runs it after the page has loaded -->
+  <script src="../../../assets/js/menu.js" defer></script>
+
+  <!-- Browser tab icon -->
+  <link rel="icon" href="../../../assets/icons/logo/logo.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/header.css">
+  <link rel="stylesheet" href="../../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../../assets/css/events.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <!-- Emergency signpost – on every page.
+       Links to other websites open in a new tab (target="_blank"); rel="noopener noreferrer" stops the
+       other site from controlling this tab, and hidden text tells screen-reader users about the new tab -->
+  <div class="emergency-banner" role="region" aria-label="Екстрена інформація">
+    <div class="container">
+      <!-- Shorter wording below desktop width (1100px) so the banner doesn't fill the screen; only one version is shown and read out.
+           "Call 112" sits in a no-wrap span, so 112 never ends up alone on a line -->
+      <span class="emergency-banner__message">
+        <img class="icon" src="../../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+        <span class="emergency-banner__long">Це не екстрений сайт. У надзвичайній ситуації <span class="emergency-banner__call">телефонуйте <a href="tel:112"><strong>112</strong></a></span></span>
+        <span class="emergency-banner__short">Це не екстрений сайт. <span class="emergency-banner__call">Дзвоніть <a href="tel:112"><strong>112</strong></a></span></span>
+      </span>
+      <span class="emergency-banner__divider" aria-hidden="true">|</span>
+      <a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">
+        Гарячі лінії
+        <img class="icon" src="../../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20">
+        <span class="visually-hidden">(відкривається в новій вкладці)</span>
+      </a>
+      <span class="emergency-banner__divider" aria-hidden="true">|</span>
+      <a href="../../../uk/ekstrena-dopomoha/"><strong>Екстрена допомога</strong></a>
+    </div>
+  </div>
+
+  <!-- Language switcher – visible at every width, links to the same page in each language -->
+  <nav class="lang-bar" aria-label="Мова">
+    <div class="container">
+      <ul>
+        <li><a href="../../../pl/wydarzenia/yoga/" hreflang="pl" lang="pl">PL<span class="visually-hidden"> - Polski</span></a></li>
+        <li><a href="../../../en/events/yoga/" hreflang="en" lang="en">EN<span class="visually-hidden"> - English</span></a></li>
+        <li><a href="../../../uk/zakhody/yoga/" hreflang="uk" lang="uk" aria-current="true">UA<span class="visually-hidden"> - Українська</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a class="logo" href="../../../uk/">
+        <img class="logo__mark" src="../../../assets/icons/logo/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text" lang="en"><span>Community</span> <span>Wellbeing Hub</span></span>
+      </a>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="../../../uk/broniuvannia/">Записатися</a>
+        <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-toggle__open">
+            <img class="icon" src="../../../assets/icons/ocean/bars.svg" alt="" width="20" height="20">
+            Меню
+          </span>
+          <span class="menu-toggle__close">
+            <img class="icon" src="../../../assets/icons/ocean/xmark.svg" alt="" width="20" height="20">
+            Закрити
+          </span>
+        </button>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="Головне меню">
+        <ul class="main-nav__list">
+          <li><a href="../../../uk/">Головна</a></li>
+          <li><a href="../../../uk/zakhody/" aria-current="page">Заходи</a></li>
+          <li><a href="../../../uk/posluhy/">Послуги</a></li>
+          <li><a href="../../../uk/kontakty/">Контакти</a></li>
+          <li><a href="../../../uk/novyny/">Новини</a></li>
+          <li><a href="../../../uk/pro-nas/">Про нас</a></li>
+          <li>
+            <details class="nav-dropdown">
+              <summary class="nav-dropdown__toggle">
+                Допомога
+                <img class="icon nav-dropdown__arrow" src="../../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+              </summary>
+              <ul class="nav-dropdown__menu">
+                <li><a href="../../../uk/chasti-zapytannia/">Часті запитання</a></li>
+                <li><a href="../../../uk/yak-skasuvaty-broniuvannia/">Як скасувати бронювання</a></li>
+                <li><a href="../../../uk/ekstrena-dopomoha/">Екстрена допомога</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Event details page (Table 5.3.1, Details sub-pages) – one page per kind of event, used for all its dates.
+         Breadcrumbs, title, key information, tags,
+         Book / Go back, then the description, who it's for, accessibility and how to join, and Book / Go back again.
+         Plain HTML – no JavaScript on this page -->
+    <div class="container page event-details">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../../uk/">Головна</a></li>
+          <li><a href="../../../uk/zakhody/">Заходи</a></li>
+          <li><a href="../../../uk/zakhody/yoga/" aria-current="page">Йога в парку</a></li>
+        </ol>
+      </nav>
+
+      <!-- Event photo (Details sub-pages row: image under the breadcrumbs).
+           Photo: RDNE Stock project, Pexels 8172947. The browser picks the 800px or 1600px file to fit the screen -->
+      <img class="event-details__photo"
+           src="../../../assets/images/event-yoga-800.webp"
+           srcset="../../../assets/images/event-yoga-800.webp 800w, ../../../assets/images/event-yoga-1600.webp 1600w"
+           sizes="(min-width: 1232px) 1168px, calc(100vw - 32px)"
+           width="1600" height="1067"
+           alt="Люди займаються йогою на килимках на траві в парку">
+
+      <h1>Йога в парку</h1>
+
+      <!-- Key information – what people need first (no date or time: those are on the events page, per session) -->
+      <h2 class="visually-hidden">Основна інформація</h2>
+      <dl class="event-details__info">
+        <div><dt>Місце</dt><dd>Park Szczytnicki</dd></div>
+        <div><dt>Вартість</dt><dd>Безкоштовно</dd></div>
+        <div><dt>Розмір групи</dt><dd>Велика група</dd></div>
+        <div><dt>Спорядження</dt><dd>Своє</dd></div>
+      </dl>
+
+      <!-- All tags, the same as on the events page -->
+      <h2 class="visually-hidden">Теги</h2>
+      <ul class="tag-list" role="list">
+          <li class="tag">Категорія: Фізична активність</li>
+          <li class="tag">Вартість: Безкоштовно</li>
+          <li class="tag">Спорядження: Своє</li>
+          <li class="tag">Надворі</li>
+          <li class="tag">Велика група</li>
+      </ul>
+
+      <div class="event-details__actions">
+        <a class="btn btn--primary" href="../../../uk/broniuvannia/?event=yoga">Забронювати</a>
+        <a class="btn" href="../../../uk/zakhody/">Повернутися до заходів</a>
+      </div>
+
+      <h2>Про захід</h2>
+      <p>Мʼяка йога на свіжому повітрі для будь-якого рівня. Візьміть килимок і теплий одяг. Кваліфікований викладач веде повільні, прості пози на траві, а коли мокро – під деревами.</p>
+
+      <h2>Для кого</h2>
+      <p>Дорослі з будь-яким рівнем підготовки. Під час вагітності – лише після консультації з лікарем.</p>
+
+      <h2>Доступність</h2>
+      <ul>
+          <li>Собаки-помічники вітаються</li>
+        </ul>
+
+      <h2>Як долучитися</h2>
+      <p>Забронюйте місце онлайн або зателефонуйте нам. Зустрічаємося в місці, вказаному вище, – шукайте волонтера Hubu в жовтому шарфі. Якщо погода буде дуже поганою, ми напишемо вам напередодні.</p>
+
+      <div class="event-details__actions">
+        <a class="btn btn--primary" href="../../../uk/broniuvannia/?event=yoga">Забронювати</a>
+        <a class="btn" href="../../../uk/zakhody/">Повернутися до заходів</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Placeholder contact details – replace with the Hub's real ones.
+             &nbsp; (non-breaking space) keeps the phone number on one line -->
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Звʼязатися з нами</h2>
+          <address class="footer-contact">
+            <ul class="footer-list">
+              <li>
+                <img class="icon" src="../../../assets/icons/white/location-dot.svg" alt="" width="20" height="20">
+                <span>ul. Przykładowa 1<br>50-001 Wrocław</span>
+              </li>
+              <li>
+                <img class="icon" src="../../../assets/icons/white/phone.svg" alt="" width="20" height="20">
+                <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a>
+              </li>
+              <li>
+                <img class="icon" src="../../../assets/icons/white/envelope.svg" alt="" width="20" height="20">
+                <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>
+              </li>
+              <li>
+                <img class="icon" src="../../../assets/icons/white/clock.svg" alt="" width="20" height="20">
+                <span>З понеділка по пʼятницю, з 9:00 до 17:00<br>У суботу з 10:00 до 14:00</span>
+              </li>
+            </ul>
+          </address>
+        </section>
+
+        <nav aria-labelledby="footer-pages">
+          <h2 id="footer-pages">Сторінки</h2>
+          <ul class="footer-list">
+            <li><a href="../../../uk/">Головна</a></li>
+            <li><a href="../../../uk/zakhody/" aria-current="page">Заходи</a></li>
+            <li><a href="../../../uk/posluhy/">Послуги</a></li>
+            <li><a href="../../../uk/broniuvannia/">Забронювати захід</a></li>
+            <li><a href="../../../uk/novyny/">Новини та історії</a></li>
+            <li><a href="../../../uk/pro-nas/">Про нас</a></li>
+            <li><a href="../../../uk/kontakty/">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-help">
+          <h2 id="footer-help">Допомога та інформація</h2>
+          <ul class="footer-list">
+            <li><a href="../../../uk/chasti-zapytannia/">Часті запитання</a></li>
+            <li><a href="../../../uk/yak-skasuvaty-broniuvannia/">Як скасувати бронювання</a></li>
+            <li><a href="../../../uk/polityka-konfidentsiinosti/">Політика конфіденційності</a></li>
+            <li><a href="../../../uk/zaiava-pro-dostupnist/">Заява про доступність</a></li>
+          </ul>
+        </nav>
+
+        <!-- Urgent help – red like the emergency banner and with the same links (112, crisis helplines, emergency help page),
+             so it is recognised as the same thing -->
+        <section class="footer-urgent" aria-labelledby="footer-urgent">
+          <h2 id="footer-urgent">
+            <img class="icon" src="../../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+            Потрібна термінова допомога?
+          </h2>
+          <p>Це не екстрений сайт.</p>
+          <ul class="footer-list">
+            <!-- Only the number is the link; the small phone icon comes after it, like the icon after "Crisis helplines" -->
+            <li>
+              Екстрений номер:
+              <a href="tel:112"><strong>112</strong> <img class="icon footer-urgent__phone" src="../../../assets/icons/white/phone.svg" alt="" width="16" height="16"></a>
+            </li>
+            <li>
+              <a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">
+                Гарячі лінії
+                <img class="icon" src="../../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20">
+                <span class="visually-hidden">(відкривається в новій вкладці)</span>
+              </a>
+            </li>
+            <li><a href="../../../uk/ekstrena-dopomoha/"><strong>Екстрена допомога</strong></a></li>
+          </ul>
+        </section>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Community Wellbeing Hub, Wrocław</p>
+        <p>Іконки: <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener noreferrer">Font Awesome <img class="icon" src="../../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a> (CC BY 4.0)</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

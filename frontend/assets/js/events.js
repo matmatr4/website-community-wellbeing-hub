@@ -89,6 +89,7 @@ function matches(event) {
   const groups = ["category", "cost", "equipment", "location", "groupSize"];
   for (const group of groups) {
     const ticked = getTicked(group);
+    // event.dataset[group] reads data-category, data-cost, … (data-group-size becomes dataset.groupSize)
     if (ticked.length > 0 && !ticked.includes(event.dataset[group])) {
       return false;
     }
@@ -205,7 +206,7 @@ function showActiveFilters() {
 
 
 // -------------------------------------------------------------------------------------
-// 6. After the search or a filter changes
+// 6. After the search or filter changes
 // Starts again from the first 10 events and tells screen readers how many were found.
 // -------------------------------------------------------------------------------------
 

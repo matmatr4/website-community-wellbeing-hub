@@ -2,6 +2,7 @@
    Events page – only loaded on the three events pages
    Search bar, filters (Clear all, Filters button, popular filters, accordion, active filters),
    day tiles, list of events grouped by date, event rows, Load more.
+   Also used by the event details pages (section 9).
 */
 
 
@@ -321,10 +322,6 @@
 
 .week {
   margin-top: var(--space-5);
-}
-
-.week[hidden] {
-  display: none;
 }
 
 .week__count[hidden] {
@@ -671,3 +668,71 @@
   margin: 0;
   color: var(--color-blue-grey);
 }
+
+
+/* -------------------------------------------------------------------------------------
+   9. Event details page
+   One page per kind of event (no date). Key information, tags, Book / Go back at the top
+   and bottom, then the sections
+*/
+
+/* Photo under the breadcrumbs – 3:2 on phones, a wider strip from tablet up so the title stays in view */
+.event-details__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-4);
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 768px) {
+  .event-details__photo { aspect-ratio: 5 / 2; }
+}
+
+/* Key information (place, cost, group size, equipment) – label above each value: 2 columns, 4 on desktop */
+.event-details__info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 1024px) {
+  .event-details__info { grid-template-columns: repeat(4, 1fr); }
+}
+
+.event-details__info dt {
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
+
+.event-details__info dd {
+  margin: 0;
+  font-weight: var(--font-bold);
+}
+
+/* Book this event (or Fully booked) and Go back, side by side */
+.event-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Sections – headings with space above, text kept to a readable width */
+.event-details h2 {
+  margin-top: var(--space-5);
+  font-size: var(--text-h3);
+}
+
+.event-details p,
+.event-details ul:not(.tag-list) {
+  max-width: 42rem;
+}
+
