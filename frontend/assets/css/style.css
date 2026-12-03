@@ -12,7 +12,7 @@
 /* Regular (400) – body text, labels, links */
 @font-face {
   font-family: "Geologica";
-  src: url("../fonts/Geologica/static/Geologica-Regular.ttf") format("truetype");
+  src: url("../fonts/Geologica/static/Geologica-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap; /* show fallback font while loading, no invisible text */
@@ -21,7 +21,7 @@
 /* Bold (700) – headings, buttons, current page/language */
 @font-face {
   font-family: "Geologica";
-  src: url("../fonts/Geologica/static/Geologica-Bold.ttf") format("truetype");
+  src: url("../fonts/Geologica/static/Geologica-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
