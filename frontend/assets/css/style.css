@@ -1,0 +1,397 @@
+/* Community Wellbeing Hub – global stylesheet
+        Contains style used by all html files
+        contains global declarations of fonts and colours
+
+/* -------------------------------------------------------------------------------------
+   1. Font files – Geologica Regular and Bold
+   Self-hosted, so no user IP is sent to Google (GDPR). Covers Latin, Polish
+   and Cyrillic, so switching PL / EN / UA keeps the same typeface.
+*/
+
+/* Regular (400) – body text, labels, links */
+@font-face {
+  font-family: "Geologica";
+  src: url("../fonts/Geologica/static/Geologica-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* show fallback font while loading, no invisible text */
+}
+
+/* Bold (700) – headings, buttons, current page/language */
+@font-face {
+  font-family: "Geologica";
+  src: url("../fonts/Geologica/static/Geologica-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. Shared values – colours, text sizes, spacing, shapes
+   Use these variables everywhere instead of typing hex codes or px values.
+*/
+:root {
+  /* Main palette – 60 / 30 / 10 rule */
+  --color-white: #FFFFFF;          /* 60% – page background, cards, text on dark */
+  --color-pale-sky: #E3F0FA;       /* 30% – section backgrounds, secondary hover */
+  --color-ocean: #0B3C5D;          /* 30% – main text, borders, footer */
+  --color-blue-grey: #4A6275;      /* hints, secondary text, input borders */
+  --color-sunflower: #F5B700;      /* 10% – primary buttons only */
+  --color-sunflower-hover: #D9A200;
+  --color-pale-yellow: #FFF1C2;    /* event tags */
+
+  /* Special colours – each has one meaning only */
+  --color-red: #A4161A;            /* errors and emergency only */
+  --color-green: #2E7D5B;          /* success messages only */
+  --color-focus: #6A1B9A;          /* keyboard focus ring only */
+
+  /* Light divider / card border (decorative only) */
+  --color-card-border: #C9D6E2;
+
+  /* Text */
+  --font-family: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-regular: 400;
+  --font-bold: 700;
+  --text-h1: 2.1875rem;   /* 35px */
+  --text-h2: 1.75rem;     /* 28px */
+  --text-h3: 1.375rem;    /* 22px */
+  --text-body: 1.125rem;  /* 18px */
+  --text-small: 1rem;     /* 16px – nothing smaller is used */
+  --line-height-body: 1.5;
+  --line-height-heading: 1.25;
+
+  /* Spacing – multiples of 8px */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+
+  /* Shapes and sizes */
+  --radius: 8px;            /* rounded corners */
+  --border-width: 2px;      /* buttons and inputs */
+  --control-height: 48px;   /* buttons and inputs */
+  --target-min: 44px;       /* minimum touch target (WCAG 2.5.5) */
+  --icon-size: 1.25em;      /* icons scale with the text next to them */
+
+  /* Page width */
+  --container-max: 1200px;  /* content never wider than this */
+  --gutter: var(--space-2); /* side padding: 16px mobile */
+}
+
+/* Side padding grows on bigger screens: 24px tablet, 32px desktop */
+@media (min-width: 768px) {
+  :root { --gutter: var(--space-3); }
+}
+
+@media (min-width: 1100px) {
+  :root { --gutter: var(--space-4); }
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. Base element defaults
+   Resets browser differences so every page starts the same.
+*/
+
+/* All elements – width/height include padding and border, so a 100%-wide box with padding never overflows the screen */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* <html> – stop phones (iOS Safari) enlarging text by themselves when rotated; users can still zoom normally */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* <body> – default font, size, colour and background for the whole page; every element inherits these unless it says otherwise */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-regular);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+}
+
+/* <img>, <video> – photos and media shrink to fit their container, never wider than the screen, and keep their proportions */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* <svg> – inline SVGs never overflow their container */
+svg {
+  max-width: 100%;
+}
+
+/* <button>, <input>, <select>, <textarea> – use the site font instead of the browser's default system font */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* No motion experience when a user has reduce motion switched on. Either way the only motion is loading*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Text – headings, paragraphs and links
+*/
+
+/* <h1>–<h4> – bold, tighter line spacing, space below */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-2);
+  font-weight: var(--font-bold);
+  line-height: var(--line-height-heading);
+  color: var(--color-ocean);
+}
+
+h1 { font-size: var(--text-h1); } 
+/* page title – one per page */
+h2 { font-size: var(--text-h2); }
+/* section titles */
+h3 { font-size: var(--text-h3); }
+/* card / sub-section titles */
+h4 { font-size: var(--text-body); }
+/* small headings, same size as body */
+
+/* <p> – space below each paragraph, lines kept to a readable length as 45-75 characters are easiest to read in one line */
+p {
+  margin: 0 0 var(--space-2);
+  max-width: 70ch;
+}
+
+/* <small> and .text-small – 16px text (hints, captions, footer notes) */
+small,
+.text-small {
+  font-size: var(--text-small);
+}
+
+/* .text-secondary – less important text in muted blue-grey */
+.text-secondary {
+  color: var(--color-blue-grey);
+}
+
+/* <strong>, <b> – use the real Bold font file, not a fake browser bold */
+strong,
+b {
+  font-weight: var(--font-bold);
+}
+
+/* <a> – links are always underlined so they never rely on colour */
+a {
+  color: var(--color-ocean);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* <a> on hover – colour change + thicker underline as feedback */
+a:hover {
+  color: var(--color-blue-grey);
+  text-decoration-thickness: 2px;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   5. Keyboard focus ring
+   Square, 3px deep purple with a 2px gap – a colour used for nothing else
+*/
+
+/* All focusable elements – hide the ring after a mouse click */
+:focus {
+  outline: none;
+}
+
+/* All focusable elements - show the ring when using the keyboard (Tab) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   6. Screen reader and keyboard helpers
+*/
+
+/* .visually-hidden – text read by screen readers but not shown on screen
+   (e.g. "opens partner website" after an external link) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* .skip-link – "Skip to main content", first thing on every page;
+   hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-white);
+  color: var(--color-ocean);
+  font-weight: var(--font-bold);
+  border: var(--border-width) solid var(--color-ocean);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   7. Page width container
+*/
+
+/* .container – centres content, max 1200px wide, with side padding */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   8. Buttons
+   Same shape everywhere: 8px corners, 48px high, 2px border (works on <a> and <button>)
+*/
+
+/* .btn – standard (secondary) button: white with dark border */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);              /* space between icon and text */
+  min-height: var(--control-height);
+  min-width: var(--target-min);
+  padding: 0 var(--space-3);
+  font-size: var(--text-body);
+  font-weight: var(--font-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-ocean);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--color-pale-sky);
+}
+
+/* .btn--primary – main action only (e.g. Book Now), sunflower yellow */
+.btn--primary {
+  background-color: var(--color-sunflower);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-sunflower-hover);
+}
+
+/* -------------------------------------------------------------------------------------
+   9. Emergency signpost banner
+   Red is reserved for emergency and errors.
+*/
+.emergency-banner {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-size: var(--text-small);
+}
+
+/* Banner content: icon, message and links in a row, wrapping on mobile */
+.emergency-banner .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-1);
+}
+
+/* Banner links (112, crisis helplines, Emergency Help page) */
+.emergency-banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target-min);
+  color: var(--color-white);
+  font-weight: var(--font-bold);
+}
+
+/* Focus ring turns white so it's visible on red */
+.emergency-banner :focus-visible {
+  outline-color: var(--color-white);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   10. Language switcher bar – PL / EN / UA, visible at every width
+*/
+.lang-bar {
+  background-color: var(--color-pale-sky);
+  font-size: var(--text-small);
+}
+
+/* List of languages, aligned right */
+.lang-bar ul {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each language link – full 44px touch target */
+.lang-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  text-decoration: none;
+}
+
+/* Current language – bold AND underlined, never colour alone */
+.lang-bar a[aria-current="true"],
+.lang-bar a[aria-current="page"] {
+  font-weight: var(--font-bold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
