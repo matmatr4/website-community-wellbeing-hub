@@ -376,12 +376,14 @@ function updateArrows() {
   nextButton.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 5;
 }
 
+// The left and right arrows move the row one day
 prevButton.addEventListener("click", function () {
   scrollOneDay(-1);
 });
 nextButton.addEventListener("click", function () {
   scrollOneDay(1);
 });
+// Scrolling the row or resizing the window can reach an end, so the arrows are checked again
 strip.addEventListener("scroll", updateArrows);
 window.addEventListener("resize", updateArrows);
 

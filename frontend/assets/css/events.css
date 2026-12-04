@@ -354,7 +354,8 @@
   align-items: center;
   justify-content: center;
   width: var(--target-min);
-  margin: 2px 0 calc(var(--space-1) + 2px);   /* lines up with the tiles above the scrollbar */
+  /* Lines up with the tiles above the scrollbar */
+  margin: 2px 0 calc(var(--space-1) + 2px);
   padding: 0;
   background-color: var(--color-white);
   border: 1px solid var(--color-ocean);
@@ -378,13 +379,15 @@
 .week-strip {
   display: grid;
   flex: 1;
-  min-width: 0;                 /* lets the row scroll instead of stretching the page */
+  /* Lets the row scroll instead of stretching the page */
+  min-width: 0;
   grid-auto-flow: column;
   /* 7 days fit across on bigger screens; never narrower than "3 wydarzenia" */
   grid-auto-columns: max(6.5rem, calc((100% - 6 * var(--space-1)) / 7));
   gap: var(--space-1);
   margin: 0;
-  padding: 2px 2px var(--space-1);   /* room for the focus ring and the scrollbar */
+  /* Room for the focus ring and the scrollbar */
+  padding: 2px 2px var(--space-1);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2px;

@@ -73,12 +73,14 @@
 
 /* Contact details: icon + text rows */
 .footer-contact {
-  font-style: normal;            /* <address> is italic by default */
+  /* <address> is italic by default */
+  font-style: normal;
 }
 
 .footer-contact li {
   display: flex;
-  align-items: center;           /* icon centred next to its text or link */
+  /* Icon centred next to its text or link */
+  align-items: center;
   gap: 12px;
   min-height: var(--target-min);
   padding-block: 4px;
@@ -99,9 +101,11 @@
 
 /* "Urgent help" column – red box so it stands out from the sitemap */
 .footer-urgent {
-  align-self: start;             /* box only as tall as its content */
+  /* Box only as tall as its content */
+  align-self: start;
   padding: var(--space-3);
-  background-color: var(--color-red);   /* same red as the emergency banner; white text on it is about 7:1 */
+  /* Same red as the emergency banner; white text on it is about 7:1 */
+  background-color: var(--color-red);
   border-radius: var(--radius);
 }
 

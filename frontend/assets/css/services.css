@@ -225,7 +225,8 @@
   background-color: var(--color-white);
   border: 0;
   border-radius: var(--radius);
-  overflow-wrap: break-word;   /* a long email address or link wraps instead of sticking out */
+  /* A long email address or link wraps instead of sticking out */
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 768px) {
@@ -234,7 +235,7 @@
 
 /* The page behind the pop-up */
 .service-dialog::backdrop {
-  background-color: rgb(11 60 93 / 0.7);
+  background-color: var(--color-overlay);
 }
 
 /* The X at the top right – closes the pop-up (it's in <form method="dialog">, so no JavaScript is needed) */

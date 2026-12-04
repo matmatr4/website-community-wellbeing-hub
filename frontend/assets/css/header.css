@@ -240,7 +240,8 @@
   .main-nav__list {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0;                       /* links have 8px padding each side, so text is 16px apart – leaves room for longer Polish and Ukrainian words */
+    /* Links have 8px padding each side, so text is 16px apart – leaves room for longer Polish and Ukrainian words */
+    gap: 0;
     margin-top: var(--space-1);
     border-top: 0;
   }
@@ -278,7 +279,8 @@
   .site-header__inner {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "logo nav actions";
-    column-gap: var(--space-1);   /* 8px – the Polish menu needs the extra room at 1100px */
+    /* 8px – the Polish menu needs the extra room at 1100px */
+    column-gap: var(--space-1);
   }
 
   .main-nav__list {

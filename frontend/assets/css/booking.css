@@ -79,10 +79,7 @@
   .booking__layout { grid-template-columns: minmax(0, 1fr) 22rem; }
 }
 
-/* Anything with hidden stays hidden, even if it has its own display style */
-.booking [hidden] {
-  display: none !important;
-}
+
 
 
 /* -------------------------------------------------------------------------------------
@@ -166,6 +163,11 @@
   background-color: var(--color-pale-sky);
 }
 
+/* display: block above would show the date lists of the other events, so hidden ones are switched off again */
+.session-select[hidden] {
+  display: none;
+}
+
 /* Text fields not wider than they need to be */
 .booking-form input[type="text"],
 .booking-form input[type="email"],
@@ -233,6 +235,11 @@
   border-radius: var(--radius);
 }
 
+/* display: flex above would show the warning even when it's hidden, so it's switched off again */
+.booking-warning[hidden] {
+  display: none;
+}
+
 .booking-warning .icon {
   flex-shrink: 0;
   margin-top: 3px;
@@ -283,7 +290,8 @@
 
 .booking-review__person .booking-review {
   margin-top: var(--space-1);
-  padding-left: 0;             /* the person's lines start at the same place as its heading */
+  /* The person's lines start at the same place as its heading */
+  padding-left: 0;
 }
 
 .booking-review__person h4 {
@@ -328,7 +336,8 @@
 .booking-list dd {
   margin: 0;
   font-weight: var(--font-bold);
-  overflow-wrap: anywhere;   /* long email addresses wrap instead of sticking out */
+  /* Long email addresses wrap instead of sticking out */
+  overflow-wrap: anywhere;
 }
 
 

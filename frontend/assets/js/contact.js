@@ -20,11 +20,16 @@ const consent = document.getElementById("map-consent");
 consent.querySelector(".map-consent__button").addEventListener("click", function () {
   // Build the map frame
   const frame = document.createElement("iframe");
-  frame.className = "map-frame"; // styled in contact.css
-  frame.src = consent.dataset.mapSrc; // map address, kept in the HTML (data-map-src)
-  frame.title = consent.dataset.mapTitle; // screen readers announce what the frame is (data-map-title, translated)
-  frame.loading = "lazy"; // the browser loads it only when it's near the screen
-  frame.referrerPolicy = "no-referrer-when-downgrade"; // the setting Google's embed code uses
+  // Styled in contact.css
+  frame.className = "map-frame";
+  // The map's address, kept in the HTML (data-map-src)
+  frame.src = consent.dataset.mapSrc;
+  // Screen readers announce what the frame is (data-map-title, translated)
+  frame.title = consent.dataset.mapTitle;
+  // The browser loads it only when it's near the screen
+  frame.loading = "lazy";
+  // The setting Google's embed code uses
+  frame.referrerPolicy = "no-referrer-when-downgrade";
 
   // Swap the notice for the map
   consent.replaceWith(frame);
@@ -32,7 +37,8 @@ consent.querySelector(".map-consent__button").addEventListener("click", function
   // Tell screen-reader users that the map has appeared (the button they pressed is gone).
   // #map-status is a live region, so changing its text gets read out.
   const status = document.getElementById("map-status");
-  status.textContent = status.dataset.loaded; // translated message, kept in the HTML (data-loaded)
+  // The translated message is kept in the HTML (data-loaded)
+  status.textContent = status.dataset.loaded;
 });
 
 
@@ -43,14 +49,18 @@ consent.querySelector(".map-consent__button").addEventListener("click", function
 //   <p class="form__error" id="contact-email-format">    – the field is filled in wrongly
 // -------------------------------------------------------------------------------------
 
+// The whole contact form – listened to for Send and every change
 const form = document.getElementById("contact-form");
 // This file checks the form itself, so the browser's own error pop-ups are switched off.
 // (If this file doesn't load, the browser's checks still work.)
 form.noValidate = true;
 
+// The list of errors at the top – shown after Send when something is wrong
 const errorSummary = document.getElementById("error-summary");
+// One line per error message (data-error = the message's id)
 const errorSummaryLines = document.querySelectorAll("#error-summary li");
-const sentMessage = document.getElementById("contact-sent");   // "Thank you for your message"
+// "Thank you for your message" – shown after a correct Send
+const sentMessage = document.getElementById("contact-sent");
 
 // Every field in the form that is checked, in the order they appear
 const fieldIds = ["contact-name", "contact-email", "contact-phone", "contact-message", "contact-consent-policy", "contact-consent-store"];
@@ -95,7 +105,8 @@ function problemWith(field) {
     if (field.required) {
       return "required";
     }
-    return "";   // an optional field (like the phone number on the contact page) can be empty
+    // An optional field (like the phone number on the contact page) can be empty
+    return "";
   }
   if (field.dataset.check === "name" && !namePattern.test(value)) {
     return "format";
@@ -154,8 +165,7 @@ function checkField(field) {
 }
 
 // Error summary at the top: one line for each error message that is showing.
-// closest("[hidden]") looks at the message and every box around it, so a message counts as hidden
-// if it is hidden itself or sits in something hidden (another step, or the fields for "someone else").
+// closest("[hidden]") looks at the message and every box around it, so a message counts as hidden if it is hidden itself or sits in something hidden (another step, or the fields for "someone else").
 function showErrorSummary() {
   let anyErrors = false;
   for (const line of errorSummaryLines) {
@@ -167,7 +177,8 @@ function showErrorSummary() {
   }
   errorSummary.hidden = !anyErrors;
   if (anyErrors) {
-    errorSummary.focus();   // screen readers read the list out, keyboard users start from it
+    // Screen readers read the list out, keyboard users start from it
+    errorSummary.focus();
   }
 }
 
@@ -178,8 +189,7 @@ function showErrorSummary() {
 
 // Each field is checked when it changes.
 // "change" fires when you leave a text field after typing in it, or when you tick or untick a box.
-// A field that already shows an error is also checked while typing, so the error goes away as soon
-// as it's fixed (otherwise it would vanish on the next click and move the page under the mouse).
+// A field that already shows an error is also checked while typing, so the error goes away as soon as it's fixed (otherwise it would vanish on the next click and move the page under the mouse).
 for (const id of fieldIds) {
   const field = document.getElementById(id);
   field.addEventListener("change", function () {
@@ -211,8 +221,10 @@ for (const line of errorSummaryLines) {
 form.addEventListener("submit", function (event) {
   // Stop the browser sending the form and reloading the page
   event.preventDefault();
-  sentMessage.hidden = true;   // hide an earlier "Thank you" while checking again
+  // Hide an earlier "Thank you" while checking again
+  sentMessage.hidden = true;
 
+  // Check every field (all of them, so every error shows at once)
   let allFine = true;
   for (const id of fieldIds) {
     if (!checkField(document.getElementById(id))) {
@@ -220,6 +232,7 @@ form.addEventListener("submit", function (event) {
     }
   }
 
+  // Something is wrong – show the list of errors at the top and stop here
   if (!allFine) {
     showErrorSummary();
     return;
@@ -229,5 +242,6 @@ form.addEventListener("submit", function (event) {
   errorSummary.hidden = true;
   form.reset();
   sentMessage.hidden = false;
-  sentMessage.focus();   // moves the page to the message, and screen readers read it out
+  // Moves the page to the message, and screen readers read it out
+  sentMessage.focus();
 });

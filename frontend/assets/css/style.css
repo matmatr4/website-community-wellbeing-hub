@@ -24,7 +24,8 @@
   src: url("../fonts/Geologica/static/Geologica-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap; /* show fallback font while loading, no invisible text */
+  /* Show fallback font while loading, no invisible text */
+  font-display: swap;
 }
 
 /* Bold (700) – headings, buttons, current page/language */
@@ -44,54 +45,86 @@
 
 :root {
   /* Main palette – 60 / 30 / 10 rule */
-  --color-white: #FFFFFF;          /* 60% – page background, cards, text on dark */
-  --color-pale-sky: #E3F0FA;       /* 30% – section backgrounds, secondary hover */
-  --color-ocean: #0B3C5D;          /* 30% – main text, borders, footer */
-  --color-blue-grey: #4A6275;      /* hints, secondary text, input borders */
-  --color-placeholder: #5F7686;    /* placeholder text in fields – lighter than hints, still 4.7:1 on white */
-  --color-sunflower: #F5B700;      /* 10% – primary buttons only */
+  /* 60% – page background, cards, text on dark */
+  --color-white: #FFFFFF;
+  /* 30% – section backgrounds, secondary hover */
+  --color-pale-sky: #E3F0FA;
+  /* 30% – main text, borders, footer */
+  --color-ocean: #0B3C5D;
+  /* Hints, secondary text, input borders */
+  --color-blue-grey: #4A6275;
+  /* Placeholder text in fields – lighter than hints, still 4.7:1 on white */
+  --color-placeholder: #5F7686;
+  /* 10% – primary buttons only */
+  --color-sunflower: #F5B700;
   --color-sunflower-hover: #D9A200;
-  --color-pale-yellow: #FFF1C2;    /* event tags */
+  /* Event tags */
+  --color-pale-yellow: #FFF1C2;
 
   /* Special colours – each has one meaning only */
-  --color-red: #A4161A;            /* errors and emergency only */
-  --color-green: #2E7D5B;          /* success messages only */
-  --color-focus: #6A1B9A;          /* keyboard focus ring only */
+  /* Errors and emergency only */
+  --color-red: #A4161A;
+  /* Success messages only */
+  --color-green: #2E7D5B;
+  /* Keyboard focus ring only */
+  --color-focus: #6A1B9A;
 
   /* Light divider / card border (decorative only) */
   --color-card-border: #C9D6E2;
+
+  /* Dark see-through layer behind pop-ups – ocean at 70% */
+  --color-overlay: rgb(11 60 93 / 0.7);
 
   /* Text */
   --font-family: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-regular: 400;
   --font-bold: 700;
-  --text-h1: 2.1875rem;   /* 35px */
-  --text-h2: 1.75rem;     /* 28px */
-  --text-h3: 1.375rem;    /* 22px */
-  --text-body: 1.125rem;  /* 18px */
-  --text-small: 1rem;     /* 16px – nothing smaller is used */
+  /* 35px */
+  --text-h1: 2.1875rem;
+  /* 28px */
+  --text-h2: 1.75rem;
+  /* 22px */
+  --text-h3: 1.375rem;
+  /* 18px */
+  --text-body: 1.125rem;
+  /* 16px – nothing smaller is used */
+  --text-small: 1rem;
   --line-height-body: 1.5;
   --line-height-heading: 1.25;
 
   /* Spacing – multiples of 8px */
-  --space-1: 0.5rem;   /* 8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2rem;     /* 32px */
-  --space-5: 2.5rem;   /* 40px */
-  --space-6: 3rem;     /* 48px */
-  --space-8: 4rem;     /* 64px */
+  /* 8px */
+  --space-1: 0.5rem;
+  /* 16px */
+  --space-2: 1rem;
+  /* 24px */
+  --space-3: 1.5rem;
+  /* 32px */
+  --space-4: 2rem;
+  /* 40px */
+  --space-5: 2.5rem;
+  /* 48px */
+  --space-6: 3rem;
+  /* 64px */
+  --space-8: 4rem;
 
   /* Shapes and sizes */
-  --radius: 8px;            /* rounded corners */
-  --border-width: 2px;      /* buttons and inputs */
-  --control-height: 48px;   /* buttons and inputs */
-  --target-min: 44px;       /* minimum touch target (WCAG 2.5.5) */
-  --icon-size: 1.25em;      /* icons scale with the text next to them */
+  /* Rounded corners */
+  --radius: 8px;
+  /* Buttons and inputs */
+  --border-width: 2px;
+  /* Buttons and inputs */
+  --control-height: 48px;
+  /* Minimum touch target (WCAG 2.5.5) */
+  --target-min: 44px;
+  /* Icons scale with the text next to them */
+  --icon-size: 1.25em;
 
   /* Page width */
-  --container-max: 1200px;  /* content never wider than this */
-  --gutter: var(--space-2); /* side padding: 16px mobile */
+  /* Content never wider than this */
+  --container-max: 1200px;
+  /* Side padding: 16px mobile */
+  --gutter: var(--space-2);
 }
 
 /* Side padding grows on bigger screens: 24px tablet, 32px desktop */
@@ -182,10 +215,14 @@ h4 {
   color: var(--color-ocean);
 }
 
-h1 { font-size: var(--text-h1); }    /* page title – one per page */
-h2 { font-size: var(--text-h2); }    /* section titles */
-h3 { font-size: var(--text-h3); }    /* card / sub-section titles */
-h4 { font-size: var(--text-body); }  /* small headings, same size as body */
+/* Page title – one per page */
+h1 { font-size: var(--text-h1); }
+/* Section titles */
+h2 { font-size: var(--text-h2); }
+/* Card / sub-section titles */
+h3 { font-size: var(--text-h3); }
+/* Small headings, same size as body */
+h4 { font-size: var(--text-body); }
 
 /* <p> – space below each paragraph, lines kept to a readable length as 45-75 characters are easiest to read in one line */
 p {
@@ -297,10 +334,12 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;       /* centred on every screen size */
+  /* Centred on every screen size */
+  justify-content: center;
   gap: var(--space-1) var(--space-2);
   padding-block: var(--space-1);
-  text-align: center;            /* wrapped lines stay centred too */
+  /* Wrapped lines stay centred too */
+  text-align: center;
 }
 
 /* Banner links (112, crisis helplines, Emergency Help page) */
@@ -426,10 +465,12 @@ a:hover {
 /* .icon – Font Awesome SVG icons used as <img>, sized to the text next to them */
 .icon {
   display: inline-block;
-  flex-shrink: 0;                 /* don't get squashed inside buttons/flex rows */
+  /* Don't get squashed inside buttons/flex rows */
+  flex-shrink: 0;
   width: var(--icon-size);
   height: var(--icon-size);
-  vertical-align: -0.2em;         /* line up with the middle of the text */
+  /* Line up with the middle of the text */
+  vertical-align: -0.2em;
 }
 
 
@@ -456,7 +497,8 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);   /* space between icon and text */
+  /* Space between icon and text */
+  gap: var(--space-1);
   min-height: var(--control-height);
   min-width: var(--target-min);
   padding: 0 var(--space-3);
@@ -563,7 +605,8 @@ a:hover {
 /* Placeholder text (e.g. "e.g. yoga, parenting, walk") – lighter than what the visitor types */
 ::placeholder {
   color: var(--color-placeholder);
-  opacity: 1;                  /* Firefox makes placeholders paler by default */
+  /* Firefox makes placeholders paler by default */
+  opacity: 1;
 }
 
 /* <textarea> – can only be resized taller, never wider than the page */
@@ -588,7 +631,8 @@ a:hover {
 }
 
 .form__consent legend {
-  float: left;                 /* keeps the legend inside the box */
+  /* Keeps the legend inside the box */
+  float: left;
   width: 100%;
   margin-bottom: var(--space-1);
   padding: 0;
