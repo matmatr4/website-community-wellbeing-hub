@@ -27,6 +27,9 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/events.css">
+  <link rel="stylesheet" href="../../assets/css/services.css">
+  <script src="../../assets/js/news.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +118,551 @@
   </header>
 
   <main id="main">
-    <!-- News page content goes here -->
+    <!-- News and stories page: the same layout as the services page, without the search bar – sort,
+         filters (suggestions, accordion, active filters), cards on numbered pages. "Read more" opens the
+         whole article in a pop-up on this page. Everything is written in the page; news.js only hides,
+         shows, orders and opens things. The filters and tags use events.css, and the cards, pages and
+         pop-ups use services.css, so all three pages look the same -->
+    <div class="container page">
+
+      <h1>News</h1>
+      <p class="events-intro">News from the Hub and stories from people who use it.</p>
+
+      <!-- Clear all, Sort by and the Filters button in one row, then popular and active filters -->
+      <div class="event-filters">
+        <div class="event-filters__bar">
+          <button class="link-button" id="filters-clear" type="button">Clear all filters</button>
+          <div class="services-sort">
+            <label for="news-sort">Sort by:</label>
+            <select id="news-sort">
+              <option value="newest">Newest</option>
+              <option value="byCategory">Category</option>
+            </select>
+          </div>
+          <button class="btn event-filters__toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+            <img class="icon" src="../../assets/icons/ocean/sliders.svg" alt="" width="20" height="20">
+            Filters
+            <img class="icon event-filters__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </button>
+        </div>
+
+        <!-- Suggestions are white; active filters are dark with an X (news.js shows the ones in use) -->
+        <div class="chip-row">
+          <p class="chip-row__label" id="suggest-label">Popular:</p>
+          <ul class="chip-list" id="filter-suggestions" role="list" aria-labelledby="suggest-label">
+            <li data-for="filter-type-news"><button class="chip" type="button">News</button></li>
+            <li data-for="filter-type-story"><button class="chip" type="button">Story</button></li>
+            <li data-for="filter-category-mental-health"><button class="chip" type="button">Mental health</button></li>
+            <li data-for="filter-category-family-support"><button class="chip" type="button">Family support</button></li>
+          </ul>
+          <p class="visually-hidden" id="active-label">Active filters</p>
+          <ul class="chip-list" id="active-filters" role="list" aria-labelledby="active-label">
+            <li data-for="filter-type-news" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">News</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: News</span></button></li>
+            <li data-for="filter-type-story" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Story</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Story</span></button></li>
+            <li data-for="filter-category-mental-health" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Mental health</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Mental health</span></button></li>
+            <li data-for="filter-category-family-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Family support</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Family support</span></button></li>
+            <li data-for="filter-category-physical-activity" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Physical activity</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Physical activity</span></button></li>
+            <li data-for="filter-category-community-social" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Community and social</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Community and social</span></button></li>
+            <li data-for="filter-category-learning-skills" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Learning and skills</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Learning and skills</span></button></li>
+            <li data-for="filter-category-advice-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Advice and support</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Advice and support</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- The open filters -->
+      <div class="event-filters__panel" id="filters-panel" hidden>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Type
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Type</legend>
+            <div class="form__check">
+              <input id="filter-type-news" type="checkbox" name="type" value="news">
+              <label for="filter-type-news">News</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-type-story" type="checkbox" name="type" value="story">
+              <label for="filter-type-story">Story</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Category
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Category</legend>
+            <div class="form__check">
+              <input id="filter-category-mental-health" type="checkbox" name="category" value="mental-health">
+              <label for="filter-category-mental-health">Mental health</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-family-support" type="checkbox" name="category" value="family-support">
+              <label for="filter-category-family-support">Family support</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-physical-activity" type="checkbox" name="category" value="physical-activity">
+              <label for="filter-category-physical-activity">Physical activity</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-community-social" type="checkbox" name="category" value="community-social">
+              <label for="filter-category-community-social">Community and social</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-learning-skills" type="checkbox" name="category" value="learning-skills">
+              <label for="filter-category-learning-skills">Learning and skills</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-advice-support" type="checkbox" name="category" value="advice-support">
+              <label for="filter-category-advice-support">Advice and support</label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <!-- The articles. The status line tells screen readers how many match -->
+      <section class="services" aria-labelledby="news-title">
+        <h2 class="visually-hidden" id="news-title">Articles</h2>
+        <p class="services__count" id="news-count" tabindex="-1">Showing <span id="news-from">1</span>–<span id="news-to">6</span> of <span id="news-total">10</span> articles</p>
+        <p class="visually-hidden" id="news-status" role="status"></p>
+
+        <!-- Each card has its type and category in data- attributes for the filters, and its place in each
+             sort order: data-newest and data-by-category -->
+        <ul class="service-list" id="news-list" role="list">
+          <li class="service-card" id="article-yoga-returns" data-type="news" data-category="physical-activity" data-newest="1" data-by-category="6">
+            <img class="service-card__photo" src="../../assets/images/event-yoga-800.webp" srcset="../../assets/images/event-yoga-800.webp 800w, ../../assets/images/event-yoga-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="People doing yoga on mats on the grass in a park" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Park yoga returns in February</h3>
+              <p>Park yoga is coming back to Park Szczytnicki on Saturday mornings in February. The sessions are gentle and open to all levels, so you don&#x27;t need any experience. Joining is free, but bring your own mat and warm layers. Places are limited, so it&#x27;s best to book early.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-12-01">1 December 2026</time></li><li class="tag">Events team</li><li class="tag">Category: Physical activity</li><li class="tag">News</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-yoga-returns">Read more<span class="visually-hidden">: Park yoga returns in February</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-olena-toddlers" data-type="story" data-category="family-support" data-newest="2" data-by-category="3">
+            <img class="service-card__photo" src="../../assets/images/event-toddlers-800.webp" srcset="../../assets/images/event-toddlers-800.webp 800w, ../../assets/images/event-toddlers-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Toddlers playing on a soft green floor while their parents kneel beside them" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">How a toddler morning helped Olena feel at home</h3>
+              <p>Olena moved to Wrocław from Kharkiv last year with her two-year-old son. For months she hardly spoke to anyone outside her family. A neighbour told her about the parent and toddler morning at the Hub. Now it&#x27;s the part of the week they both look forward to most.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-11-24">24 November 2026</time></li><li class="tag">Hub team</li><li class="tag">Category: Family support</li><li class="tag">Story</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-olena-toddlers">Read more<span class="visually-hidden">: How a toddler morning helped Olena feel at home</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-wromigrant" data-type="news" data-category="advice-support" data-newest="3" data-by-category="10">
+            <img class="service-card__photo" src="../../assets/images/service-wromigrant-800.webp" srcset="../../assets/images/service-wromigrant-800.webp 800w, ../../assets/images/service-wromigrant-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="People from different backgrounds putting their hands together, one on top of another" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">WroMigrant information point joins our partner services</h3>
+              <p>Our services page now includes WroMigrant, the city&#x27;s free information point for migrants and refugees. Its consultants help with residence and work permits, the PESEL number, schools and Polish courses. They speak Ukrainian, English, Belarusian, Russian and Polish. You can call, write an email or get help online.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-11-17">17 November 2026</time></li><li class="tag">Hub team</li><li class="tag">Category: Advice and support</li><li class="tag">News</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-wromigrant">Read more<span class="visually-hidden">: WroMigrant information point joins our partner services</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-tomasz-stress" data-type="story" data-category="mental-health" data-newest="4" data-by-category="1">
+            <img class="service-card__photo" src="../../assets/images/event-stress-800.webp" srcset="../../assets/images/event-stress-800.webp 800w, ../../assets/images/event-stress-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A woman sitting on a sofa with a glass of water, smiling at her laptop" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Tomasz on learning to cope with stress</h3>
+              <p>Tomasz works long shifts and was finding it hard to switch off after work. He didn&#x27;t feel ready to talk in a group, so he joined our online stress session from home. The first time, he kept his camera off and just listened. A few weeks later, the breathing exercise has become part of his evenings.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-11-09">9 November 2026</time></li><li class="tag">Wellbeing team</li><li class="tag">Category: Mental health</li><li class="tag">Story</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-tomasz-stress">Read more<span class="visually-hidden">: Tomasz on learning to cope with stress</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-senior-centre" data-type="news" data-category="community-social" data-newest="5" data-by-category="8">
+            <img class="service-card__photo" src="../../assets/images/service-seniors-800.webp" srcset="../../assets/images/service-seniors-800.webp 800w, ../../assets/images/service-seniors-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Older women sitting at a table in a community room, a helper leaning in to talk to them" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Wrocław Senior Centre joins our partner services</h3>
+              <p>The Wrocław Senior Centre is now on our services page. It tells older people about clubs, Universities of the Third Age, workshops and events across the city. It also gives out the Wrocław Senior Card for residents aged 60 and over. With the card you get discounts at partner places.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-10-28">28 October 2026</time></li><li class="tag">Hub team</li><li class="tag">Category: Community and social</li><li class="tag">News</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-senior-centre">Read more<span class="visually-hidden">: Wrocław Senior Centre joins our partner services</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-halina-walk" data-type="story" data-category="physical-activity" data-newest="6" data-by-category="7">
+            <img class="service-card__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A group of people walking together along a tree-lined path at sunset" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Halina, 72, and the walking group</h3>
+              <p>After a hip operation, Halina was nervous about walking on her own. Her doctor suggested gentle exercise, and her daughter found our walking group online. The group walks along the river at an easy pace, with time to stop and chat. Halina now comes every Tuesday and has made two new friends.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-10-19">19 October 2026</time></li><li class="tag">Events team</li><li class="tag">Category: Physical activity</li><li class="tag">Story</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-halina-walk">Read more<span class="visually-hidden">: Halina, 72, and the walking group</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-crisis-line" data-type="news" data-category="mental-health" data-newest="7" data-by-category="2">
+            <img class="service-card__photo" src="../../assets/images/service-crisis-line-800.webp" srcset="../../assets/images/service-crisis-line-800.webp 800w, ../../assets/images/service-crisis-line-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A woman with her arm around a man’s shoulders, comforting him" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Feeling overwhelmed? Free help is there day and night</h3>
+              <p>World Mental Health Day is on 10 October, and we want everyone in Wrocław to know where to turn. The crisis support line run by Fundacja ITAKA is free and open 24 hours a day. Psychologists answer by phone, chat or email. If your life is in danger, call 112.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-10-09">9 October 2026</time></li><li class="tag">Wellbeing team</li><li class="tag">Category: Mental health</li><li class="tag">News</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-crisis-line">Read more<span class="visually-hidden">: Feeling overwhelmed? Free help is there day and night</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-piotr-parents" data-type="story" data-category="family-support" data-newest="8" data-by-category="4">
+            <img class="service-card__photo" src="../../assets/images/event-parents-800.webp" srcset="../../assets/images/event-parents-800.webp 800w, ../../assets/images/event-parents-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A small group of adults hugging each other in a circle outdoors" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Piotr found the support group he needed</h3>
+              <p>Piotr has been bringing up his daughter on his own for three years. Between work and school runs, he had no time for himself and no one to talk to. A family worker told him about our single parents&#x27; support group. The free childcare in the next room made it possible for him to come.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-09-28">28 September 2026</time></li><li class="tag">Family support team</li><li class="tag">Category: Family support</li><li class="tag">Story</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-piotr-parents">Read more<span class="visually-hidden">: Piotr found the support group he needed</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-helpline-116111" data-type="news" data-category="family-support" data-newest="9" data-by-category="5">
+            <img class="service-card__photo" src="../../assets/images/service-helpline-116111-800.webp" srcset="../../assets/images/service-helpline-116111-800.webp 800w, ../../assets/images/service-helpline-116111-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Three teenagers talking and smiling in a green forest" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Back to school: share the number 116 111 with your children</h3>
+              <p>A new school year can bring worries for children and teenagers. The helpline 116 111 offers free, anonymous support by phone, chat or email. Trained psychologists and educators answer at any time, day or night. Parents can share the number with their children, so they know it&#x27;s there.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-09-14">14 September 2026</time></li><li class="tag">Family support team</li><li class="tag">Category: Family support</li><li class="tag">News</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-helpline-116111">Read more<span class="visually-hidden">: Back to school: share the number 116 111 with your children</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-hub-opens" data-type="news" data-category="community-social" data-newest="10" data-by-category="9">
+            <img class="service-card__photo" src="../../assets/images/event-art-800.webp" srcset="../../assets/images/event-art-800.webp 800w, ../../assets/images/event-art-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A group of adults in aprons painting at easels around a table, one taking a selfie" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">The Community Wellbeing Hub is open</h3>
+              <p>The Community Wellbeing Hub has opened its doors to everyone in Wrocław. We run free and low-cost activities for mental health, families, physical activity and much more. Some take place at the Hub, some outdoors and some online. Our first art therapy workshop was fully booked in a single day.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-09-01">1 September 2026</time></li><li class="tag">Hub team</li><li class="tag">Category: Community and social</li><li class="tag">News</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-hub-opens">Read more<span class="visually-hidden">: The Community Wellbeing Hub is open</span></button>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Shown when nothing matches the filters -->
+        <div class="events-message" id="news-none" hidden>
+          <h3>No articles match your filters</h3>
+          <p>Remove some filters, or show everything with “Clear all filters”.</p>
+        </div>
+
+        <!-- Numbered pages with Previous and Next. Page buttons above the number of pages
+             that are needed are hidden, so the last page is always the last number shown -->
+        <nav class="pagination" id="pagination" aria-label="Pages of articles">
+          <button class="btn pagination__step" id="page-prev" type="button">
+            <img class="icon" src="../../assets/icons/ocean/chevron-left.svg" alt="" width="20" height="20">
+            Previous
+          </button>
+          <ul class="pagination__pages" role="list">
+            <li><button class="pagination__page" type="button" data-page="1" aria-current="page"><span class="visually-hidden">Page </span>1</button></li>
+            <li><button class="pagination__page" type="button" data-page="2"><span class="visually-hidden">Page </span>2</button></li>
+          </ul>
+          <button class="btn pagination__step" id="page-next" type="button">
+            Next
+            <img class="icon" src="../../assets/icons/ocean/chevron-right.svg" alt="" width="20" height="20">
+          </button>
+        </nav>
+      </section>
+
+    </div>
+
+    <!-- Article pop-ups – one per article, opened by its "Read more" button.
+         <dialog> keeps keyboard focus inside and closes with Escape; the X and "Go back" close it too
+         (a button in <form method="dialog"> closes the dialog without any JavaScript) -->
+    <dialog class="service-dialog" id="details-yoga-returns" aria-labelledby="details-yoga-returns-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-yoga-800.webp" srcset="../../assets/images/event-yoga-800.webp 800w, ../../assets/images/event-yoga-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="People doing yoga on mats on the grass in a park" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-yoga-returns-title">Park yoga returns in February</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-12-01">1 December 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Events team</dd></div>
+          <div><dt>Category</dt><dd>Physical activity</dd></div>
+          <div><dt>Type</dt><dd>News</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Park%20yoga">See events<span class="visually-hidden">: Park yoga</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>Park yoga is coming back to Park Szczytnicki on Saturday mornings in February. The sessions are gentle and open to all levels, so you don&#x27;t need any experience. Joining is free, but bring your own mat and warm layers. Places are limited, so it&#x27;s best to book early.</p>
+        <h3>What happened</h3>
+        <p>Over the summer and autumn, park yoga was one of the Hub&#x27;s most popular activities. Many of you asked us not to stop for the winter, so we found a sheltered spot in Park Szczytnicki and a teacher who doesn&#x27;t mind the cold.</p>
+        <h3>What's next</h3>
+        <p>The first sessions are on 6 and 13 February at 10:00. Each one lasts an hour, and the teacher shows an easier version of every pose. Choose a date on the events page and book a place online.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Park%20yoga">See events<span class="visually-hidden">: Park yoga</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-olena-toddlers" aria-labelledby="details-olena-toddlers-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-toddlers-800.webp" srcset="../../assets/images/event-toddlers-800.webp 800w, ../../assets/images/event-toddlers-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Toddlers playing on a soft green floor while their parents kneel beside them" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-olena-toddlers-title">How a toddler morning helped Olena feel at home</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-11-24">24 November 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Hub team</dd></div>
+          <div><dt>Category</dt><dd>Family support</dd></div>
+          <div><dt>Type</dt><dd>Story</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Parent%20and%20toddler%20morning">See events<span class="visually-hidden">: Parent and toddler morning</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>Olena moved to Wrocław from Kharkiv last year with her two-year-old son. For months she hardly spoke to anyone outside her family. A neighbour told her about the parent and toddler morning at the Hub. Now it&#x27;s the part of the week they both look forward to most.</p>
+        <h3>What happened</h3>
+        <p>The first time, Olena stayed by the door, but the volunteers made her a cup of tea and showed her son the toys. Other parents helped with Polish words she didn&#x27;t know yet, and she now meets one of the mums at the playground.</p>
+        <h3>What's next</h3>
+        <p>The parent and toddler morning runs every Monday at 10:00 in the Hub&#x27;s play room. It&#x27;s free, toys are provided, and it&#x27;s for children under 4 with a parent or carer. Choose a date on the events page and book a place.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Parent%20and%20toddler%20morning">See events<span class="visually-hidden">: Parent and toddler morning</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-wromigrant" aria-labelledby="details-wromigrant-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-wromigrant-800.webp" srcset="../../assets/images/service-wromigrant-800.webp 800w, ../../assets/images/service-wromigrant-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="People from different backgrounds putting their hands together, one on top of another" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-wromigrant-title">WroMigrant information point joins our partner services</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-11-17">17 November 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Hub team</dd></div>
+          <div><dt>Category</dt><dd>Advice and support</dd></div>
+          <div><dt>Type</dt><dd>News</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>Our services page now includes WroMigrant, the city&#x27;s free information point for migrants and refugees. Its consultants help with residence and work permits, the PESEL number, schools and Polish courses. They speak Ukrainian, English, Belarusian, Russian and Polish. You can call, write an email or get help online.</p>
+        <h3>What happened</h3>
+        <p>Many people who come to the Hub ask about documents and permits, which our team can&#x27;t advise on. WroMigrant is run by the Wrocław Centre for Social Development and specialises in exactly these questions, so we&#x27;ve added it to our services page.</p>
+        <h3>What's next</h3>
+        <p>Find WroMigrant on the services page, with its phone number, email address and website. For difficult legal questions, book a meeting with them first.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-tomasz-stress" aria-labelledby="details-tomasz-stress-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-stress-800.webp" srcset="../../assets/images/event-stress-800.webp 800w, ../../assets/images/event-stress-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A woman sitting on a sofa with a glass of water, smiling at her laptop" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-tomasz-stress-title">Tomasz on learning to cope with stress</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-11-09">9 November 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Wellbeing team</dd></div>
+          <div><dt>Category</dt><dd>Mental health</dd></div>
+          <div><dt>Type</dt><dd>Story</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Coping%20with%20stress%20%28online%29">See events<span class="visually-hidden">: Coping with stress (online)</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>Tomasz works long shifts and was finding it hard to switch off after work. He didn&#x27;t feel ready to talk in a group, so he joined our online stress session from home. The first time, he kept his camera off and just listened. A few weeks later, the breathing exercise has become part of his evenings.</p>
+        <h3>What happened</h3>
+        <p>The session gave him a few simple tools: a short breathing exercise, a way to write down what&#x27;s worrying him and tips for better sleep. Because it&#x27;s online, he didn&#x27;t have to travel anywhere after a long day.</p>
+        <h3>What's next</h3>
+        <p>Coping with stress (online) runs on Monday evenings at 19:00. It&#x27;s free, and we email you the link after you book. Your camera can stay off.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Coping%20with%20stress%20%28online%29">See events<span class="visually-hidden">: Coping with stress (online)</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-senior-centre" aria-labelledby="details-senior-centre-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-seniors-800.webp" srcset="../../assets/images/service-seniors-800.webp 800w, ../../assets/images/service-seniors-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Older women sitting at a table in a community room, a helper leaning in to talk to them" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-senior-centre-title">Wrocław Senior Centre joins our partner services</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-10-28">28 October 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Hub team</dd></div>
+          <div><dt>Category</dt><dd>Community and social</dd></div>
+          <div><dt>Type</dt><dd>News</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>The Wrocław Senior Centre is now on our services page. It tells older people about clubs, Universities of the Third Age, workshops and events across the city. It also gives out the Wrocław Senior Card for residents aged 60 and over. With the card you get discounts at partner places.</p>
+        <h3>What happened</h3>
+        <p>Older visitors often ask us what else is on in the city besides the Hub&#x27;s own activities. The Senior Centre keeps track of all of it, so we&#x27;ve added it to our partner services.</p>
+        <h3>What's next</h3>
+        <p>Visit the information point at pl. Dominikański 6, Monday to Friday from 9:00 to 15:00, or call 71 344 44 44. Bring an ID document if you want the Senior Card.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-halina-walk" aria-labelledby="details-halina-walk-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A group of people walking together along a tree-lined path at sunset" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-halina-walk-title">Halina, 72, and the walking group</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-10-19">19 October 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Events team</dd></div>
+          <div><dt>Category</dt><dd>Physical activity</dd></div>
+          <div><dt>Type</dt><dd>Story</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Walking%20group">See events<span class="visually-hidden">: Walking group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>After a hip operation, Halina was nervous about walking on her own. Her doctor suggested gentle exercise, and her daughter found our walking group online. The group walks along the river at an easy pace, with time to stop and chat. Halina now comes every Tuesday and has made two new friends.</p>
+        <h3>What happened</h3>
+        <p>On her first walk, Halina worried she would slow everyone down. The walk leader explained that everyone walks at their own pace and that there are benches along the way. By the end of the hour she was chatting with two women who live on her street.</p>
+        <h3>What's next</h3>
+        <p>The walking group meets on Tuesdays at 11:00 on Bulwar Dunikowskiego. It&#x27;s free, and you don&#x27;t need any equipment – just comfortable shoes. Choose a date on the events page and book a place.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Walking%20group">See events<span class="visually-hidden">: Walking group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-crisis-line" aria-labelledby="details-crisis-line-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-crisis-line-800.webp" srcset="../../assets/images/service-crisis-line-800.webp 800w, ../../assets/images/service-crisis-line-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A woman with her arm around a man’s shoulders, comforting him" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-crisis-line-title">Feeling overwhelmed? Free help is there day and night</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-10-09">9 October 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Wellbeing team</dd></div>
+          <div><dt>Category</dt><dd>Mental health</dd></div>
+          <div><dt>Type</dt><dd>News</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>World Mental Health Day is on 10 October, and we want everyone in Wrocław to know where to turn. The crisis support line run by Fundacja ITAKA is free and open 24 hours a day. Psychologists answer by phone, chat or email. If your life is in danger, call 112.</p>
+        <h3>What happened</h3>
+        <p>Many people wait until things are very bad before asking for help, often because they don&#x27;t know where to go. That&#x27;s why we&#x27;ve added the crisis support line to our services page, next to the Hub&#x27;s own sessions on stress and art therapy.</p>
+        <h3>What's next</h3>
+        <p>Call 800 70 2222 – the call is free. You can also use the chat or write an email through their website. You&#x27;ll find all the details on our services page.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-piotr-parents" aria-labelledby="details-piotr-parents-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-parents-800.webp" srcset="../../assets/images/event-parents-800.webp 800w, ../../assets/images/event-parents-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A small group of adults hugging each other in a circle outdoors" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-piotr-parents-title">Piotr found the support group he needed</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-09-28">28 September 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Family support team</dd></div>
+          <div><dt>Category</dt><dd>Family support</dd></div>
+          <div><dt>Type</dt><dd>Story</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Single%20parents%27%20support%20group">See events<span class="visually-hidden">: Single parents&#x27; support group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>Piotr has been bringing up his daughter on his own for three years. Between work and school runs, he had no time for himself and no one to talk to. A family worker told him about our single parents&#x27; support group. The free childcare in the next room made it possible for him to come.</p>
+        <h3>What happened</h3>
+        <p>At first, Piotr thought a support group wasn&#x27;t for him. Then he met other parents dealing with the same things, from tight budgets to lonely evenings, and swapped practical tips with them. The family worker helped him apply for support he hadn&#x27;t known about.</p>
+        <h3>What's next</h3>
+        <p>The single parents&#x27; support group meets on Wednesdays at 17:30 in room 2 at the Hub. It&#x27;s free, and there&#x27;s free childcare in the next room. Choose a date on the events page and book a place.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Single%20parents%27%20support%20group">See events<span class="visually-hidden">: Single parents&#x27; support group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-helpline-116111" aria-labelledby="details-helpline-116111-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-helpline-116111-800.webp" srcset="../../assets/images/service-helpline-116111-800.webp 800w, ../../assets/images/service-helpline-116111-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Three teenagers talking and smiling in a green forest" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-helpline-116111-title">Back to school: share the number 116 111 with your children</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-09-14">14 September 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Family support team</dd></div>
+          <div><dt>Category</dt><dd>Family support</dd></div>
+          <div><dt>Type</dt><dd>News</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>A new school year can bring worries for children and teenagers. The helpline 116 111 offers free, anonymous support by phone, chat or email. Trained psychologists and educators answer at any time, day or night. Parents can share the number with their children, so they know it&#x27;s there.</p>
+        <h3>What happened</h3>
+        <p>Children don&#x27;t always want to talk to their parents about what&#x27;s bothering them, whether it&#x27;s friends, school or home. 116 111 is run by Fundacja Dajemy Dzieciom Siłę for young people under 18, and callers don&#x27;t have to give their name.</p>
+        <h3>What's next</h3>
+        <p>Save 116 111 in your child&#x27;s phone – the call is free. You&#x27;ll find more details on our services page. If someone&#x27;s life is in danger, call 112.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/services/">See services</a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-hub-opens" aria-labelledby="details-hub-opens-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-art-800.webp" srcset="../../assets/images/event-art-800.webp 800w, ../../assets/images/event-art-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A group of adults in aprons painting at easels around a table, one taking a selfie" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-hub-opens-title">The Community Wellbeing Hub is open</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Published</dt><dd><time datetime="2026-09-01">1 September 2026</time></dd></div>
+          <div><dt>Written by</dt><dd>Hub team</dd></div>
+          <div><dt>Category</dt><dd>Community and social</dd></div>
+          <div><dt>Type</dt><dd>News</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Art%20therapy%20workshop">See events<span class="visually-hidden">: Art therapy workshop</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+        <p>The Community Wellbeing Hub has opened its doors to everyone in Wrocław. We run free and low-cost activities for mental health, families, physical activity and much more. Some take place at the Hub, some outdoors and some online. Our first art therapy workshop was fully booked in a single day.</p>
+        <h3>What happened</h3>
+        <p>The city set up the Hub to make it easier for residents to look after their wellbeing. Everything is in one place: activities you can book, partner services and advice on where to find help.</p>
+        <h3>What's next</h3>
+        <p>See what&#x27;s on and book a place on the events page, or browse all our services. If you have a question, use the contact page or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Art%20therapy%20workshop">See events<span class="visually-hidden">: Art therapy workshop</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to news</button></form>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

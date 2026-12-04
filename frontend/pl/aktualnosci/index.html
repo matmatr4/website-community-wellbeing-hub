@@ -27,6 +27,9 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/events.css">
+  <link rel="stylesheet" href="../../assets/css/services.css">
+  <script src="../../assets/js/news.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +118,551 @@
   </header>
 
   <main id="main">
-    <!-- News page content goes here -->
+    <!-- News and stories page: the same layout as the services page, without the search bar – sort,
+         filters (suggestions, accordion, active filters), cards on numbered pages. "Read more" opens the
+         whole article in a pop-up on this page. Everything is written in the page; news.js only hides,
+         shows, orders and opens things. The filters and tags use events.css, and the cards, pages and
+         pop-ups use services.css, so all three pages look the same -->
+    <div class="container page">
+
+      <h1>Aktualności</h1>
+      <p class="events-intro">Wiadomości z Hubu i historie osób, które z niego korzystają.</p>
+
+      <!-- Clear all, Sort by and the Filters button in one row, then popular and active filters -->
+      <div class="event-filters">
+        <div class="event-filters__bar">
+          <button class="link-button" id="filters-clear" type="button">Wyczyść wszystkie filtry</button>
+          <div class="services-sort">
+            <label for="news-sort">Sortuj:</label>
+            <select id="news-sort">
+              <option value="newest">Najnowsze</option>
+              <option value="byCategory">Kategoria</option>
+            </select>
+          </div>
+          <button class="btn event-filters__toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+            <img class="icon" src="../../assets/icons/ocean/sliders.svg" alt="" width="20" height="20">
+            Filtry
+            <img class="icon event-filters__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </button>
+        </div>
+
+        <!-- Suggestions are white; active filters are dark with an X (news.js shows the ones in use) -->
+        <div class="chip-row">
+          <p class="chip-row__label" id="suggest-label">Popularne:</p>
+          <ul class="chip-list" id="filter-suggestions" role="list" aria-labelledby="suggest-label">
+            <li data-for="filter-type-news"><button class="chip" type="button">Aktualność</button></li>
+            <li data-for="filter-type-story"><button class="chip" type="button">Historia</button></li>
+            <li data-for="filter-category-mental-health"><button class="chip" type="button">Zdrowie psychiczne</button></li>
+            <li data-for="filter-category-family-support"><button class="chip" type="button">Wsparcie rodziny</button></li>
+          </ul>
+          <p class="visually-hidden" id="active-label">Aktywne filtry</p>
+          <ul class="chip-list" id="active-filters" role="list" aria-labelledby="active-label">
+            <li data-for="filter-type-news" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Aktualność</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Aktualność</span></button></li>
+            <li data-for="filter-type-story" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Historia</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Historia</span></button></li>
+            <li data-for="filter-category-mental-health" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Zdrowie psychiczne</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Zdrowie psychiczne</span></button></li>
+            <li data-for="filter-category-family-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Wsparcie rodziny</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Wsparcie rodziny</span></button></li>
+            <li data-for="filter-category-physical-activity" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Aktywność fizyczna</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Aktywność fizyczna</span></button></li>
+            <li data-for="filter-category-community-social" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Społeczność i spotkania</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Społeczność i spotkania</span></button></li>
+            <li data-for="filter-category-learning-skills" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Nauka i umiejętności</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Nauka i umiejętności</span></button></li>
+            <li data-for="filter-category-advice-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Porady i wsparcie</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Porady i wsparcie</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- The open filters -->
+      <div class="event-filters__panel" id="filters-panel" hidden>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Rodzaj
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Rodzaj</legend>
+            <div class="form__check">
+              <input id="filter-type-news" type="checkbox" name="type" value="news">
+              <label for="filter-type-news">Aktualność</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-type-story" type="checkbox" name="type" value="story">
+              <label for="filter-type-story">Historia</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Kategoria
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Kategoria</legend>
+            <div class="form__check">
+              <input id="filter-category-mental-health" type="checkbox" name="category" value="mental-health">
+              <label for="filter-category-mental-health">Zdrowie psychiczne</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-family-support" type="checkbox" name="category" value="family-support">
+              <label for="filter-category-family-support">Wsparcie rodziny</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-physical-activity" type="checkbox" name="category" value="physical-activity">
+              <label for="filter-category-physical-activity">Aktywność fizyczna</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-community-social" type="checkbox" name="category" value="community-social">
+              <label for="filter-category-community-social">Społeczność i spotkania</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-learning-skills" type="checkbox" name="category" value="learning-skills">
+              <label for="filter-category-learning-skills">Nauka i umiejętności</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-advice-support" type="checkbox" name="category" value="advice-support">
+              <label for="filter-category-advice-support">Porady i wsparcie</label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <!-- The articles. The status line tells screen readers how many match -->
+      <section class="services" aria-labelledby="news-title">
+        <h2 class="visually-hidden" id="news-title">Artykuły</h2>
+        <p class="services__count" id="news-count" tabindex="-1">Pokazujemy <span id="news-from">1</span>–<span id="news-to">6</span> z <span id="news-total">10</span> artykułów</p>
+        <p class="visually-hidden" id="news-status" role="status"></p>
+
+        <!-- Each card has its type and category in data- attributes for the filters, and its place in each
+             sort order: data-newest and data-by-category -->
+        <ul class="service-list" id="news-list" role="list">
+          <li class="service-card" id="article-yoga-returns" data-type="news" data-category="physical-activity" data-newest="1" data-by-category="6">
+            <img class="service-card__photo" src="../../assets/images/event-yoga-800.webp" srcset="../../assets/images/event-yoga-800.webp 800w, ../../assets/images/event-yoga-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Ludzie ćwiczą jogę na matach na trawie w parku" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Joga w parku wraca w lutym</h3>
+              <p>W lutym joga w parku wraca do Parku Szczytnickiego w sobotnie poranki. Zajęcia są spokojne i dla każdego poziomu, więc nie potrzebujesz doświadczenia. Udział jest bezpłatny, ale weź własną matę i ciepłe ubrania. Liczba miejsc jest ograniczona, więc najlepiej zarezerwować wcześniej.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-12-01">1 grudnia 2026</time></li><li class="tag">Zespół wydarzeń</li><li class="tag">Kategoria: Aktywność fizyczna</li><li class="tag">Aktualność</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-yoga-returns">Czytaj więcej<span class="visually-hidden">: Joga w parku wraca w lutym</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-olena-toddlers" data-type="story" data-category="family-support" data-newest="2" data-by-category="3">
+            <img class="service-card__photo" src="../../assets/images/event-toddlers-800.webp" srcset="../../assets/images/event-toddlers-800.webp 800w, ../../assets/images/event-toddlers-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Maluchy bawią się na miękkiej zielonej podłodze, a rodzice klęczą obok nich" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Jak poranek dla maluchów pomógł Olenie poczuć się jak w domu</h3>
+              <p>Olena przeprowadziła się do Wrocławia z Charkowa w zeszłym roku, razem z dwuletnim synem. Przez wiele miesięcy prawie z nikim nie rozmawiała poza rodziną. Sąsiadka opowiedziała jej o porankach dla rodziców i maluchów w Hubie. Teraz to ulubiona część tygodnia dla nich obojga.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-11-24">24 listopada 2026</time></li><li class="tag">Zespół Hubu</li><li class="tag">Kategoria: Wsparcie rodziny</li><li class="tag">Historia</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-olena-toddlers">Czytaj więcej<span class="visually-hidden">: Jak poranek dla maluchów pomógł Olenie poczuć się jak w domu</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-wromigrant" data-type="news" data-category="advice-support" data-newest="3" data-by-category="10">
+            <img class="service-card__photo" src="../../assets/images/service-wromigrant-800.webp" srcset="../../assets/images/service-wromigrant-800.webp 800w, ../../assets/images/service-wromigrant-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Osoby o różnym pochodzeniu kładą dłonie jedna na drugiej" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Punkt WroMigrant wśród naszych usług partnerskich</h3>
+              <p>Na stronie usług znajdziesz teraz WroMigrant, bezpłatny miejski punkt informacji dla migrantów i uchodźców. Konsultantki pomagają w sprawach zezwoleń na pobyt i pracę, numeru PESEL, szkół i kursów polskiego. Mówią po ukraińsku, angielsku, białorusku, rosyjsku i polsku. Możesz zadzwonić, napisać e-mail albo skorzystać z pomocy online.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-11-17">17 listopada 2026</time></li><li class="tag">Zespół Hubu</li><li class="tag">Kategoria: Porady i wsparcie</li><li class="tag">Aktualność</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-wromigrant">Czytaj więcej<span class="visually-hidden">: Punkt WroMigrant wśród naszych usług partnerskich</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-tomasz-stress" data-type="story" data-category="mental-health" data-newest="4" data-by-category="1">
+            <img class="service-card__photo" src="../../assets/images/event-stress-800.webp" srcset="../../assets/images/event-stress-800.webp 800w, ../../assets/images/event-stress-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Kobieta siedzi na kanapie ze szklanką wody i uśmiecha się do laptopa" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Tomasz o tym, jak radzić sobie ze stresem</h3>
+              <p>Tomasz pracuje na długich zmianach i trudno mu było odpocząć po pracy. Nie czuł się gotowy, żeby rozmawiać w grupie, więc dołączył do naszych zajęć o stresie online, z domu. Za pierwszym razem miał wyłączoną kamerę i tylko słuchał. Kilka tygodni później ćwiczenie oddechowe stało się stałą częścią jego wieczorów.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-11-09">9 listopada 2026</time></li><li class="tag">Zespół ds. samopoczucia</li><li class="tag">Kategoria: Zdrowie psychiczne</li><li class="tag">Historia</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-tomasz-stress">Czytaj więcej<span class="visually-hidden">: Tomasz o tym, jak radzić sobie ze stresem</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-senior-centre" data-type="news" data-category="community-social" data-newest="5" data-by-category="8">
+            <img class="service-card__photo" src="../../assets/images/service-seniors-800.webp" srcset="../../assets/images/service-seniors-800.webp 800w, ../../assets/images/service-seniors-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Starsze kobiety siedzą przy stole w świetlicy, pomocniczka pochyla się, żeby z nimi porozmawiać" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Wrocławskie Centrum Seniora wśród naszych usług partnerskich</h3>
+              <p>Wrocławskie Centrum Seniora jest teraz na naszej stronie usług. Informuje osoby starsze o klubach, uniwersytetach trzeciego wieku, warsztatach i wydarzeniach w całym mieście. Wydaje też Wrocławską Kartę Seniora dla mieszkańców od 60 lat. Z kartą masz zniżki u partnerów programu.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-10-28">28 października 2026</time></li><li class="tag">Zespół Hubu</li><li class="tag">Kategoria: Społeczność i spotkania</li><li class="tag">Aktualność</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-senior-centre">Czytaj więcej<span class="visually-hidden">: Wrocławskie Centrum Seniora wśród naszych usług partnerskich</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-halina-walk" data-type="story" data-category="physical-activity" data-newest="6" data-by-category="7">
+            <img class="service-card__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Grupa ludzi idzie razem alejką wśród drzew o zachodzie słońca" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Halina, 72 lata, i grupa spacerowa</h3>
+              <p>Po operacji biodra Halina bała się chodzić sama. Lekarz zalecił jej spokojny ruch, a córka znalazła w internecie naszą grupę spacerową. Grupa spaceruje wzdłuż rzeki w spokojnym tempie, z czasem na postój i rozmowę. Halina przychodzi teraz w każdy wtorek i poznała dwie nowe przyjaciółki.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-10-19">19 października 2026</time></li><li class="tag">Zespół wydarzeń</li><li class="tag">Kategoria: Aktywność fizyczna</li><li class="tag">Historia</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-halina-walk">Czytaj więcej<span class="visually-hidden">: Halina, 72 lata, i grupa spacerowa</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-crisis-line" data-type="news" data-category="mental-health" data-newest="7" data-by-category="2">
+            <img class="service-card__photo" src="../../assets/images/service-crisis-line-800.webp" srcset="../../assets/images/service-crisis-line-800.webp 800w, ../../assets/images/service-crisis-line-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Kobieta obejmuje mężczyznę ramieniem i go pociesza" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Czujesz, że sobie nie radzisz? Bezpłatna pomoc jest dostępna dzień i noc</h3>
+              <p>10 października obchodzimy Światowy Dzień Zdrowia Psychicznego i chcemy, żeby każdy we Wrocławiu wiedział, gdzie szukać pomocy. Centrum Wsparcia prowadzone przez Fundację ITAKA jest bezpłatne i działa całą dobę. Psychologowie odpowiadają przez telefon, czat lub e-mail. Jeśli Twoje życie jest zagrożone, dzwoń pod 112.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-10-09">9 października 2026</time></li><li class="tag">Zespół ds. samopoczucia</li><li class="tag">Kategoria: Zdrowie psychiczne</li><li class="tag">Aktualność</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-crisis-line">Czytaj więcej<span class="visually-hidden">: Czujesz, że sobie nie radzisz? Bezpłatna pomoc jest dostępna dzień i noc</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-piotr-parents" data-type="story" data-category="family-support" data-newest="8" data-by-category="4">
+            <img class="service-card__photo" src="../../assets/images/event-parents-800.webp" srcset="../../assets/images/event-parents-800.webp 800w, ../../assets/images/event-parents-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Niewielka grupa dorosłych obejmuje się w kręgu na zewnątrz" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Piotr znalazł grupę wsparcia, której potrzebował</h3>
+              <p>Piotr od trzech lat sam wychowuje córkę. Między pracą a odwożeniem jej do szkoły nie miał czasu dla siebie ani nikogo do rozmowy. Pracowniczka rodzinna opowiedziała mu o naszej grupie wsparcia dla samodzielnych rodziców. Dzięki bezpłatnej opiece nad dziećmi w sali obok mógł przychodzić na spotkania.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-09-28">28 września 2026</time></li><li class="tag">Zespół wsparcia rodzin</li><li class="tag">Kategoria: Wsparcie rodziny</li><li class="tag">Historia</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-piotr-parents">Czytaj więcej<span class="visually-hidden">: Piotr znalazł grupę wsparcia, której potrzebował</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-helpline-116111" data-type="news" data-category="family-support" data-newest="9" data-by-category="5">
+            <img class="service-card__photo" src="../../assets/images/service-helpline-116111-800.webp" srcset="../../assets/images/service-helpline-116111-800.webp 800w, ../../assets/images/service-helpline-116111-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Troje nastolatków rozmawia i uśmiecha się w zielonym lesie" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Powrót do szkoły: przekaż dzieciom numer 116 111</h3>
+              <p>Nowy rok szkolny może przynieść dzieciom i nastolatkom wiele zmartwień. Telefon zaufania 116 111 daje bezpłatne i anonimowe wsparcie przez telefon, czat lub e-mail. Przeszkoleni psycholodzy i pedagodzy odpowiadają o każdej porze dnia i nocy. Rodzice mogą przekazać ten numer dzieciom, żeby wiedziały, gdzie zadzwonić.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-09-14">14 września 2026</time></li><li class="tag">Zespół wsparcia rodzin</li><li class="tag">Kategoria: Wsparcie rodziny</li><li class="tag">Aktualność</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-helpline-116111">Czytaj więcej<span class="visually-hidden">: Powrót do szkoły: przekaż dzieciom numer 116 111</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="article-hub-opens" data-type="news" data-category="community-social" data-newest="10" data-by-category="9">
+            <img class="service-card__photo" src="../../assets/images/event-art-800.webp" srcset="../../assets/images/event-art-800.webp 800w, ../../assets/images/event-art-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Grupa dorosłych w fartuchach maluje przy sztalugach wokół stołu, jedna osoba robi selfie" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Community Wellbeing Hub jest otwarty</h3>
+              <p>Community Wellbeing Hub otworzył drzwi dla wszystkich mieszkańców Wrocławia. Prowadzimy bezpłatne i niedrogie zajęcia o zdrowiu psychicznym, dla rodzin, z aktywności fizycznej i wiele innych. Część odbywa się w Hubie, część na zewnątrz, a część online. Na pierwsze warsztaty arteterapii zabrakło miejsc w jeden dzień.</p>
+              <ul class="tag-list" role="list"><li class="tag"><time datetime="2026-09-01">1 września 2026</time></li><li class="tag">Zespół Hubu</li><li class="tag">Kategoria: Społeczność i spotkania</li><li class="tag">Aktualność</li></ul>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-hub-opens">Czytaj więcej<span class="visually-hidden">: Community Wellbeing Hub jest otwarty</span></button>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Shown when nothing matches the filters -->
+        <div class="events-message" id="news-none" hidden>
+          <h3>Żaden artykuł nie pasuje do filtrów</h3>
+          <p>Usuń część filtrów albo pokaż wszystko przyciskiem „Wyczyść wszystkie filtry”.</p>
+        </div>
+
+        <!-- Numbered pages with Previous and Next. Page buttons above the number of pages
+             that are needed are hidden, so the last page is always the last number shown -->
+        <nav class="pagination" id="pagination" aria-label="Strony z artykułami">
+          <button class="btn pagination__step" id="page-prev" type="button">
+            <img class="icon" src="../../assets/icons/ocean/chevron-left.svg" alt="" width="20" height="20">
+            Poprzednia
+          </button>
+          <ul class="pagination__pages" role="list">
+            <li><button class="pagination__page" type="button" data-page="1" aria-current="page"><span class="visually-hidden">Strona </span>1</button></li>
+            <li><button class="pagination__page" type="button" data-page="2"><span class="visually-hidden">Strona </span>2</button></li>
+          </ul>
+          <button class="btn pagination__step" id="page-next" type="button">
+            Następna
+            <img class="icon" src="../../assets/icons/ocean/chevron-right.svg" alt="" width="20" height="20">
+          </button>
+        </nav>
+      </section>
+
+    </div>
+
+    <!-- Article pop-ups – one per article, opened by its "Read more" button.
+         <dialog> keeps keyboard focus inside and closes with Escape; the X and "Go back" close it too
+         (a button in <form method="dialog"> closes the dialog without any JavaScript) -->
+    <dialog class="service-dialog" id="details-yoga-returns" aria-labelledby="details-yoga-returns-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-yoga-800.webp" srcset="../../assets/images/event-yoga-800.webp 800w, ../../assets/images/event-yoga-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Ludzie ćwiczą jogę na matach na trawie w parku" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-yoga-returns-title">Joga w parku wraca w lutym</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-12-01">1 grudnia 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół wydarzeń</dd></div>
+          <div><dt>Kategoria</dt><dd>Aktywność fizyczna</dd></div>
+          <div><dt>Rodzaj</dt><dd>Aktualność</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Joga%20w%20parku">Zobacz wydarzenia<span class="visually-hidden">: Joga w parku</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>W lutym joga w parku wraca do Parku Szczytnickiego w sobotnie poranki. Zajęcia są spokojne i dla każdego poziomu, więc nie potrzebujesz doświadczenia. Udział jest bezpłatny, ale weź własną matę i ciepłe ubrania. Liczba miejsc jest ograniczona, więc najlepiej zarezerwować wcześniej.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Latem i jesienią joga w parku była jednym z najpopularniejszych zajęć w Hubie. Wiele osób prosiło, żeby nie robić przerwy na zimę, więc znaleźliśmy osłonięte miejsce w Parku Szczytnickim i nauczycielkę, której nie przeszkadza chłód.</p>
+        <h3>Co dalej</h3>
+        <p>Pierwsze zajęcia odbędą się 6 i 13 lutego o 10:00. Każde trwają godzinę, a nauczycielka pokazuje łatwiejszą wersję każdej pozycji. Wybierz termin na stronie wydarzeń i zarezerwuj miejsce online.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Joga%20w%20parku">Zobacz wydarzenia<span class="visually-hidden">: Joga w parku</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-olena-toddlers" aria-labelledby="details-olena-toddlers-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-toddlers-800.webp" srcset="../../assets/images/event-toddlers-800.webp 800w, ../../assets/images/event-toddlers-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Maluchy bawią się na miękkiej zielonej podłodze, a rodzice klęczą obok nich" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-olena-toddlers-title">Jak poranek dla maluchów pomógł Olenie poczuć się jak w domu</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-11-24">24 listopada 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół Hubu</dd></div>
+          <div><dt>Kategoria</dt><dd>Wsparcie rodziny</dd></div>
+          <div><dt>Rodzaj</dt><dd>Historia</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Poranek%20dla%20rodzic%C3%B3w%20i%20maluch%C3%B3w">Zobacz wydarzenia<span class="visually-hidden">: Poranek dla rodziców i maluchów</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Olena przeprowadziła się do Wrocławia z Charkowa w zeszłym roku, razem z dwuletnim synem. Przez wiele miesięcy prawie z nikim nie rozmawiała poza rodziną. Sąsiadka opowiedziała jej o porankach dla rodziców i maluchów w Hubie. Teraz to ulubiona część tygodnia dla nich obojga.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Za pierwszym razem Olena została przy drzwiach, ale wolontariuszki zrobiły jej herbatę i pokazały synowi zabawki. Inni rodzice pomagali jej z polskimi słowami, których jeszcze nie znała, a z jedną z mam spotyka się teraz na placu zabaw.</p>
+        <h3>Co dalej</h3>
+        <p>Poranek dla rodziców i maluchów odbywa się w każdy poniedziałek o 10:00 w sali zabaw w Hubie. Udział jest bezpłatny, zabawki zapewniamy, a zajęcia są dla dzieci do 4 lat z rodzicem lub opiekunem. Wybierz termin na stronie wydarzeń i zarezerwuj miejsce.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Poranek%20dla%20rodzic%C3%B3w%20i%20maluch%C3%B3w">Zobacz wydarzenia<span class="visually-hidden">: Poranek dla rodziców i maluchów</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-wromigrant" aria-labelledby="details-wromigrant-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-wromigrant-800.webp" srcset="../../assets/images/service-wromigrant-800.webp 800w, ../../assets/images/service-wromigrant-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Osoby o różnym pochodzeniu kładą dłonie jedna na drugiej" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-wromigrant-title">Punkt WroMigrant wśród naszych usług partnerskich</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-11-17">17 listopada 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół Hubu</dd></div>
+          <div><dt>Kategoria</dt><dd>Porady i wsparcie</dd></div>
+          <div><dt>Rodzaj</dt><dd>Aktualność</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Na stronie usług znajdziesz teraz WroMigrant, bezpłatny miejski punkt informacji dla migrantów i uchodźców. Konsultantki pomagają w sprawach zezwoleń na pobyt i pracę, numeru PESEL, szkół i kursów polskiego. Mówią po ukraińsku, angielsku, białorusku, rosyjsku i polsku. Możesz zadzwonić, napisać e-mail albo skorzystać z pomocy online.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Wiele osób, które przychodzą do Hubu, pyta o dokumenty i zezwolenia, a w tych sprawach nasz zespół nie może doradzać. WroMigrant prowadzi Wrocławskie Centrum Rozwoju Społecznego i specjalizuje się właśnie w takich pytaniach, dlatego dodaliśmy go do strony usług.</p>
+        <h3>Co dalej</h3>
+        <p>WroMigrant znajdziesz na stronie usług – są tam numer telefonu, adres e-mail i strona internetowa. W trudnych sprawach prawnych najlepiej wcześniej umówić spotkanie.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-tomasz-stress" aria-labelledby="details-tomasz-stress-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-stress-800.webp" srcset="../../assets/images/event-stress-800.webp 800w, ../../assets/images/event-stress-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Kobieta siedzi na kanapie ze szklanką wody i uśmiecha się do laptopa" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-tomasz-stress-title">Tomasz o tym, jak radzić sobie ze stresem</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-11-09">9 listopada 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół ds. samopoczucia</dd></div>
+          <div><dt>Kategoria</dt><dd>Zdrowie psychiczne</dd></div>
+          <div><dt>Rodzaj</dt><dd>Historia</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Jak%20radzi%C4%87%20sobie%20ze%20stresem%20%28online%29">Zobacz wydarzenia<span class="visually-hidden">: Jak radzić sobie ze stresem (online)</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Tomasz pracuje na długich zmianach i trudno mu było odpocząć po pracy. Nie czuł się gotowy, żeby rozmawiać w grupie, więc dołączył do naszych zajęć o stresie online, z domu. Za pierwszym razem miał wyłączoną kamerę i tylko słuchał. Kilka tygodni później ćwiczenie oddechowe stało się stałą częścią jego wieczorów.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Na zajęciach dostał kilka prostych narzędzi: krótkie ćwiczenie oddechowe, sposób na zapisywanie tego, co go martwi, i wskazówki, jak lepiej spać. Zajęcia są online, więc nie musiał nigdzie jechać po długim dniu.</p>
+        <h3>Co dalej</h3>
+        <p>Zajęcia „Jak radzić sobie ze stresem (online)” odbywają się w poniedziałki o 19:00. Są bezpłatne, a link wyślemy e-mailem po rezerwacji. Kamera może zostać wyłączona.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Jak%20radzi%C4%87%20sobie%20ze%20stresem%20%28online%29">Zobacz wydarzenia<span class="visually-hidden">: Jak radzić sobie ze stresem (online)</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-senior-centre" aria-labelledby="details-senior-centre-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-seniors-800.webp" srcset="../../assets/images/service-seniors-800.webp 800w, ../../assets/images/service-seniors-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Starsze kobiety siedzą przy stole w świetlicy, pomocniczka pochyla się, żeby z nimi porozmawiać" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-senior-centre-title">Wrocławskie Centrum Seniora wśród naszych usług partnerskich</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-10-28">28 października 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół Hubu</dd></div>
+          <div><dt>Kategoria</dt><dd>Społeczność i spotkania</dd></div>
+          <div><dt>Rodzaj</dt><dd>Aktualność</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Wrocławskie Centrum Seniora jest teraz na naszej stronie usług. Informuje osoby starsze o klubach, uniwersytetach trzeciego wieku, warsztatach i wydarzeniach w całym mieście. Wydaje też Wrocławską Kartę Seniora dla mieszkańców od 60 lat. Z kartą masz zniżki u partnerów programu.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Starsi goście często pytają nas, co jeszcze dzieje się w mieście poza zajęciami w Hubie. Centrum Seniora ma o tym wszystkim informacje, więc dodaliśmy je do usług partnerskich.</p>
+        <h3>Co dalej</h3>
+        <p>Przyjdź do punktu informacyjnego na pl. Dominikańskim 6 od poniedziałku do piątku, 9:00–15:00, albo zadzwoń: 71 344 44 44. Po Kartę Seniora przyjdź z dokumentem tożsamości.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-halina-walk" aria-labelledby="details-halina-walk-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Grupa ludzi idzie razem alejką wśród drzew o zachodzie słońca" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-halina-walk-title">Halina, 72 lata, i grupa spacerowa</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-10-19">19 października 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół wydarzeń</dd></div>
+          <div><dt>Kategoria</dt><dd>Aktywność fizyczna</dd></div>
+          <div><dt>Rodzaj</dt><dd>Historia</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Grupa%20spacerowa">Zobacz wydarzenia<span class="visually-hidden">: Grupa spacerowa</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Po operacji biodra Halina bała się chodzić sama. Lekarz zalecił jej spokojny ruch, a córka znalazła w internecie naszą grupę spacerową. Grupa spaceruje wzdłuż rzeki w spokojnym tempie, z czasem na postój i rozmowę. Halina przychodzi teraz w każdy wtorek i poznała dwie nowe przyjaciółki.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Na pierwszym spacerze Halina martwiła się, że będzie wszystkich spowalniać. Prowadząca wyjaśniła, że każdy idzie we własnym tempie, a po drodze są ławki. Pod koniec godziny rozmawiała już z dwiema paniami, które mieszkają na jej ulicy.</p>
+        <h3>Co dalej</h3>
+        <p>Grupa spacerowa spotyka się we wtorki o 11:00 na Bulwarze Dunikowskiego. Udział jest bezpłatny i nie potrzebujesz sprzętu – wystarczą wygodne buty. Wybierz termin na stronie wydarzeń i zarezerwuj miejsce.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Grupa%20spacerowa">Zobacz wydarzenia<span class="visually-hidden">: Grupa spacerowa</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-crisis-line" aria-labelledby="details-crisis-line-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-crisis-line-800.webp" srcset="../../assets/images/service-crisis-line-800.webp 800w, ../../assets/images/service-crisis-line-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Kobieta obejmuje mężczyznę ramieniem i go pociesza" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-crisis-line-title">Czujesz, że sobie nie radzisz? Bezpłatna pomoc jest dostępna dzień i noc</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-10-09">9 października 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół ds. samopoczucia</dd></div>
+          <div><dt>Kategoria</dt><dd>Zdrowie psychiczne</dd></div>
+          <div><dt>Rodzaj</dt><dd>Aktualność</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>10 października obchodzimy Światowy Dzień Zdrowia Psychicznego i chcemy, żeby każdy we Wrocławiu wiedział, gdzie szukać pomocy. Centrum Wsparcia prowadzone przez Fundację ITAKA jest bezpłatne i działa całą dobę. Psychologowie odpowiadają przez telefon, czat lub e-mail. Jeśli Twoje życie jest zagrożone, dzwoń pod 112.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Wiele osób prosi o pomoc dopiero wtedy, gdy jest bardzo źle, często dlatego, że nie wie, dokąd się zwrócić. Dlatego dodaliśmy Centrum Wsparcia do strony usług, obok zajęć Hubu o stresie i arteterapii.</p>
+        <h3>Co dalej</h3>
+        <p>Zadzwoń pod 800 70 2222 – połączenie jest bezpłatne. Możesz też skorzystać z czatu albo napisać e-mail przez ich stronę. Wszystkie szczegóły znajdziesz na naszej stronie usług.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-piotr-parents" aria-labelledby="details-piotr-parents-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-parents-800.webp" srcset="../../assets/images/event-parents-800.webp 800w, ../../assets/images/event-parents-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Niewielka grupa dorosłych obejmuje się w kręgu na zewnątrz" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-piotr-parents-title">Piotr znalazł grupę wsparcia, której potrzebował</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-09-28">28 września 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół wsparcia rodzin</dd></div>
+          <div><dt>Kategoria</dt><dd>Wsparcie rodziny</dd></div>
+          <div><dt>Rodzaj</dt><dd>Historia</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Grupa%20wsparcia%20dla%20samodzielnych%20rodzic%C3%B3w">Zobacz wydarzenia<span class="visually-hidden">: Grupa wsparcia dla samodzielnych rodziców</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Piotr od trzech lat sam wychowuje córkę. Między pracą a odwożeniem jej do szkoły nie miał czasu dla siebie ani nikogo do rozmowy. Pracowniczka rodzinna opowiedziała mu o naszej grupie wsparcia dla samodzielnych rodziców. Dzięki bezpłatnej opiece nad dziećmi w sali obok mógł przychodzić na spotkania.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Na początku Piotr myślał, że grupa wsparcia nie jest dla niego. Potem poznał innych rodziców z podobnymi problemami, od napiętego budżetu po samotne wieczory, i wymieniał się z nimi praktycznymi radami. Pracowniczka rodzinna pomogła mu złożyć wniosek o wsparcie, o którym wcześniej nie wiedział.</p>
+        <h3>Co dalej</h3>
+        <p>Grupa wsparcia dla samodzielnych rodziców spotyka się w środy o 17:30 w sali 2 w Hubie. Udział jest bezpłatny, a w sali obok jest bezpłatna opieka nad dziećmi. Wybierz termin na stronie wydarzeń i zarezerwuj miejsce.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Grupa%20wsparcia%20dla%20samodzielnych%20rodzic%C3%B3w">Zobacz wydarzenia<span class="visually-hidden">: Grupa wsparcia dla samodzielnych rodziców</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-helpline-116111" aria-labelledby="details-helpline-116111-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-helpline-116111-800.webp" srcset="../../assets/images/service-helpline-116111-800.webp 800w, ../../assets/images/service-helpline-116111-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Troje nastolatków rozmawia i uśmiecha się w zielonym lesie" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-helpline-116111-title">Powrót do szkoły: przekaż dzieciom numer 116 111</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-09-14">14 września 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół wsparcia rodzin</dd></div>
+          <div><dt>Kategoria</dt><dd>Wsparcie rodziny</dd></div>
+          <div><dt>Rodzaj</dt><dd>Aktualność</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Nowy rok szkolny może przynieść dzieciom i nastolatkom wiele zmartwień. Telefon zaufania 116 111 daje bezpłatne i anonimowe wsparcie przez telefon, czat lub e-mail. Przeszkoleni psycholodzy i pedagodzy odpowiadają o każdej porze dnia i nocy. Rodzice mogą przekazać ten numer dzieciom, żeby wiedziały, gdzie zadzwonić.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Dzieci nie zawsze chcą rozmawiać z rodzicami o tym, co je martwi – czy chodzi o przyjaciół, szkołę, czy dom. Telefon 116 111 prowadzi Fundacja Dajemy Dzieciom Siłę dla osób poniżej 18 lat, a dzwoniący nie muszą podawać imienia.</p>
+        <h3>Co dalej</h3>
+        <p>Zapisz numer 116 111 w telefonie dziecka – połączenie jest bezpłatne. Więcej szczegółów znajdziesz na naszej stronie usług. Jeśli czyjeś życie jest zagrożone, dzwoń pod 112.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/uslugi/">Zobacz usługi</a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-hub-opens" aria-labelledby="details-hub-opens-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Zamknij</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-art-800.webp" srcset="../../assets/images/event-art-800.webp 800w, ../../assets/images/event-art-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Grupa dorosłych w fartuchach maluje przy sztalugach wokół stołu, jedna osoba robi selfie" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-hub-opens-title">Community Wellbeing Hub jest otwarty</h2>
+        <h3 class="visually-hidden">Najważniejsze informacje</h3>
+        <dl class="event-details__info">
+          <div><dt>Data publikacji</dt><dd><time datetime="2026-09-01">1 września 2026</time></dd></div>
+          <div><dt>Autor</dt><dd>Zespół Hubu</dd></div>
+          <div><dt>Kategoria</dt><dd>Społeczność i spotkania</dd></div>
+          <div><dt>Rodzaj</dt><dd>Aktualność</dd></div>
+        </dl>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Warsztaty%20arteterapii">Zobacz wydarzenia<span class="visually-hidden">: Warsztaty arteterapii</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+        <p>Community Wellbeing Hub otworzył drzwi dla wszystkich mieszkańców Wrocławia. Prowadzimy bezpłatne i niedrogie zajęcia o zdrowiu psychicznym, dla rodzin, z aktywności fizycznej i wiele innych. Część odbywa się w Hubie, część na zewnątrz, a część online. Na pierwsze warsztaty arteterapii zabrakło miejsc w jeden dzień.</p>
+        <h3>Co się wydarzyło</h3>
+        <p>Hub powstał z inicjatywy miasta, żeby mieszkańcom łatwiej było dbać o swoje samopoczucie. Wszystko jest w jednym miejscu: zajęcia, na które możesz się zapisać, usługi partnerów i informacje, gdzie szukać pomocy.</p>
+        <h3>Co dalej</h3>
+        <p>Sprawdź, co się dzieje, i zarezerwuj miejsce na stronie wydarzeń albo przejrzyj wszystkie nasze usługi. Jeśli masz pytanie, skorzystaj ze strony kontaktowej albo zadzwoń: +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/?search=Warsztaty%20arteterapii">Zobacz wydarzenia<span class="visually-hidden">: Warsztaty arteterapii</span></a>
+          <form method="dialog"><button class="btn" type="submit">Wróć do aktualności</button></form>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

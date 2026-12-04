@@ -1,6 +1,6 @@
 /* -------------------------------------------------------------------------------------
-   Services page – only loaded on the three services pages.
-   The search bar, filters, chips and tags come from events.css (they look the same on both pages).
+   Services page – loaded on the three services pages, and on the three news pages (their cards, numbered pages and pop-ups look the same).
+   The search bar, filters, chips and tags come from events.css.
    1. Sort by   2. Count line   3. Cards   4. Buttons on the cards   5. Numbered pages   6. Details pop-up
 */
 
@@ -280,6 +280,11 @@
 .service-dialog h3:not(.visually-hidden) {
   margin-top: var(--space-5);
   font-size: var(--text-h3);
+}
+
+/* The opening paragraph of a news article sits straight after the buttons, so it gets space above too */
+.service-dialog .event-details__actions + p {
+  margin-top: var(--space-4);
 }
 
 /* Key information: one column on the smallest phones (the pop-up is narrower than a page),

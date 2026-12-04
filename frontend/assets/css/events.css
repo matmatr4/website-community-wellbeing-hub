@@ -1,8 +1,8 @@
 /* -------------------------------------------------------------------------------------
-   Events page – only loaded on the three events pages
+   Events page – loaded on the three events pages
    Search bar, filters (Clear all, Filters button, popular filters, accordion, active filters),
    day tiles, list of events grouped by date, event rows, Load more.
-   Also used by the event details pages (section 9).
+   Also used by the event details pages (section 9), and by the services and news pages for their search bar, filters and tags.
 */
 
 
@@ -108,6 +108,11 @@
 /* Filters under the search bar */
 .event-filters {
   margin-top: var(--space-2);
+}
+
+/* Straight after the intro, with no search bar in between (news page): the same space as above the search bar */
+.events-intro + .event-filters {
+  margin-top: var(--space-4);
 }
 
 .event-filters__bar {
