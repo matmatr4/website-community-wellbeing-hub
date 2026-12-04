@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <link rel="stylesheet" href="../../assets/css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +117,101 @@
   </header>
 
   <main id="main">
-    <!-- About page content goes here -->
+    <!-- About page: what the Hub is and what it offers come first, then where it is,
+         its mission (on a pale-blue band, like "How booking works" on the home page), and its background last.
+         One photo only, next to the introduction. No JavaScript. -->
+    <div class="container page">
+
+      <!-- What the Hub is – text on the left, the photo on the right on desktop (under the text on phones) -->
+      <div class="about-intro">
+        <div>
+          <h1>O nas</h1>
+          <p class="page__intro"><span lang="en">Community Wellbeing Hub</span> to bezpłatne, lokalne miejsce we Wrocławiu, w którym każdy znajdzie wsparcie dla swojego samopoczucia. Prowadzimy wydarzenia i zajęcia, a lokalne usługi wsparcia zbieramy w jednym miejscu – po polsku, angielsku i ukraińsku.</p>
+        </div>
+        <img class="about-intro__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 1100px) 45vw, 100vw" alt="Grupa ludzi idzie razem alejką wśród drzew o zachodzie słońca" width="800" height="533">
+      </div>
+
+      <!-- What we offer – three cards, each with an icon and one button -->
+      <section class="about-section" aria-labelledby="offer-title">
+        <h2 id="offer-title">Co oferujemy</h2>
+        <ul class="card-grid about-offers" role="list">
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/calendar-days.svg" alt="" width="20" height="20">
+            <h3>Bezpłatne wydarzenia i zajęcia</h3>
+            <p>Zajęcia grupowe dla ciała i umysłu, od jogi w parku po arteterapię i grupy wsparcia. Większość jest bezpłatna, a miejsce zarezerwujesz online w około 2 minuty.</p>
+            <a class="btn" href="../../pl/wydarzenia/">Zobacz wydarzenia</a>
+          </li>
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/hand-holding-heart.svg" alt="" width="20" height="20">
+            <h3>Wsparcie lokalnych organizacji</h3>
+            <p>Zbieramy usługi prowadzone przez naszych partnerów, od telefonów zaufania po porady dla migrantów i seniorów, żeby odpowiednią pomoc można było znaleźć w jednym miejscu.</p>
+            <a class="btn" href="../../pl/uslugi/">Zobacz usługi</a>
+          </li>
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">
+            <h3>Ktoś, kogo możesz zapytać</h3>
+            <p>Nie wiesz, od czego zacząć? Odwiedź naszą recepcję albo zadzwoń. Pracownicy i wolontariusze pomogą Ci znaleźć wydarzenie lub usługę dla Ciebie.</p>
+            <a class="btn" href="../../pl/kontakt/">Skontaktuj się z nami</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Where to find us – the same address and opening-hours cards as on the contact page;
+           the map is on the contact page, so it only loads in one place -->
+      <section class="about-section" aria-labelledby="where-title">
+        <h2 id="where-title">Gdzie nas znaleźć</h2>
+        <ul class="contact-list" role="list">
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Adres</h3>
+              <p>ul. Przykładowa 1<br>50-001 Wrocław</p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Godziny otwarcia</h3>
+              <p>Od poniedziałku do piątku, od 9:00 do 17:00<br>W soboty od 10:00 do 14:00</p>
+            </div>
+          </li>
+        </ul>
+        <p>Niektóre wydarzenia odbywają się na zewnątrz lub online – przy każdym wydarzeniu podajemy, gdzie się odbywa.</p>
+        <p><a href="../../pl/kontakt/">Zobacz mapę i wszystkie sposoby kontaktu</a></p>
+      </section>
+
+    </div>
+
+    <!-- Our mission, then the three values (the same words as on the home page), on a pale-blue band -->
+    <section class="about-mission" aria-labelledby="mission-title">
+      <div class="container">
+        <h2 id="mission-title">Nasza misja</h2>
+        <p class="about-mission__text">Chcemy pomóc każdemu we Wrocławiu zrobić pierwszy krok w stronę zdrowszego i szczęśliwszego życia – bez względu na wiek, pochodzenie czy język. Dbanie o swoje samopoczucie powinno być łatwe, blisko domu i bezpłatne.</p>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <h3>Bezpłatnie</h3>
+            <p>Większość naszej oferty nic nie kosztuje, a rezerwacja jest zawsze bezpłatna.</p>
+          </li>
+          <li class="card">
+            <h3>Lokalnie</h3>
+            <p>Współpracujemy z organizacjami z Wrocławia i organizujemy wydarzenia blisko Twojego domu.</p>
+          </li>
+          <li class="card">
+            <h3>Dla każdego</h3>
+            <p>Każdy jest mile widziany, bez względu na wiek i pochodzenie, po polsku, angielsku lub ukraińsku. Wszystko projektujemy tak, żeby było łatwe w użyciu, także dla osób z niepełnosprawnościami.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Our background – last, as it's the least needed to use the site -->
+    <div class="container">
+      <section class="about-section" aria-labelledby="background-title">
+        <h2 id="background-title">Nasza historia</h2>
+        <p>Hub powstał z inicjatywy Miasta Wrocławia i został otwarty we wrześniu 2026 roku. Wcześniej informacje o lokalnych usługach wspierających samopoczucie były rozproszone w wielu miejscach i często trudno było wiedzieć, od czego zacząć.</p>
+        <p>Hub zbiera te informacje razem z własnymi wydarzeniami, żeby każdy mógł znaleźć wsparcie w jednym miejscu. Stale dodajemy nowe wydarzenia i partnerów oraz słuchamy tego, co mówią nam osoby korzystające z Hubu.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

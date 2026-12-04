@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <link rel="stylesheet" href="../../assets/css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +117,101 @@
   </header>
 
   <main id="main">
-    <!-- About page content goes here -->
+    <!-- About page: what the Hub is and what it offers come first, then where it is,
+         its mission (on a pale-blue band, like "How booking works" on the home page), and its background last.
+         One photo only, next to the introduction. No JavaScript. -->
+    <div class="container page">
+
+      <!-- What the Hub is – text on the left, the photo on the right on desktop (under the text on phones) -->
+      <div class="about-intro">
+        <div>
+          <h1>About the Hub</h1>
+          <p class="page__intro">The Community Wellbeing Hub is a free, local place in Wrocław where anyone can find support for their wellbeing. We run events and activities, and we bring local support services together in one place – in Polish, English and Ukrainian.</p>
+        </div>
+        <img class="about-intro__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 1100px) 45vw, 100vw" alt="A group of people walking together along a tree-lined path at sunset" width="800" height="533">
+      </div>
+
+      <!-- What we offer – three cards, each with an icon and one button -->
+      <section class="about-section" aria-labelledby="offer-title">
+        <h2 id="offer-title">What we offer</h2>
+        <ul class="card-grid about-offers" role="list">
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/calendar-days.svg" alt="" width="20" height="20">
+            <h3>Free events and activities</h3>
+            <p>Group activities for your mind and body, from yoga in the park to art therapy and support groups. Most are free, and you can book a place online in about 2 minutes.</p>
+            <a class="btn" href="../../en/events/">See events</a>
+          </li>
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/hand-holding-heart.svg" alt="" width="20" height="20">
+            <h3>Support from local organisations</h3>
+            <p>We list services run by our partners, from helplines to advice for migrants and older people, so you can find the right help in one place.</p>
+            <a class="btn" href="../../en/services/">See services</a>
+          </li>
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">
+            <h3>Someone to ask</h3>
+            <p>Not sure where to start? Visit our reception or call us. Our staff and volunteers will help you find an event or service that suits you.</p>
+            <a class="btn" href="../../en/contact/">Contact us</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Where to find us – the same address and opening-hours cards as on the contact page;
+           the map is on the contact page, so it only loads in one place -->
+      <section class="about-section" aria-labelledby="where-title">
+        <h2 id="where-title">Where to find us</h2>
+        <ul class="contact-list" role="list">
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Address</h3>
+              <p>ul. Przykładowa 1<br>50-001 Wrocław</p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Opening hours</h3>
+              <p>Monday to Friday, 9:00 to 17:00<br>Saturday, 10:00 to 14:00</p>
+            </div>
+          </li>
+        </ul>
+        <p>Some events take place outdoors or online – each event shows where it is.</p>
+        <p><a href="../../en/contact/">See the map and all the ways to contact us</a></p>
+      </section>
+
+    </div>
+
+    <!-- Our mission, then the three values (the same words as on the home page), on a pale-blue band -->
+    <section class="about-mission" aria-labelledby="mission-title">
+      <div class="container">
+        <h2 id="mission-title">Our mission</h2>
+        <p class="about-mission__text">We want to help everyone in Wrocław take the first step towards a healthier, happier life – whatever their age, background or language. Looking after your wellbeing should be easy, close to home and free.</p>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <h3>Free</h3>
+            <p>Most of what we offer costs nothing, and booking is always free.</p>
+          </li>
+          <li class="card">
+            <h3>Local</h3>
+            <p>We work with organisations from Wrocław and hold events close to where you live.</p>
+          </li>
+          <li class="card">
+            <h3>For everyone</h3>
+            <p>Everyone is welcome, whatever their age or background, in Polish, English or Ukrainian. We make everything easy to use, including for people with disabilities.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Our background – last, as it's the least needed to use the site -->
+    <div class="container">
+      <section class="about-section" aria-labelledby="background-title">
+        <h2 id="background-title">Our background</h2>
+        <p>The Hub was set up by the City of Wrocław and opened in September 2026. Before then, information about local wellbeing services was spread across many places, and it was often hard to know where to start.</p>
+        <p>The Hub brings that information together with its own events, so everyone can find support in one place. We keep adding new events and partners, and we listen to what the people who use the Hub tell us.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

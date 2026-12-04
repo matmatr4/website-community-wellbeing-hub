@@ -1,0 +1,150 @@
+/* -------------------------------------------------------------------------------------
+   About page – only loaded on the three about pages.
+   The cards come from style.css and the address cards from contact.css; this file only lays out the page.
+   1. Introduction with the photo   2. Sections   3. What we offer   4. Mission band   5. Background
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. Introduction – text, then the photo under it on phones; side by side from 1100px, like the home page.
+   The title lines up with the top of the photo, at the same height as the title on every other page.
+*/
+
+.about-intro {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+/* More space under the header, the same as the home page's welcome: 80px on phones (48px page + 32px), 112px from tablet up (64px + 48px) */
+@media (min-width: 768px) {
+  .about-intro { margin-top: var(--space-6); }
+}
+
+@media (min-width: 1100px) {
+  .about-intro {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.about-intro .page__intro {
+  margin-bottom: 0;
+}
+
+/* The one photo – rounded like the cards, cropped to fit without stretching */
+.about-intro__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* Side by side the photo is a little wider and shorter, so it's about as tall as the text next to it */
+@media (min-width: 1100px) {
+  .about-intro__photo { aspect-ratio: 16 / 9; }
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. Sections – the same space above each one (48px on phones, 64px from tablet up),
+   and the heading a little apart from what follows
+*/
+
+.about-section {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .about-section { margin-top: var(--space-8); }
+}
+
+.about-section h2 {
+  margin-bottom: var(--space-3);
+}
+
+/* The note and map link under the address cards */
+.about-section .contact-list {
+  margin-bottom: var(--space-3);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. What we offer – an icon at the top of each card, the button at the bottom
+   (cards in the same row are the same height, so their buttons line up)
+*/
+
+.about-offers {
+  margin-bottom: 0;
+}
+
+/* Three cards: one column on tablets (like the steps on the home page), so the third card isn't left alone on its own row */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .about-offers,
+  .about-mission .card-grid { grid-template-columns: 1fr; }
+}
+
+.about-offer {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+
+.about-offer__icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--space-2);
+}
+
+.about-offer h3 {
+  margin-top: 0;
+}
+
+.about-offer p {
+  margin-bottom: var(--space-3);
+}
+
+.about-offer .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Our mission – a pale-blue band across the page with white cards, like "How booking works" on the home page
+*/
+
+.about-mission {
+  margin-top: var(--space-8);
+  padding-block: var(--space-6);
+  background-color: var(--color-pale-sky);
+}
+
+@media (min-width: 768px) {
+  .about-mission { padding-block: var(--space-8); }
+}
+
+.about-mission__text {
+  max-width: 40em;
+  font-size: var(--text-h3);
+}
+
+.about-mission .card-grid {
+  margin: var(--space-4) 0 0;
+}
+
+.about-mission .card h3 {
+  margin-top: 0;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   5. Background – plain text, kept to a readable width
+*/
+
+.about-section p {
+  max-width: 65ch;
+}

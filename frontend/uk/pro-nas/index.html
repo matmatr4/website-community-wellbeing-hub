@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <link rel="stylesheet" href="../../assets/css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +117,101 @@
   </header>
 
   <main id="main">
-    <!-- About page content goes here -->
+    <!-- About page: what the Hub is and what it offers come first, then where it is,
+         its mission (on a pale-blue band, like "How booking works" on the home page), and its background last.
+         One photo only, next to the introduction. No JavaScript. -->
+    <div class="container page">
+
+      <!-- What the Hub is – text on the left, the photo on the right on desktop (under the text on phones) -->
+      <div class="about-intro">
+        <div>
+          <h1>Про нас</h1>
+          <p class="page__intro"><span lang="en">Community Wellbeing Hub</span> – це безкоштовний простір у Вроцлаві, де кожен може знайти підтримку для свого самопочуття. Ми проводимо заходи й заняття та збираємо місцеві послуги підтримки в одному місці – польською, англійською та українською.</p>
+        </div>
+        <img class="about-intro__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 1100px) 45vw, 100vw" alt="Група людей разом іде алеєю між деревами на заході сонця" width="800" height="533">
+      </div>
+
+      <!-- What we offer – three cards, each with an icon and one button -->
+      <section class="about-section" aria-labelledby="offer-title">
+        <h2 id="offer-title">Що ми пропонуємо</h2>
+        <ul class="card-grid about-offers" role="list">
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/calendar-days.svg" alt="" width="20" height="20">
+            <h3>Безкоштовні заходи й заняття</h3>
+            <p>Групові заняття для тіла й душі, від йоги в парку до арттерапії та груп підтримки. Більшість із них безкоштовні, а місце можна забронювати онлайн приблизно за 2 хвилини.</p>
+            <a class="btn" href="../../uk/zakhody/">Переглянути заходи</a>
+          </li>
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/hand-holding-heart.svg" alt="" width="20" height="20">
+            <h3>Підтримка місцевих організацій</h3>
+            <p>Ми збираємо послуги наших партнерів, від телефонів довіри до консультацій для мігрантів і людей похилого віку, щоб потрібну допомогу було легко знайти в одному місці.</p>
+            <a class="btn" href="../../uk/posluhy/">Переглянути послуги</a>
+          </li>
+          <li class="card about-offer">
+            <img class="icon about-offer__icon" src="../../assets/icons/ocean/users.svg" alt="" width="20" height="20">
+            <h3>Є кого запитати</h3>
+            <p>Не знаєте, з чого почати? Завітайте на нашу рецепцію або зателефонуйте. Працівники й волонтери допоможуть знайти захід чи послугу, які вам підходять.</p>
+            <a class="btn" href="../../uk/kontakty/">Звʼязатися з нами</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Where to find us – the same address and opening-hours cards as on the contact page;
+           the map is on the contact page, so it only loads in one place -->
+      <section class="about-section" aria-labelledby="where-title">
+        <h2 id="where-title">Де нас знайти</h2>
+        <ul class="contact-list" role="list">
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Адреса</h3>
+              <p>ul. Przykładowa 1<br>50-001 Wrocław</p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Години роботи</h3>
+              <p>З понеділка по пʼятницю, з 9:00 до 17:00<br>У суботу з 10:00 до 14:00</p>
+            </div>
+          </li>
+        </ul>
+        <p>Деякі заходи відбуваються просто неба або онлайн – біля кожного заходу вказано, де він проходить.</p>
+        <p><a href="../../uk/kontakty/">Переглянути карту й усі способи звʼязку</a></p>
+      </section>
+
+    </div>
+
+    <!-- Our mission, then the three values (the same words as on the home page), on a pale-blue band -->
+    <section class="about-mission" aria-labelledby="mission-title">
+      <div class="container">
+        <h2 id="mission-title">Наша місія</h2>
+        <p class="about-mission__text">Ми хочемо допомогти кожному у Вроцлаві зробити перший крок до здоровішого й щасливішого життя – незалежно від віку, походження чи мови. Дбати про своє самопочуття має бути легко, близько до дому й безкоштовно.</p>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <h3>Безкоштовно</h3>
+            <p>Більшість того, що ми пропонуємо, нічого не коштує, а бронювання завжди безкоштовне.</p>
+          </li>
+          <li class="card">
+            <h3>Поруч</h3>
+            <p>Ми співпрацюємо з організаціями з Вроцлава й проводимо заходи близько до вашого дому.</p>
+          </li>
+          <li class="card">
+            <h3>Для всіх</h3>
+            <p>Ми раді кожному, незалежно від віку й походження, – польською, англійською чи українською. Ми робимо все зручним у користуванні, зокрема для людей з інвалідністю.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Our background – last, as it's the least needed to use the site -->
+    <div class="container">
+      <section class="about-section" aria-labelledby="background-title">
+        <h2 id="background-title">Наша історія</h2>
+        <p>Hub створило місто Вроцлав, і його відкрили у вересні 2026 року. До того інформація про місцеві послуги для самопочуття була розкидана в багатьох місцях, і часто було важко зрозуміти, з чого почати.</p>
+        <p>Hub збирає цю інформацію разом із власними заходами, щоб кожен міг знайти підтримку в одному місці. Ми постійно додаємо нові заходи й партнерів і прислухаємося до того, що кажуть люди, які користуються Hub.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
