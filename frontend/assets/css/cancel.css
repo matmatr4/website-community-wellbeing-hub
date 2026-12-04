@@ -1,0 +1,104 @@
+/* -------------------------------------------------------------------------------------
+   How to cancel page – only loaded on the three How to cancel pages
+   1. Sections   2. Numbered steps   3. "No email or link?" box
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. Sections – the same gap between each one, text kept to a readable width
+*/
+
+.cancel-section {
+  margin-top: var(--space-6);
+}
+
+.cancel-section > p {
+  max-width: 65ch;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. Numbered steps – read in order: one column, then 2 x 2 from desktop.
+   The number sits in a circle beside the title, like the steps on the home page.
+*/
+
+.cancel-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1100px) {
+  .cancel-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+.cancel-step {
+  padding: var(--space-3);
+}
+
+.cancel-step p {
+  margin: 0;
+}
+
+.cancel-step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.cancel-step__number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: var(--text-body);
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+}
+
+/* "Cancelling can't be undone" – under the steps */
+.cancel-undo {
+  margin-top: var(--space-3);
+  font-weight: var(--font-bold);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. "No email or link?" – a pale-sky box with phone, email and opening hours
+   (cards from contact.css), then a button to the contact page.
+   One column on mobile, then 2 columns from tablet, with opening hours across the whole row.
+*/
+
+.cancel-help {
+  padding: var(--space-3) var(--space-2);
+  background-color: var(--color-pale-sky);
+  border: 0;
+}
+
+.cancel-help h2 {
+  margin-top: 0;
+}
+
+.cancel-help .contact-list {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .cancel-help { padding: var(--space-4); }
+  .cancel-help .contact-item:last-child { grid-column: 1 / -1; }
+}
+
+.cancel-help .contact-item {
+  background-color: var(--color-white);
+}
+
+.cancel-help .btn {
+  margin-top: var(--space-3);
+}

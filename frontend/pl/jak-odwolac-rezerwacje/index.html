@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <link rel="stylesheet" href="../../assets/css/cancel.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +117,83 @@
   </header>
 
   <main id="main">
-    <!-- How to cancel page content goes here -->
+    <!-- How to cancel page: the steps for the cancel link in the confirmation email,
+         then how to cancel by phone or email if there is no email or link. No JavaScript. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+        <ol>
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li>Pomoc</li>
+          <li><a href="../../pl/jak-odwolac-rezerwacje/" aria-current="page">Jak odwołać rezerwację</a></li>
+        </ol>
+      </nav>
+
+      <h1>Jak odwołać rezerwację</h1>
+      <p class="page__intro">Rezerwację możesz odwołać sam, za pomocą linku w e-mailu z potwierdzeniem. Nie potrzebujesz konta ani hasła. Odwołanie nic nie kosztuje, a Twoje miejsce dostanie ktoś inny.</p>
+
+      <!-- 1. The steps, numbered in order -->
+      <section class="cancel-section" aria-labelledby="cancel-steps">
+        <h2 id="cancel-steps">Odwołaj rezerwację linkiem z e-maila</h2>
+        <ol class="cancel-steps" role="list">
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">1</span> Otwórz e-mail z potwierdzeniem</h3>
+            <p>Wysłaliśmy go na adres e-mail podany przy rezerwacji. Jeśli go nie widzisz, sprawdź folder ze spamem.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">2</span> Wybierz „Odwołaj rezerwację”</h3>
+            <p>Link jest w e-mailu, pod szczegółami rezerwacji. Otwiera stronę na naszej witrynie.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">3</span> Sprawdź i potwierdź</h3>
+            <p>Strona poprosi Cię o sprawdzenie rezerwacji, na przykład: „Czy na pewno chcesz odwołać rezerwację na wydarzenie Grupa spacerowa we wtorek 2 lutego?”. Wybierz „Tak, odwołaj rezerwację”. Aby ją zachować, wybierz „Zachowaj rezerwację”.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">4</span> Zobacz potwierdzenie</h3>
+            <p>Pojawi się zielony komunikat „Rezerwacja odwołana”, a my wyślemy Ci e-mail z potwierdzeniem.</p>
+          </li>
+        </ol>
+        <p class="cancel-undo">Odwołania nie można cofnąć. Jeśli zmienisz zdanie, możesz zarezerwować miejsce ponownie, o ile zostały wolne miejsca.</p>
+      </section>
+
+      <!-- 2. What happens if the link can't cancel the booking -->
+      <section class="cancel-section" aria-labelledby="cancel-error">
+        <h2 id="cancel-error">Jeśli coś pójdzie nie tak</h2>
+        <p>Jeśli rezerwacja jest już odwołana, wydarzenie już się odbyło albo link nie działa, strona pokaże komunikat, który wyjaśni, co się stało i co zrobić dalej.</p>
+      </section>
+
+      <!-- 3. No email or link: phone, email and opening hours, the same cards as the contact page -->
+      <section class="cancel-section cancel-help card" aria-labelledby="cancel-help">
+        <h2 id="cancel-help">Nie masz e-maila ani linku?</h2>
+        <p>Jeśli nie możesz znaleźć e-maila albo link nie działa, skontaktuj się z nami, a odwołamy rezerwację za Ciebie. Podaj swoje imię i nazwisko, nazwę wydarzenia i jego datę.</p>
+        <ul class="contact-list" role="list">
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Telefon</h3>
+              <p><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+            <div>
+              <h3>E-mail</h3>
+              <p><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Godziny otwarcia</h3>
+              <p>Od poniedziałku do piątku, od 9:00 do 17:00<br>W soboty od 10:00 do 14:00</p>
+            </div>
+          </li>
+        </ul>
+        <a class="btn" href="../../pl/kontakt/">Przejdź do strony kontaktowej</a>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

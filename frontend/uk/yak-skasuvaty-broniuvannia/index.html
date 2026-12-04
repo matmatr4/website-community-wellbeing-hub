@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <link rel="stylesheet" href="../../assets/css/cancel.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +117,83 @@
   </header>
 
   <main id="main">
-    <!-- How to cancel page content goes here -->
+    <!-- How to cancel page: the steps for the cancel link in the confirmation email,
+         then how to cancel by phone or email if there is no email or link. No JavaScript. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
+        <ol>
+          <li><a href="../../uk/">Головна</a></li>
+          <li>Допомога</li>
+          <li><a href="../../uk/yak-skasuvaty-broniuvannia/" aria-current="page">Як скасувати бронювання</a></li>
+        </ol>
+      </nav>
+
+      <h1>Як скасувати бронювання</h1>
+      <p class="page__intro">Ви можете скасувати бронювання самостійно за посиланням у листі з підтвердженням. Обліковий запис чи пароль не потрібні. Скасування безкоштовне, а ваше місце отримає хтось інший.</p>
+
+      <!-- 1. The steps, numbered in order -->
+      <section class="cancel-section" aria-labelledby="cancel-steps">
+        <h2 id="cancel-steps">Скасування за посиланням у листі</h2>
+        <ol class="cancel-steps" role="list">
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">1</span> Відкрийте лист із підтвердженням</h3>
+            <p>Ми надіслали його на адресу електронної пошти, яку ви вказали під час бронювання. Якщо ви його не бачите, перевірте папку «Спам».</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">2</span> Виберіть «Скасувати бронювання»</h3>
+            <p>Посилання є в листі, під деталями бронювання. Воно відкриває сторінку на нашому сайті.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">3</span> Перевірте й підтвердьте</h3>
+            <p>Сторінка попросить вас перевірити бронювання, наприклад: «Ви впевнені, що хочете скасувати бронювання на захід „Група прогулянок“ у вівторок, 2 лютого?» Виберіть «Так, скасувати бронювання». Щоб залишити його, виберіть «Залишити бронювання».</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">4</span> Отримайте підтвердження</h3>
+            <p>Зʼявиться зелене повідомлення «Бронювання скасовано», а ми надішлемо вам лист із підтвердженням.</p>
+          </li>
+        </ol>
+        <p class="cancel-undo">Скасування не можна відмінити. Якщо ви передумаєте, можна забронювати знову, якщо ще є вільні місця.</p>
+      </section>
+
+      <!-- 2. What happens if the link can't cancel the booking -->
+      <section class="cancel-section" aria-labelledby="cancel-error">
+        <h2 id="cancel-error">Якщо щось пішло не так</h2>
+        <p>Якщо бронювання вже скасовано, захід уже відбувся або посилання не працює, на сторінці зʼявиться повідомлення, яке пояснить, що сталося і що робити далі.</p>
+      </section>
+
+      <!-- 3. No email or link: phone, email and opening hours, the same cards as the contact page -->
+      <section class="cancel-section cancel-help card" aria-labelledby="cancel-help">
+        <h2 id="cancel-help">Немає листа чи посилання?</h2>
+        <p>Якщо ви не можете знайти лист або посилання не працює, звʼяжіться з нами, і ми скасуємо бронювання за вас. Вкажіть своє імʼя та прізвище, назву заходу і його дату.</p>
+        <ul class="contact-list" role="list">
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Телефон</h3>
+              <p><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Електронна пошта</h3>
+              <p><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Години роботи</h3>
+              <p>З понеділка по пʼятницю, з 9:00 до 17:00<br>У суботу з 10:00 до 14:00</p>
+            </div>
+          </li>
+        </ul>
+        <a class="btn" href="../../uk/kontakty/">Перейти на сторінку контактів</a>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

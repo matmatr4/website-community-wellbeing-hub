@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/contact.css">
+  <link rel="stylesheet" href="../../assets/css/cancel.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +117,83 @@
   </header>
 
   <main id="main">
-    <!-- How to cancel page content goes here -->
+    <!-- How to cancel page: the steps for the cancel link in the confirmation email,
+         then how to cancel by phone or email if there is no email or link. No JavaScript. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../en/">Home</a></li>
+          <li>Help</li>
+          <li><a href="../../en/cancel/" aria-current="page">How to cancel</a></li>
+        </ol>
+      </nav>
+
+      <h1>How to cancel a booking</h1>
+      <p class="page__intro">You can cancel a booking yourself with the link in your confirmation email. You don't need an account or a password. Cancelling is free, and your place goes to someone else.</p>
+
+      <!-- 1. The steps, numbered in order -->
+      <section class="cancel-section" aria-labelledby="cancel-steps">
+        <h2 id="cancel-steps">Cancel with the link in your email</h2>
+        <ol class="cancel-steps" role="list">
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">1</span> Open your confirmation email</h3>
+            <p>We sent it to the email address you gave when you booked. If you can't see it, check your spam folder.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">2</span> Select “Cancel booking”</h3>
+            <p>The link is in the email, under your booking details. It opens a page on our website.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">3</span> Check and confirm</h3>
+            <p>The page asks you to check the booking, for example: “Are you sure you want to cancel Walking group on Tuesday 2 February?” Select “Yes, cancel booking”. To keep it, select “Keep my booking”.</p>
+          </li>
+          <li class="card cancel-step">
+            <h3 class="cancel-step__title"><span class="cancel-step__number" aria-hidden="true">4</span> See the confirmation</h3>
+            <p>A green “Booking cancelled” message appears, and we send you an email to confirm it.</p>
+          </li>
+        </ol>
+        <p class="cancel-undo">Cancelling can't be undone. If you change your mind, you can book again if places are left.</p>
+      </section>
+
+      <!-- 2. What happens if the link can't cancel the booking -->
+      <section class="cancel-section" aria-labelledby="cancel-error">
+        <h2 id="cancel-error">If something goes wrong</h2>
+        <p>If the booking is already cancelled, the event has passed or the link doesn't work, the page shows a message that explains what happened and what to do next.</p>
+      </section>
+
+      <!-- 3. No email or link: phone, email and opening hours, the same cards as the contact page -->
+      <section class="cancel-section cancel-help card" aria-labelledby="cancel-help">
+        <h2 id="cancel-help">No email or link?</h2>
+        <p>If you can't find the email, or the link doesn't work, contact us and we will cancel the booking for you. Tell us your name, the event and its date.</p>
+        <ul class="contact-list" role="list">
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/phone.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Phone</h3>
+              <p><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/envelope.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img class="icon contact-item__icon" src="../../assets/icons/ocean/clock.svg" alt="" width="20" height="20">
+            <div>
+              <h3>Opening hours</h3>
+              <p>Monday to Friday, 9:00 to 17:00<br>Saturday, 10:00 to 14:00</p>
+            </div>
+          </li>
+        </ul>
+        <a class="btn" href="../../en/contact/">Go to the contact page</a>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">
