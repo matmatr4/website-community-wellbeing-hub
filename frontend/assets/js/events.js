@@ -4,7 +4,7 @@
 // This file only hides and shows things and changes a few numbers:
 //   - search bar (title contains the typed text, upper/lower case doesn't matter)
 //   - filters (checkboxes in the dropdown, popular filters, active filters with an X)
-//   - day tiles (number of events per day, arrows, choosing a day)
+//   - day tiles (number of events per day, arrows, choosing a day, which turns light again when you scroll)
 //   - "Load more" (10 events at a time)
 //   - opened from "See events" on the Services page: searches for that service and says so
 // =====================================================================================
@@ -52,6 +52,8 @@ const activeFilters = document.querySelectorAll("#active-filters li[data-for]");
 const strip = document.getElementById("week-strip");
 // One tile per day
 const tiles = document.querySelectorAll(".day-tile");
+// Keys that scroll the page (pressing one turns the chosen day light again)
+const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
 // The left arrow – switched off at the start of the row
 const prevButton = document.getElementById("week-prev");
 // The right arrow – switched off at the end of the row
@@ -260,9 +262,7 @@ function update() {
   showActiveFilters();
 
   // No day is chosen any more
-  for (const tile of tiles) {
-    tile.setAttribute("aria-pressed", "false");
-  }
+  unchooseDays();
 
   // Read out by screen readers: the "Upcoming events: …" sentence, or "No events match your search"
   if (total === 0) {
@@ -387,12 +387,17 @@ nextButton.addEventListener("click", function () {
 strip.addEventListener("scroll", updateArrows);
 window.addEventListener("resize", updateArrows);
 
+// Makes every day tile light again (no day chosen)
+function unchooseDays() {
+  for (const tile of tiles) {
+    tile.setAttribute("aria-pressed", "false");
+  }
+}
+
 // Choosing a day: it turns dark and the page scrolls to that day
 for (const tile of tiles) {
   tile.addEventListener("click", function () {
-    for (const other of tiles) {
-      other.setAttribute("aria-pressed", "false");
-    }
+    unchooseDays();
     tile.setAttribute("aria-pressed", "true");
 
     // If that day is still hidden behind "Load more", load more until it shows
@@ -409,6 +414,22 @@ for (const tile of tiles) {
     heading.focus({ preventScroll: true });
   });
 }
+
+// ---- Scrolling the page away from the chosen day ----
+// When the visitor scrolls the page themselves, the chosen day turns light again.
+// Only the visitor's own scrolling counts (mouse wheel, touch, keys), not the jump to the day, and not scrolling the row of tiles.
+function scrolledByVisitor(event) {
+  if (!strip.contains(event.target)) {
+    unchooseDays();
+  }
+}
+window.addEventListener("wheel", scrolledByVisitor);
+window.addEventListener("touchmove", scrolledByVisitor);
+window.addEventListener("keydown", function (event) {
+  if (scrollKeys.includes(event.key)) {
+    scrolledByVisitor(event);
+  }
+});
 
 
 // -------------------------------------------------------------------------------------

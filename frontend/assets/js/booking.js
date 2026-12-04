@@ -8,6 +8,7 @@
 //   - fills in the running summary (from step 2, updated when Next is pressed) and the "Check your booking" step
 //   - keeps what was typed while the browser tab is open (sessionStorage), so nothing is lost
 //   - shows the confirmation after Send booking (the backend will send the emails later)
+//   - "Go back" on step 1 returns to the page before on this site, or else to the homepage
 // =====================================================================================
 
 
@@ -464,6 +465,18 @@ document.getElementById("back-2").addEventListener("click", function () { goToSt
 document.getElementById("back-3").addEventListener("click", function () { goToStep(2, true); });
 document.getElementById("edit-event").addEventListener("click", function () { goToStep(1, true); });
 document.getElementById("edit-details").addEventListener("click", function () { goToStep(2, true); });
+
+// Go back on step 1: back to the page before, if it was a page of this site.
+// Otherwise (the booking page was opened from another website or a bookmark) the link's own address, the homepage, opens.
+document.getElementById("leave-booking").addEventListener("click", function (event) {
+  // The page the visitor came from, without anything after "?" ("" if none)
+  const previousPage = document.referrer.split("?")[0];
+  // Only if it was another page of this site (not this booking page itself, e.g. after a reload)
+  if (previousPage.startsWith(location.origin + "/") && previousPage !== location.origin + location.pathname) {
+    event.preventDefault();
+    history.back();
+  }
+});
 
 
 // -------------------------------------------------------------------------------------
