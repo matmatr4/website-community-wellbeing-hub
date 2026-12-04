@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/faq.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +116,241 @@
   </header>
 
   <main id="main">
-    <!-- FAQ page content goes here -->
+    <!-- FAQ page: questions in groups, each one an accordion. <details> opens and closes on its own,
+         with the keyboard too, so this page needs no JavaScript. No search or filters. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+        <ol>
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li>Pomoc</li>
+          <li><a href="../../pl/najczestsze-pytania/" aria-current="page">Najczęstsze pytania</a></li>
+        </ol>
+      </nav>
+
+      <h1>Najczęstsze pytania</h1>
+      <p class="page__intro">Krótkie odpowiedzi na pytania, które słyszymy najczęściej. Otwórz pytanie, aby zobaczyć odpowiedź.</p>
+
+      <section class="faq-group" aria-labelledby="faq-booking">
+        <h2 id="faq-booking">Rezerwacja miejsca</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Jak zarezerwować miejsce?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Wybierz wydarzenie na <a href="../../pl/wydarzenia/">stronie wydarzeń</a> i naciśnij Zarezerwuj albo przejdź od razu na <a href="../../pl/rezerwacja/">stronę rezerwacji</a>. Rezerwacja ma trzy krótkie kroki i zajmuje około 2 minut: wybierasz wydarzenie i termin, podajesz swoje dane, a potem sprawdzasz i wysyłasz.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Czy mogę zarezerwować miejsce dla kogoś innego?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Tak. W kroku 1 wybierz „Dla innej osoby”. Poprosimy o jej dane i Twoje, a potwierdzenie wyślemy obu osobom. Ta osoba musi zgodzić się na rezerwację.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Jak zarezerwować miejsca dla kilku osób?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Wyślij osobną rezerwację dla każdej osoby. Jedna rezerwacja to jedno miejsce.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Co, jeśli na wydarzeniu nie ma już miejsc?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Terminów bez wolnych miejsc nie da się wybrać. Wybierz inny termin albo zajrzyj na <a href="../../pl/wydarzenia/">stronę wydarzeń</a> później.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Nie widzę e-maila z potwierdzeniem. Co zrobić?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Sprawdź folder spam. Jeśli go tam nie ma, <a href="../../pl/kontakt/">skontaktuj się z nami</a>, a sprawdzimy Twoją rezerwację.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-changes">
+        <h2 id="faq-changes">Odwoływanie i zmiany</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Jak odwołać rezerwację?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Użyj linku do odwołania w e-mailu z potwierdzeniem. Odwołanie nic nie kosztuje, a Twoje miejsce dostanie ktoś inny. Więcej przeczytasz na stronie <a href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Co, jeśli wydarzenie się zmieni lub zostanie odwołane?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Od razu napiszemy do Ciebie e-mail. Jeśli wydarzenie na zewnątrz nie może się odbyć z powodu bardzo złej pogody, napiszemy dzień wcześniej.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-costs">
+        <h2 id="faq-costs">Koszty i płatność</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Czy trzeba płacić?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Większość wydarzeń jest bezpłatna. Jeśli wydarzenie jest płatne, cena jest podana przy wydarzeniu, na przykład 25 zł. Sama rezerwacja jest zawsze bezpłatna.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Kiedy i jak zapłacić?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Płacisz w dniu wydarzenia, w recepcji Hubu, przed jego początkiem. Możesz zapłacić kartą lub gotówką. Przy rezerwacji online nic nie płacisz, a jeśli odwołasz rezerwację – też nic.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-data">
+        <h2 id="faq-data">Twoje dane</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Po co wam moje dane przy rezerwacji?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Prosimy tylko o imię i nazwisko, adres e-mail i numer telefonu. Używamy ich, żeby wysłać potwierdzenie i skontaktować się z Tobą, jeśli wydarzenie się zmieni – do niczego więcej.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Kto widzi moje dane i jak długo je przechowujecie?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Widzą je tylko pracownicy Hubu. Nigdy ich nie udostępniamy ani nie sprzedajemy, a usuwamy je 30 dni po wydarzeniu. W każdej chwili możesz poprosić o wgląd w swoje dane, ich zmianę lub usunięcie. Wszystkie szczegóły znajdziesz w naszej <a href="../../pl/polityka-prywatnosci/">polityce prywatności</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Czy muszę zapisać się na e-maile?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Nie. E-maile o nowych wydarzeniach są opcjonalne i możesz z nich zrezygnować w każdej chwili.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-event">
+        <h2 id="faq-event">Na wydarzeniu</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Kiedy przyjść?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Około 10 minut przed początkiem. Przyjdź do recepcji Hubu, a wolontariusz pokaże Ci drogę. Na wydarzeniach na zewnątrz szukaj wolontariusza w żółtym szaliku.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Co zabrać ze sobą?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Znajdziesz to na stronie każdego wydarzenia i w e-mailu z potwierdzeniem. Na większość wydarzeń nie trzeba niczego zabierać.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Jak działają zajęcia online?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Link wyślemy Ci e-mailem dzień wcześniej. Wystarczy telefon lub komputer z internetem – bez konta i aplikacji. Kamera może być wyłączona.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Czy muszę mówić po polsku?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Nie. Każdy jest mile widziany, po polsku, angielsku lub ukraińsku.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Czy wydarzenie będzie dla mnie dostępne?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Przy każdym wydarzeniu podajemy informacje o dostępności, na przykład wejście bez schodów lub pętlę indukcyjną. Jeśli ich nie ma albo nie masz pewności, <a href="../../pl/kontakt/">skontaktuj się z nami</a>, a sprawdzimy to dla Ciebie.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-help">
+        <h2 id="faq-help">Pomoc i kontakt</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Czy Hub jest służbą ratunkową?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Nie. Jeśli czyjeś życie jest zagrożone, dzwoń pod 112. W innych pilnych sprawach zajrzyj na stronę <a href="../../pl/pilna-pomoc/">Pilna pomoc</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Jak skorzystać z usługi partnera?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Usługi partnerów prowadzą inne organizacje. Skontaktuj się z nimi bezpośrednio – ich numer telefonu i stronę internetową znajdziesz na <a href="../../pl/uslugi/">stronie usług</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Jak skontaktować się z Hubem?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Zadzwoń pod <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a>, napisz na <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>, skorzystaj z <a href="../../pl/kontakt/">formularza kontaktowego</a> albo odwiedź nas przy ul. Przykładowej 1 we Wrocławiu. Jesteśmy otwarci od poniedziałku do piątku od 9:00 do 17:00, a w soboty od 10:00 do 14:00.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- At the end: a way to ask something that isn't answered here -->
+      <section class="faq-more card" aria-labelledby="faq-more-title">
+        <h2 id="faq-more-title">Nie ma tu odpowiedzi na Twoje pytanie?</h2>
+        <p>Skontaktuj się z nami – chętnie pomożemy.</p>
+        <a class="btn" href="../../pl/kontakt/">Skontaktuj się z nami</a>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

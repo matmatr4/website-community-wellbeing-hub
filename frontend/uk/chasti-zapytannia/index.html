@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/faq.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +116,241 @@
   </header>
 
   <main id="main">
-    <!-- FAQ page content goes here -->
+    <!-- FAQ page: questions in groups, each one an accordion. <details> opens and closes on its own,
+         with the keyboard too, so this page needs no JavaScript. No search or filters. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
+        <ol>
+          <li><a href="../../uk/">Головна</a></li>
+          <li>Допомога</li>
+          <li><a href="../../uk/chasti-zapytannia/" aria-current="page">Часті запитання</a></li>
+        </ol>
+      </nav>
+
+      <h1>Часті запитання</h1>
+      <p class="page__intro">Короткі відповіді на запитання, які нам ставлять найчастіше. Відкрийте запитання, щоб побачити відповідь.</p>
+
+      <section class="faq-group" aria-labelledby="faq-booking">
+        <h2 id="faq-booking">Бронювання місця</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Як забронювати місце?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Оберіть захід на <a href="../../uk/zakhody/">сторінці заходів</a> і натисніть «Забронювати» або перейдіть одразу на <a href="../../uk/broniuvannia/">сторінку бронювання</a>. Це три короткі кроки, близько 2 хвилин: ви обираєте захід і дату, вводите свої дані, а потім перевіряєте й надсилаєте.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Чи можу я забронювати місце для іншої людини?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Так. На кроці 1 оберіть «Для іншої людини». Ми попросимо її дані й ваші та надішлемо підтвердження вам обом. Ця людина має погодитися на бронювання.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Як забронювати місця для кількох людей?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Надішліть окреме бронювання для кожної людини. Одне бронювання – це одне місце.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Що робити, якщо місць немає?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Дати, на які місць немає, обрати не можна. Оберіть іншу дату або загляньте на <a href="../../uk/zakhody/">сторінку заходів</a> пізніше.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Я не бачу листа з підтвердженням. Що робити?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Перевірте папку «Спам». Якщо листа там немає, <a href="../../uk/kontakty/">звʼяжіться з нами</a> – ми перевіримо ваше бронювання.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-changes">
+        <h2 id="faq-changes">Скасування та зміни</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Як скасувати бронювання?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Скористайтеся посиланням для скасування в листі з підтвердженням. Це безкоштовно, а ваше місце отримає хтось інший. Докладніше – на сторінці <a href="../../uk/yak-skasuvaty-broniuvannia/">«Як скасувати бронювання»</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Що буде, якщо захід зміниться або його скасують?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Ми одразу напишемо вам електронною поштою. Якщо захід просто неба не відбудеться через дуже погану погоду, ми напишемо напередодні.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-costs">
+        <h2 id="faq-costs">Вартість і оплата</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Чи потрібно платити?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Більшість заходів безкоштовні. Якщо захід платний, ціну вказано біля заходу, наприклад 25 zł. Саме бронювання завжди безкоштовне.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Коли і як платити?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Ви платите в день заходу, на рецепції Hub, до його початку. Можна заплатити карткою або готівкою. Під час бронювання онлайн ви нічого не платите, а якщо скасуєте – теж нічого.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-data">
+        <h2 id="faq-data">Ваші дані</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Навіщо вам мої дані для бронювання?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Ми просимо лише імʼя та прізвище, електронну пошту й номер телефону. Ми використовуємо їх, щоб надіслати підтвердження і звʼязатися з вами, якщо захід зміниться, – і ні для чого іншого.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Хто бачить мої дані і як довго ви їх зберігаєте?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Їх бачать лише працівники Hub. Ми ніколи їх не передаємо і не продаємо, а видаляємо через 30 днів після заходу. Ви будь-коли можете попросити переглянути, змінити чи видалити їх. Усі подробиці – у нашій <a href="../../uk/polityka-konfidentsiinosti/">політиці конфіденційності</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Чи обовʼязково підписуватися на листи?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Ні. Листи про нові заходи необовʼязкові, і від них можна відмовитися будь-коли.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-event">
+        <h2 id="faq-event">На заході</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Коли приходити?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Приблизно за 10 хвилин до початку. Приходьте на рецепцію Hub – волонтер покаже вам дорогу. На заходах просто неба шукайте волонтера в жовтому шарфі.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Що взяти з собою?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Це вказано на сторінці кожного заходу і в листі з підтвердженням. Для більшості заходів нічого брати не потрібно.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Як проходять онлайн-заняття?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Посилання ми надішлемо вам електронною поштою напередодні. Потрібен лише телефон або компʼютер з інтернетом – без акаунта й застосунку. Камеру можна не вмикати.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Чи потрібно знати польську?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Ні. Ми раді кожному: польською, англійською чи українською.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Чи буде захід доступним для мене?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Біля кожного заходу вказано доступність, наприклад вхід без сходів або індукційну петлю. Якщо інформації немає або ви не впевнені, <a href="../../uk/kontakty/">звʼяжіться з нами</a> – ми все перевіримо.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="faq-group" aria-labelledby="faq-help">
+        <h2 id="faq-help">Допомога й контакти</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Чи Hub – це екстрена служба?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Ні. Якщо чиєсь життя в небезпеці, телефонуйте 112. В інших термінових ситуаціях перегляньте сторінку <a href="../../uk/ekstrena-dopomoha/">«Екстрена допомога»</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Як скористатися послугою партнера?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Послуги партнерів надають інші організації. Звʼяжіться з ними напряму – їхній номер телефону й сайт є на <a href="../../uk/posluhy/">сторінці послуг</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Як звʼязатися з Hub?</span>
+              <img class="icon faq-item__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+            </summary>
+            <div class="faq-item__answer">
+              <p>Зателефонуйте <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a>, напишіть на <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>, скористайтеся <a href="../../uk/kontakty/">формою на сторінці контактів</a> або завітайте до нас: ul. Przykładowa 1, Вроцлав. Ми працюємо з понеділка по пʼятницю з 9:00 до 17:00, а в суботу – з 10:00 до 14:00.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- At the end: a way to ask something that isn't answered here -->
+      <section class="faq-more card" aria-labelledby="faq-more-title">
+        <h2 id="faq-more-title">Не знайшли відповіді?</h2>
+        <p>Звʼяжіться з нами – ми радо допоможемо.</p>
+        <a class="btn" href="../../uk/kontakty/">Звʼязатися з нами</a>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">
