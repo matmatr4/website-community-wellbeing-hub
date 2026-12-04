@@ -27,6 +27,9 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/events.css">
+  <link rel="stylesheet" href="../../assets/css/services.css">
+  <script src="../../assets/js/services.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +118,709 @@
   </header>
 
   <main id="main">
-    <!-- Services page content goes here -->
+    <!-- Services page: search bar, sort, filters (suggestions, accordion, active filters),
+         cards on numbered pages. "Read more" opens the details in a pop-up on this page.
+         Everything is written in the page; services.js only hides, shows, orders and opens things.
+         The search bar, filters and tags look the same as on the events page, so they use events.css -->
+    <div class="container page">
+
+      <h1>Services</h1>
+      <p class="events-intro">Find support and activities in Wrocław – run by the Hub or by our partners.</p>
+
+      <!-- Search – visible label, magnifying glass inside the field, button always active.
+           After a search the X replaces the magnifying glass to clear it -->
+      <form class="event-search" id="service-search" role="search">
+        <label class="event-search__label" for="service-search-input">Search services</label>
+        <div class="event-search__row">
+          <div class="event-search__field">
+            <img class="icon event-search__icon" src="../../assets/icons/ocean/magnifying-glass.svg" alt="" width="20" height="20">
+            <input id="service-search-input" type="search" name="q" autocomplete="off" placeholder="e.g. yoga, migrants, helpline">
+            <button class="event-search__clear" id="service-search-clear" type="button" hidden>
+              <img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="20" height="20">
+              <span class="visually-hidden">Clear search</span>
+            </button>
+          </div>
+          <button class="btn btn--primary" type="submit">Search</button>
+        </div>
+      </form>
+
+      <!-- Clear all, Sort by and the Filters button in one row, then popular and active filters -->
+      <div class="event-filters">
+        <div class="event-filters__bar">
+          <button class="link-button" id="filters-clear" type="button">Clear all filters</button>
+          <div class="services-sort">
+            <label for="services-sort">Sort by:</label>
+            <select id="services-sort">
+              <option value="popular">Most popular</option>
+              <option value="name">A to Z</option>
+              <option value="byCategory">Category</option>
+            </select>
+          </div>
+          <button class="btn event-filters__toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+            <img class="icon" src="../../assets/icons/ocean/sliders.svg" alt="" width="20" height="20">
+            Filters
+            <img class="icon event-filters__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </button>
+        </div>
+
+        <!-- Suggestions are white; active filters are dark with an X (services.js shows the ones in use) -->
+        <div class="chip-row">
+          <p class="chip-row__label" id="suggest-label">Popular:</p>
+          <ul class="chip-list" id="filter-suggestions" role="list" aria-labelledby="suggest-label">
+            <li data-for="filter-category-mental-health"><button class="chip" type="button">Mental health</button></li>
+            <li data-for="filter-category-family-support"><button class="chip" type="button">Family support</button></li>
+            <li data-for="filter-category-advice-support"><button class="chip" type="button">Advice and support</button></li>
+            <li data-for="filter-location-remote"><button class="chip" type="button">Remote</button></li>
+          </ul>
+          <p class="visually-hidden" id="active-label">Active filters</p>
+          <ul class="chip-list" id="active-filters" role="list" aria-labelledby="active-label">
+            <li id="active-search" hidden><button class="chip chip--active" type="button"><span>Search: “<span id="active-search-text"></span>”</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">– clear</span></button></li>
+            <li data-for="filter-category-mental-health" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Mental health</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Mental health</span></button></li>
+            <li data-for="filter-category-family-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Family support</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Family support</span></button></li>
+            <li data-for="filter-category-physical-activity" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Physical activity</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Physical activity</span></button></li>
+            <li data-for="filter-category-community-social" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Community and social</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Community and social</span></button></li>
+            <li data-for="filter-category-learning-skills" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Learning and skills</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Learning and skills</span></button></li>
+            <li data-for="filter-category-advice-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Advice and support</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Advice and support</span></button></li>
+            <li data-for="filter-accessibility-step-free" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Step-free access</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Step-free access</span></button></li>
+            <li data-for="filter-accessibility-hearing-loop" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Hearing loop</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Hearing loop</span></button></li>
+            <li data-for="filter-accessibility-sign-language" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Sign language</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Sign language</span></button></li>
+            <li data-for="filter-accessibility-wheelchair" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Wheelchair-friendly</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Wheelchair-friendly</span></button></li>
+            <li data-for="filter-accessibility-assistance-dogs" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Assistance dogs welcome</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Assistance dogs welcome</span></button></li>
+            <li data-for="filter-location-indoor" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Indoor</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Indoor</span></button></li>
+            <li data-for="filter-location-outdoor" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Outdoor</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Outdoor</span></button></li>
+            <li data-for="filter-location-remote" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Remote</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Remote</span></button></li>
+            <li data-for="filter-groupSize-big" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Big group</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Big group</span></button></li>
+            <li data-for="filter-groupSize-small" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Small group</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: Small group</span></button></li>
+            <li data-for="filter-groupSize-one-to-one" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">One on one</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Remove filter: One on one</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- The open filters -->
+      <div class="event-filters__panel" id="filters-panel" hidden>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Category
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Category</legend>
+            <div class="form__check">
+              <input id="filter-category-mental-health" type="checkbox" name="category" value="mental-health">
+              <label for="filter-category-mental-health">Mental health</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-family-support" type="checkbox" name="category" value="family-support">
+              <label for="filter-category-family-support">Family support</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-physical-activity" type="checkbox" name="category" value="physical-activity">
+              <label for="filter-category-physical-activity">Physical activity</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-community-social" type="checkbox" name="category" value="community-social">
+              <label for="filter-category-community-social">Community and social</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-learning-skills" type="checkbox" name="category" value="learning-skills">
+              <label for="filter-category-learning-skills">Learning and skills</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-category-advice-support" type="checkbox" name="category" value="advice-support">
+              <label for="filter-category-advice-support">Advice and support</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Accessibility
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Accessibility</legend>
+            <div class="form__check">
+              <input id="filter-accessibility-step-free" type="checkbox" name="accessibility" value="step-free">
+              <label for="filter-accessibility-step-free">Step-free access</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-hearing-loop" type="checkbox" name="accessibility" value="hearing-loop">
+              <label for="filter-accessibility-hearing-loop">Hearing loop</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-sign-language" type="checkbox" name="accessibility" value="sign-language">
+              <label for="filter-accessibility-sign-language">Sign language</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-wheelchair" type="checkbox" name="accessibility" value="wheelchair">
+              <label for="filter-accessibility-wheelchair">Wheelchair-friendly</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-accessibility-assistance-dogs" type="checkbox" name="accessibility" value="assistance-dogs">
+              <label for="filter-accessibility-assistance-dogs">Assistance dogs welcome</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Location
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Location</legend>
+            <div class="form__check">
+              <input id="filter-location-indoor" type="checkbox" name="location" value="indoor">
+              <label for="filter-location-indoor">Indoor</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-location-outdoor" type="checkbox" name="location" value="outdoor">
+              <label for="filter-location-outdoor">Outdoor</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-location-remote" type="checkbox" name="location" value="remote">
+              <label for="filter-location-remote">Remote</label>
+            </div>
+          </fieldset>
+        </details>
+        <details class="filter-group">
+          <summary class="filter-group__summary">
+            Group size
+            <img class="icon filter-group__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+          </summary>
+          <fieldset class="filter-group__options">
+            <legend class="visually-hidden">Group size</legend>
+            <div class="form__check">
+              <input id="filter-groupSize-big" type="checkbox" name="groupSize" value="big">
+              <label for="filter-groupSize-big">Big group</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-groupSize-small" type="checkbox" name="groupSize" value="small">
+              <label for="filter-groupSize-small">Small group</label>
+            </div>
+            <div class="form__check">
+              <input id="filter-groupSize-one-to-one" type="checkbox" name="groupSize" value="one-to-one">
+              <label for="filter-groupSize-one-to-one">One on one</label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <!-- The services. The status line tells screen readers how many match -->
+      <section class="services" aria-labelledby="services-title">
+        <h2 class="visually-hidden" id="services-title">Services</h2>
+        <p class="services__count" id="services-count" tabindex="-1">Showing <span id="services-from">1</span>–<span id="services-to">6</span> of <span id="services-total">10</span> services</p>
+        <p class="visually-hidden" id="services-status" role="status"></p>
+
+        <!-- Each card has its details in data- attributes for the filters, and its place in each
+             sort order: data-popular, data-name (A to Z) and data-by-category -->
+        <ul class="service-list" id="service-list" role="list">
+          <li class="service-card" id="service-yoga" data-category="physical-activity" data-location="outdoor" data-group-size="big" data-access="assistance-dogs" data-popular="1" data-name="6" data-by-category="7">
+            <img class="service-card__photo" src="../../assets/images/event-yoga-800.webp" srcset="../../assets/images/event-yoga-800.webp 800w, ../../assets/images/event-yoga-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="People doing yoga on mats on the grass in a park" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Park yoga</h3>
+              <p>Gentle yoga in the open air for all levels. Bring a mat and warm layers.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Physical activity</li><li class="tag">Outdoor</li><li class="tag">Group size: Big group</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Assistance dogs welcome</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-yoga">Read more<span class="visually-hidden">: Park yoga</span></button>
+                <a class="btn btn--primary" href="../../en/events/?search=Park%20yoga">See events<span class="visually-hidden">: Park yoga</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-crisis-line" data-category="mental-health" data-location="remote" data-group-size="one-to-one" data-access="" data-popular="2" data-name="3" data-by-category="1">
+            <img class="service-card__photo" src="../../assets/images/service-crisis-line-800.webp" srcset="../../assets/images/service-crisis-line-800.webp 800w, ../../assets/images/service-crisis-line-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A woman with her arm around a man’s shoulders, comforting him" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Crisis support line (Centrum Wsparcia)</h3>
+              <p>Free support from psychologists by phone, chat or email, at any time of day or night. Call 800 70 2222 if you feel overwhelmed or can&#x27;t cope.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Mental health</li><li class="tag">Remote</li><li class="tag">Group size: One on one</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> You can use this service from home by phone or online, so there&#x27;s no building to get to.</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-crisis-line">Read more<span class="visually-hidden">: Crisis support line (Centrum Wsparcia)</span></button>
+                <a class="btn btn--partner" href="https://centrumwsparcia.pl/centrum-wsparcia/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Crisis support line (Centrum Wsparcia) – partner website, opens in a new tab</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-walk" data-category="physical-activity" data-location="outdoor" data-group-size="big" data-access="step-free wheelchair assistance-dogs" data-popular="3" data-name="8" data-by-category="8">
+            <img class="service-card__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A group of people walking together along a tree-lined path at sunset" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Walking group</h3>
+              <p>An easy one-hour walk along the river with time to chat. Everyone sets their own pace.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Physical activity</li><li class="tag">Outdoor</li><li class="tag">Group size: Big group</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Step-free access · Wheelchair-friendly · Assistance dogs welcome</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-walk">Read more<span class="visually-hidden">: Walking group</span></button>
+                <a class="btn btn--primary" href="../../en/events/?search=Walking%20group">See events<span class="visually-hidden">: Walking group</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-toddlers" data-category="family-support" data-location="indoor" data-group-size="big" data-access="step-free wheelchair sign-language" data-popular="4" data-name="5" data-by-category="4">
+            <img class="service-card__photo" src="../../assets/images/event-toddlers-800.webp" srcset="../../assets/images/event-toddlers-800.webp 800w, ../../assets/images/event-toddlers-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Toddlers playing on a soft green floor while their parents kneel beside them" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Parent and toddler morning</h3>
+              <p>Play, songs and a cup of tea for parents and children under 4. Toys are provided.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Family support</li><li class="tag">Indoor</li><li class="tag">Group size: Big group</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Step-free access · Wheelchair-friendly · Sign language</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-toddlers">Read more<span class="visually-hidden">: Parent and toddler morning</span></button>
+                <a class="btn btn--primary" href="../../en/events/?search=Parent%20and%20toddler%20morning">See events<span class="visually-hidden">: Parent and toddler morning</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-wromigrant" data-category="advice-support" data-location="indoor" data-group-size="one-to-one" data-access="" data-popular="5" data-name="10" data-by-category="10">
+            <img class="service-card__photo" src="../../assets/images/service-wromigrant-800.webp" srcset="../../assets/images/service-wromigrant-800.webp 800w, ../../assets/images/service-wromigrant-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="People from different backgrounds putting their hands together, one on top of another" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">WroMigrant – information point for migrants</h3>
+              <p>Free advice for migrants and refugees in Wrocław about residence, work, documents, school and learning Polish. Consultants speak Ukrainian, English, Belarusian, Russian and Polish.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Advice and support</li><li class="tag">Indoor</li><li class="tag">Group size: One on one</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Accessibility details aren&#x27;t listed. Contact them before you visit and they can tell you.</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-wromigrant">Read more<span class="visually-hidden">: WroMigrant – information point for migrants</span></button>
+                <a class="btn btn--partner" href="https://wielokultury.wroclaw.pl/en/projekty/wromigrant/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: WroMigrant – information point for migrants – partner website, opens in a new tab</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-stress" data-category="mental-health" data-location="remote" data-group-size="big" data-access="" data-popular="6" data-name="2" data-by-category="2">
+            <img class="service-card__photo" src="../../assets/images/event-stress-800.webp" srcset="../../assets/images/event-stress-800.webp 800w, ../../assets/images/event-stress-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A woman sitting on a sofa with a glass of water, smiling at her laptop" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Coping with stress (online)</h3>
+              <p>A practical online session with tips you can use straight away. Camera can stay off.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Mental health</li><li class="tag">Remote</li><li class="tag">Group size: Big group</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Ask us about accessibility</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-stress">Read more<span class="visually-hidden">: Coping with stress (online)</span></button>
+                <a class="btn btn--primary" href="../../en/events/?search=Coping%20with%20stress%20%28online%29">See events<span class="visually-hidden">: Coping with stress (online)</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-art" data-category="mental-health" data-location="indoor" data-group-size="small" data-access="step-free" data-popular="7" data-name="1" data-by-category="3">
+            <img class="service-card__photo" src="../../assets/images/event-art-800.webp" srcset="../../assets/images/event-art-800.webp 800w, ../../assets/images/event-art-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A group of adults in aprons painting at easels around a table, one taking a selfie" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Art therapy workshop</h3>
+              <p>Express how you feel through painting and drawing. No artistic skills needed.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Mental health</li><li class="tag">Indoor</li><li class="tag">Group size: Small group</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Step-free access</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-art">Read more<span class="visually-hidden">: Art therapy workshop</span></button>
+                <a class="btn btn--primary" href="../../en/events/?search=Art%20therapy%20workshop">See events<span class="visually-hidden">: Art therapy workshop</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-parents" data-category="family-support" data-location="indoor" data-group-size="small" data-access="step-free wheelchair" data-popular="8" data-name="7" data-by-category="5">
+            <img class="service-card__photo" src="../../assets/images/event-parents-800.webp" srcset="../../assets/images/event-parents-800.webp 800w, ../../assets/images/event-parents-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="A small group of adults hugging each other in a circle outdoors" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Single parents&#x27; support group</h3>
+              <p>Meet other single parents, share what works and get support from a family worker. Free childcare in the next room.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Family support</li><li class="tag">Indoor</li><li class="tag">Group size: Small group</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Step-free access · Wheelchair-friendly</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-parents">Read more<span class="visually-hidden">: Single parents&#x27; support group</span></button>
+                <a class="btn btn--primary" href="../../en/events/?search=Single%20parents%27%20support%20group">See events<span class="visually-hidden">: Single parents&#x27; support group</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-seniors" data-category="community-social" data-location="indoor" data-group-size="one-to-one" data-access="" data-popular="9" data-name="9" data-by-category="9">
+            <img class="service-card__photo" src="../../assets/images/service-seniors-800.webp" srcset="../../assets/images/service-seniors-800.webp 800w, ../../assets/images/service-seniors-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Older women sitting at a table in a community room, a helper leaning in to talk to them" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Wrocław Senior Centre</h3>
+              <p>Information about activities, clubs and events for older people in Wrocław. It also gives out the Wrocław Senior Card for residents aged 60 and over.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Community and social</li><li class="tag">Indoor</li><li class="tag">Group size: One on one</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> Accessibility details aren&#x27;t listed. Contact them before you visit and they can tell you.</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-seniors">Read more<span class="visually-hidden">: Wrocław Senior Centre</span></button>
+                <a class="btn btn--partner" href="https://seniorzy.wroclaw.pl/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Wrocław Senior Centre – partner website, opens in a new tab</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="service-card" id="service-helpline-116111" data-category="family-support" data-location="remote" data-group-size="one-to-one" data-access="" data-popular="10" data-name="4" data-by-category="6">
+            <img class="service-card__photo" src="../../assets/images/service-helpline-116111-800.webp" srcset="../../assets/images/service-helpline-116111-800.webp 800w, ../../assets/images/service-helpline-116111-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 768px) 560px, 100vw" alt="Three teenagers talking and smiling in a green forest" width="800" height="533" loading="lazy">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Helpline for children and young people (116 111)</h3>
+              <p>Free, anonymous support for children and young people by phone, chat or email. Call 116 111 any time, day or night.</p>
+              <ul class="tag-list" role="list"><li class="tag">Category: Family support</li><li class="tag">Remote</li><li class="tag">Group size: One on one</li></ul>
+              <p class="service-card__access"><img class="icon" src="../../assets/icons/ocean/wheelchair.svg" alt="" width="20" height="20"><span><strong>Accessibility:</strong> You can use this service from home by phone or online, so there&#x27;s no building to get to.</span></p>
+              <div class="service-card__actions">
+                <button class="btn" type="button" data-dialog="details-helpline-116111">Read more<span class="visually-hidden">: Helpline for children and young people (116 111)</span></button>
+                <a class="btn btn--partner" href="https://116111.pl/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Helpline for children and young people (116 111) – partner website, opens in a new tab</span></a>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Shown when nothing matches the search and filters -->
+        <div class="events-message" id="services-none" hidden>
+          <h3>No services match your search</h3>
+          <p>Try a different word, or remove some filters with “Clear all filters”.</p>
+        </div>
+
+        <!-- Numbered pages with Previous and Next. Page buttons above the number of pages
+             that are needed are hidden, so the last page is always the last number shown -->
+        <nav class="pagination" id="pagination" aria-label="Pages of services">
+          <button class="btn pagination__step" id="page-prev" type="button">
+            <img class="icon" src="../../assets/icons/ocean/chevron-left.svg" alt="" width="20" height="20">
+            Previous
+          </button>
+          <ul class="pagination__pages" role="list">
+            <li><button class="pagination__page" type="button" data-page="1" aria-current="page"><span class="visually-hidden">Page </span>1</button></li>
+            <li><button class="pagination__page" type="button" data-page="2"><span class="visually-hidden">Page </span>2</button></li>
+          </ul>
+          <button class="btn pagination__step" id="page-next" type="button">
+            Next
+            <img class="icon" src="../../assets/icons/ocean/chevron-right.svg" alt="" width="20" height="20">
+          </button>
+        </nav>
+      </section>
+
+    </div>
+
+    <!-- Partner photos from Pexels -->
+
+    <!-- Details pop-ups – one per service, opened by its "Read more" button.
+         <dialog> keeps keyboard focus inside and closes with Escape; the X and "Go back" close it too
+         (a button in <form method="dialog"> closes the dialog without any JavaScript) -->
+    <dialog class="service-dialog" id="details-yoga" aria-labelledby="details-yoga-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-yoga-800.webp" srcset="../../assets/images/event-yoga-800.webp 800w, ../../assets/images/event-yoga-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="People doing yoga on mats on the grass in a park" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-yoga-title">Park yoga</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Community Wellbeing Hub</dd></div>
+          <div><dt>Where</dt><dd>Park Szczytnicki</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>Big group</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Physical activity</li><li class="tag">Outdoor</li><li class="tag">Group size: Big group</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Park%20yoga">See events<span class="visually-hidden">: Park yoga</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Gentle yoga in the open air for all levels. Bring a mat and warm layers. A qualified teacher leads slow, simple poses on the grass, or under the trees when it&#x27;s wet.</p>
+        <h3>Who it's for</h3>
+        <p>Adults of any fitness level. Not suitable during pregnancy without asking your doctor first.</p>
+        <h3>Accessibility</h3>
+        <ul>
+          <li>Assistance dogs welcome</li>
+        </ul>
+        <h3>How to join</h3>
+        <p>Choose a date on the events page and book a place online, or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Park%20yoga">See events<span class="visually-hidden">: Park yoga</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-crisis-line" aria-labelledby="details-crisis-line-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-crisis-line-800.webp" srcset="../../assets/images/service-crisis-line-800.webp 800w, ../../assets/images/service-crisis-line-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A woman with her arm around a man’s shoulders, comforting him" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-crisis-line-title">Crisis support line (Centrum Wsparcia)</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Fundacja ITAKA</dd></div>
+          <div><dt>Where</dt><dd>Phone, chat or email</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>One on one</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Mental health</li><li class="tag">Remote</li><li class="tag">Group size: One on one</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://centrumwsparcia.pl/centrum-wsparcia/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Crisis support line (Centrum Wsparcia) – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Psychologists answer 24 hours a day, 7 days a week. At set times you can also talk to a psychiatrist, a lawyer or a social worker. They can also tell you where to find face-to-face help near you.</p>
+        <h3>Who it's for</h3>
+        <p>Adults in a mental health crisis – for example if you feel low all the time, can&#x27;t cope with everyday life or are experiencing violence. If your life is in danger, call 112.</p>
+        <h3>Accessibility</h3>
+        <p>You can use this service from home by phone or online, so there&#x27;s no building to get to.</p>
+        <h3>How to join</h3>
+        <p>Call 800 70 2222 – the call is free. You can also use the chat or write an email through their website.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://centrumwsparcia.pl/centrum-wsparcia/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Crisis support line (Centrum Wsparcia) – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-walk" aria-labelledby="details-walk-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-walk-800.webp" srcset="../../assets/images/event-walk-800.webp 800w, ../../assets/images/event-walk-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A group of people walking together along a tree-lined path at sunset" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-walk-title">Walking group</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Community Wellbeing Hub</dd></div>
+          <div><dt>Where</dt><dd>Bulwar Dunikowskiego</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>Big group</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Physical activity</li><li class="tag">Outdoor</li><li class="tag">Group size: Big group</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Walking%20group">See events<span class="visually-hidden">: Walking group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>An easy one-hour walk along the river with time to chat. Everyone sets their own pace. A trained walk leader goes at the pace of the slowest walker, and there are benches to rest on along the way.</p>
+        <h3>Who it's for</h3>
+        <p>Anyone who wants some fresh air and company. Good for beginners and people getting back to exercise.</p>
+        <h3>Accessibility</h3>
+        <ul>
+          <li>Step-free access</li>
+          <li>Wheelchair-friendly</li>
+          <li>Assistance dogs welcome</li>
+        </ul>
+        <h3>How to join</h3>
+        <p>Choose a date on the events page and book a place online, or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Walking%20group">See events<span class="visually-hidden">: Walking group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-toddlers" aria-labelledby="details-toddlers-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-toddlers-800.webp" srcset="../../assets/images/event-toddlers-800.webp 800w, ../../assets/images/event-toddlers-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Toddlers playing on a soft green floor while their parents kneel beside them" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-toddlers-title">Parent and toddler morning</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Community Wellbeing Hub</dd></div>
+          <div><dt>Where</dt><dd>Hub, play room</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>Big group</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Family support</li><li class="tag">Indoor</li><li class="tag">Group size: Big group</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Parent%20and%20toddler%20morning">See events<span class="visually-hidden">: Parent and toddler morning</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Play, songs and a cup of tea for parents and children under 4. Toys are provided. Each morning ends with a short sing-along. It&#x27;s a relaxed way to meet other parents and for little ones to play with new friends.</p>
+        <h3>Who it's for</h3>
+        <p>Parents and carers with children under 4. Grandparents are welcome too.</p>
+        <h3>Accessibility</h3>
+        <ul>
+          <li>Step-free access</li>
+          <li>Wheelchair-friendly</li>
+          <li>Sign language</li>
+        </ul>
+        <h3>How to join</h3>
+        <p>Choose a date on the events page and book a place online, or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Parent%20and%20toddler%20morning">See events<span class="visually-hidden">: Parent and toddler morning</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-wromigrant" aria-labelledby="details-wromigrant-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-wromigrant-800.webp" srcset="../../assets/images/service-wromigrant-800.webp 800w, ../../assets/images/service-wromigrant-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="People from different backgrounds putting their hands together, one on top of another" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-wromigrant-title">WroMigrant – information point for migrants</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Wrocław Centre for Social Development (WCRS)</dd></div>
+          <div><dt>Where</dt><dd>Wrocław city centre, by phone or online</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>One on one</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Advice and support</li><li class="tag">Indoor</li><li class="tag">Group size: One on one</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://wielokultury.wroclaw.pl/en/projekty/wromigrant/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: WroMigrant – information point for migrants – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Consultants explain residence and work permits, the PESEL number and other documents, healthcare, schools and Polish language courses. They also run information meetings and hand out a map of Wrocław for new residents.</p>
+        <h3>Who it's for</h3>
+        <p>Migrants and refugees who live in Wrocław or have just arrived.</p>
+        <h3>Accessibility</h3>
+        <p>Accessibility details aren&#x27;t listed. Contact them before you visit and they can tell you.</p>
+        <h3>How to join</h3>
+        <p>Call +48 71 77 24 950 or email wromigrant@wcrs.wroclaw.pl. For difficult legal questions, book a meeting first. Check their website for the current address.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://wielokultury.wroclaw.pl/en/projekty/wromigrant/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: WroMigrant – information point for migrants – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-stress" aria-labelledby="details-stress-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-stress-800.webp" srcset="../../assets/images/event-stress-800.webp 800w, ../../assets/images/event-stress-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A woman sitting on a sofa with a glass of water, smiling at her laptop" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-stress-title">Coping with stress (online)</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Community Wellbeing Hub</dd></div>
+          <div><dt>Where</dt><dd>Online – we email you the link</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>Big group</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Mental health</li><li class="tag">Remote</li><li class="tag">Group size: Big group</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Coping%20with%20stress%20%28online%29">See events<span class="visually-hidden">: Coping with stress (online)</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>A practical online session with tips you can use straight away. Camera can stay off. A psychologist explains where stress comes from and shows a few simple ways to calm down. You can ask questions in the chat.</p>
+        <h3>Who it's for</h3>
+        <p>Adults who feel stressed or overwhelmed. No diagnosis or referral needed.</p>
+        <h3>Accessibility</h3>
+        <p>We don&#x27;t have accessibility details for this event yet. Contact us and we&#x27;ll check for you.</p>
+        <h3>How to join</h3>
+        <p>Choose a date on the events page and book a place online, or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Coping%20with%20stress%20%28online%29">See events<span class="visually-hidden">: Coping with stress (online)</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-art" aria-labelledby="details-art-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-art-800.webp" srcset="../../assets/images/event-art-800.webp 800w, ../../assets/images/event-art-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A group of adults in aprons painting at easels around a table, one taking a selfie" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-art-title">Art therapy workshop</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Community Wellbeing Hub</dd></div>
+          <div><dt>Where</dt><dd>Hub, art studio</dd></div>
+          <div><dt>Cost</dt><dd>25 zł</dd></div>
+          <div><dt>Group size</dt><dd>Small group</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Mental health</li><li class="tag">Indoor</li><li class="tag">Group size: Small group</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Art%20therapy%20workshop">See events<span class="visually-hidden">: Art therapy workshop</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Express how you feel through painting and drawing. No artistic skills needed. Led by an art therapist. It&#x27;s about how it feels, not how it looks – nobody judges your work.</p>
+        <h3>Who it's for</h3>
+        <p>Adults who want a calm, creative way to look after their wellbeing.</p>
+        <h3>Accessibility</h3>
+        <ul>
+          <li>Step-free access</li>
+        </ul>
+        <h3>How to join</h3>
+        <p>Choose a date on the events page and book a place online, or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Art%20therapy%20workshop">See events<span class="visually-hidden">: Art therapy workshop</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-parents" aria-labelledby="details-parents-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/event-parents-800.webp" srcset="../../assets/images/event-parents-800.webp 800w, ../../assets/images/event-parents-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="A small group of adults hugging each other in a circle outdoors" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-parents-title">Single parents&#x27; support group</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Community Wellbeing Hub</dd></div>
+          <div><dt>Where</dt><dd>Hub, room 2</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>Small group</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Family support</li><li class="tag">Indoor</li><li class="tag">Group size: Small group</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Single%20parents%27%20support%20group">See events<span class="visually-hidden">: Single parents&#x27; support group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Meet other single parents, share what works and get support from a family worker. Free childcare in the next room. Each meeting has a short topic, like sleep, money or talking to children about change, then time to talk. A family worker can help with next steps.</p>
+        <h3>Who it's for</h3>
+        <p>Parents and carers raising children on their own, whatever the reason.</p>
+        <h3>Accessibility</h3>
+        <ul>
+          <li>Step-free access</li>
+          <li>Wheelchair-friendly</li>
+        </ul>
+        <h3>How to join</h3>
+        <p>Choose a date on the events page and book a place online, or call us on +48 71 000 00 00.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--primary" href="../../en/events/?search=Single%20parents%27%20support%20group">See events<span class="visually-hidden">: Single parents&#x27; support group</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-seniors" aria-labelledby="details-seniors-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-seniors-800.webp" srcset="../../assets/images/service-seniors-800.webp 800w, ../../assets/images/service-seniors-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Older women sitting at a table in a community room, a helper leaning in to talk to them" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-seniors-title">Wrocław Senior Centre</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Wrocław Centre for Social Development (WCRS)</dd></div>
+          <div><dt>Where</dt><dd>pl. Dominikański 6, Wrocław</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>One on one</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Community and social</li><li class="tag">Indoor</li><li class="tag">Group size: One on one</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://seniorzy.wroclaw.pl/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Wrocław Senior Centre – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>The information point tells you about senior clubs, Universities of the Third Age, workshops and events across the city. With the Wrocław Senior Card you get discounts at partner places.</p>
+        <h3>Who it's for</h3>
+        <p>Older people living in Wrocław. The Senior Card is for residents aged 60 and over.</p>
+        <h3>Accessibility</h3>
+        <p>Accessibility details aren&#x27;t listed. Contact them before you visit and they can tell you.</p>
+        <h3>How to join</h3>
+        <p>Visit the information point at pl. Dominikański 6 (Monday to Friday, 9:00 to 15:00) or call 71 344 44 44. Bring an ID document if you want the Senior Card.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://seniorzy.wroclaw.pl/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Wrocław Senior Centre – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="service-dialog" id="details-helpline-116111" aria-labelledby="details-helpline-116111-title">
+      <form class="service-dialog__close" method="dialog">
+        <button type="submit"><img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="24" height="24"><span class="visually-hidden">Close</span></button>
+      </form>
+      <div class="event-details">
+        <img class="event-details__photo" src="../../assets/images/service-helpline-116111-800.webp" srcset="../../assets/images/service-helpline-116111-800.webp 800w, ../../assets/images/service-helpline-116111-1600.webp 1600w" sizes="(min-width: 768px) 720px, 100vw" alt="Three teenagers talking and smiling in a green forest" width="800" height="533" loading="lazy">
+        <h2 class="service-dialog__title" id="details-helpline-116111-title">Helpline for children and young people (116 111)</h2>
+        <h3 class="visually-hidden">Key information</h3>
+        <dl class="event-details__info">
+          <div><dt>Run by</dt><dd>Fundacja Dajemy Dzieciom Siłę</dd></div>
+          <div><dt>Where</dt><dd>Phone, chat or email</dd></div>
+          <div><dt>Cost</dt><dd>Free</dd></div>
+          <div><dt>Group size</dt><dd>One on one</dd></div>
+        </dl>
+        <ul class="tag-list" role="list"><li class="tag">Category: Family support</li><li class="tag">Remote</li><li class="tag">Group size: One on one</li></ul>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://116111.pl/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Helpline for children and young people (116 111) – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+        <h3>About this service</h3>
+        <p>Trained psychologists and educators listen and help you think about what could help. You don&#x27;t have to give your name. At set times you can also talk to a lawyer.</p>
+        <h3>Who it's for</h3>
+        <p>Children and young people under 18. It isn&#x27;t for adults, but parents can share the number with their children.</p>
+        <h3>Accessibility</h3>
+        <p>You can use this service from home by phone or online, so there&#x27;s no building to get to.</p>
+        <h3>How to join</h3>
+        <p>Call 116 111 – the call is free. You can also use the chat or send a message through their website.</p>
+        <div class="event-details__actions">
+          <a class="btn btn--partner" href="https://116111.pl/" target="_blank" rel="noopener noreferrer">Visit website <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden">: Helpline for children and young people (116 111) – partner website, opens in a new tab</span></a>
+          <form method="dialog"><button class="btn" type="submit">Go back to services</button></form>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

@@ -125,6 +125,13 @@
       <h1>Wydarzenia</h1>
       <p class="events-intro">Znajdź wydarzenie według dnia albo wyszukaj i przefiltruj to, co Ci odpowiada.</p>
 
+      <!-- Shown when the page is opened from "See events" on the Services page (events/?search=Park%20yoga):
+           says the list is filtered and gives a quick way back to all events -->
+      <div class="events-note" id="service-note" hidden>
+        <p>Pokazujemy tylko wydarzenia dla „<span id="service-note-name"></span>” ze strony Usługi.</p>
+        <button class="btn events-note__button" id="service-note-clear" type="button">Pokaż wszystkie wydarzenia</button>
+      </div>
+
       <!-- Search – visible label, magnifying glass inside the field, button always active.
            After a search the X replaces the magnifying glass to clear it -->
       <form class="event-search" id="event-search" role="search">
@@ -159,14 +166,14 @@
         <div class="chip-row">
           <p class="chip-row__label" id="suggest-label">Popularne:</p>
           <ul class="chip-list" id="filter-suggestions" role="list" aria-labelledby="suggest-label">
-            <li><button class="chip" type="button" data-group="category" data-value="mental-health">Zdrowie psychiczne</button></li>
-            <li><button class="chip" type="button" data-group="category" data-value="physical-activity">Aktywność fizyczna</button></li>
-            <li><button class="chip" type="button" data-group="cost" data-value="free">Bezpłatnie</button></li>
-            <li><button class="chip" type="button" data-group="equipment" data-value="none">Sprzęt: Niepotrzebny</button></li>
+            <li data-for="filter-category-mental-health"><button class="chip" type="button">Zdrowie psychiczne</button></li>
+            <li data-for="filter-category-physical-activity"><button class="chip" type="button">Aktywność fizyczna</button></li>
+            <li data-for="filter-cost-free"><button class="chip" type="button">Bezpłatnie</button></li>
+            <li data-for="filter-equipment-none"><button class="chip" type="button">Sprzęt: Niepotrzebny</button></li>
           </ul>
           <p class="visually-hidden" id="active-label">Aktywne filtry</p>
           <ul class="chip-list" id="active-filters" role="list" aria-labelledby="active-label">
-            <li id="active-search" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Wyszukiwanie: „<span id="active-search-text"></span>”</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Wyczyść wyszukiwanie</span></button></li>
+            <li id="active-search" hidden><button class="chip chip--active" type="button"><span>Wyszukiwanie: „<span id="active-search-text"></span>”</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">– wyczyść</span></button></li>
             <li data-for="filter-category-mental-health" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Zdrowie psychiczne</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Zdrowie psychiczne</span></button></li>
             <li data-for="filter-category-family-support" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Wsparcie rodziny</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Wsparcie rodziny</span></button></li>
             <li data-for="filter-category-physical-activity" hidden><button class="chip chip--active" type="button"><span aria-hidden="true">Aktywność fizyczna</span> <img class="icon" src="../../assets/icons/white/xmark.svg" alt="" width="20" height="20"><span class="visually-hidden">Usuń filtr: Aktywność fizyczna</span></button></li>

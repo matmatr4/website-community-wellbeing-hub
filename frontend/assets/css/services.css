@@ -1,0 +1,296 @@
+/* -------------------------------------------------------------------------------------
+   Services page – only loaded on the three services pages.
+   The search bar, filters, chips and tags come from events.css (they look the same on both pages).
+   1. Sort by   2. Count line   3. Cards   4. Buttons on the cards   5. Numbered pages   6. Details pop-up
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. Sort by – a small dropdown between "Clear all filters" and "Filters", the same 36px height
+*/
+
+.services-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+}
+
+.services-sort label {
+  font-weight: var(--font-bold);
+}
+
+.services-sort select {
+  min-height: 36px;
+  padding: 0 var(--space-1);
+  font-size: var(--text-small);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-ocean);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. "Showing 1–6 of 10 services"
+*/
+
+.services {
+  margin-top: var(--space-4);
+}
+
+.services__count {
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. Cards – one column on phones, two on tablets, three on desktops.
+   Photo on top, then title, overview, tags, accessibility and the buttons at the bottom
+*/
+
+.service-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .service-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .service-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+}
+
+/* display: flex above would show hidden cards, so hidden ones are switched off again */
+.service-card[hidden] {
+  display: none;
+}
+
+.service-card__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* The body grows, so the buttons line up at the bottom of cards in the same row */
+.service-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+
+.service-card__title {
+  margin-bottom: var(--space-1);
+}
+
+.service-card__body p {
+  margin-bottom: 0;
+}
+
+/* Accessibility – always on its own line below the tags */
+.service-card__access {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+}
+
+.service-card__access .icon {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Buttons – "Read more" (white), "See events" (yellow) or "Visit website" (dark blue).
+   The partner button looks different on purpose: it leaves the site, so it also has the
+   "opens elsewhere" icon
+*/
+
+/* The two buttons always sit one below the other (side by side they don't fit in three columns),
+   each as wide as the card's content */
+.service-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.btn--partner {
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+}
+
+/* On hover it turns blue-grey and keeps white text, so the white icon stays visible */
+.btn--partner:hover {
+  color: var(--color-white);
+  background-color: var(--color-blue-grey);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   5. Numbered pages – Previous, 1 2 …, Next. The current page is dark
+*/
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: var(--space-5);
+}
+
+.pagination[hidden] {
+  display: none;
+}
+
+.pagination__pages {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__page {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font-size: var(--text-body);
+  font-weight: var(--font-bold);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-ocean);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.pagination__page:hover {
+  background-color: var(--color-pale-sky);
+}
+
+.pagination__page[aria-current="page"] {
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+}
+
+.pagination__step:disabled {
+  color: var(--color-blue-grey);
+  border-color: var(--color-card-border);
+  cursor: not-allowed;
+}
+
+.pagination__step:disabled:hover {
+  background-color: var(--color-white);
+}
+
+.pagination__step:disabled .icon {
+  opacity: 0.5;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   6. Details pop-up – an X at the top right, then the same layout as an event's details page (events.css, 9),
+   in a box over the darkened page. It scrolls inside if it's taller than the screen
+*/
+
+.service-dialog {
+  width: min(48rem, calc(100% - 2 * var(--space-2)));
+  max-height: calc(100% - 2 * var(--space-2));
+  padding: var(--space-3);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: 0;
+  border-radius: var(--radius);
+  overflow-wrap: break-word;   /* a long email address or link wraps instead of sticking out */
+}
+
+@media (min-width: 768px) {
+  .service-dialog { padding: var(--space-5); }
+}
+
+/* The page behind the pop-up */
+.service-dialog::backdrop {
+  background-color: rgb(11 60 93 / 0.7);
+}
+
+/* The X at the top right – closes the pop-up (it's in <form method="dialog">, so no JavaScript is needed) */
+.service-dialog__close {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-1);
+}
+
+/* On bigger screens the pop-up has more padding, so the X moves up into that corner */
+@media (min-width: 768px) {
+  .service-dialog__close { margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0 0; }
+}
+
+.service-dialog__close button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.service-dialog__close button:hover {
+  background-color: var(--color-pale-sky);
+}
+
+.service-dialog__close .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.service-dialog__title {
+  font-size: var(--text-h2);
+}
+
+/* Headings inside the pop-up are one level down (h3), but look like the details page's h2 */
+.service-dialog h3:not(.visually-hidden) {
+  margin-top: var(--space-5);
+  font-size: var(--text-h3);
+}
+
+/* Key information: one column on the smallest phones (the pop-up is narrower than a page),
+   and long words or addresses wrap instead of pushing the box wider */
+@media (max-width: 479px) {
+  .service-dialog .event-details__info { grid-template-columns: 1fr; }
+}
+
+.service-dialog .event-details__info dd {
+  overflow-wrap: anywhere;
+}
+
+.service-dialog .tag-list {
+  margin-top: var(--space-2);
+}
