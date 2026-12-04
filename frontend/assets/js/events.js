@@ -62,7 +62,7 @@ const nextButton = document.getElementById("week-next");
 const days = document.querySelectorAll(".event-day");
 // One row per event
 const events = document.querySelectorAll(".event-row");
-// "Showing 10 of 22 upcoming events"
+// "Upcoming events: 10 of 22 shown"
 const countText = document.getElementById("events-count");
 // The 10 in that sentence
 const shownNumber = document.getElementById("events-shown");
@@ -185,7 +185,7 @@ function showEvents() {
 
   updateTiles();
 
-  // "Showing 10 of 22 upcoming events" – only the two numbers change (hidden when nothing matches)
+  // "Upcoming events: 10 of 22 shown" – only the two numbers change (hidden when nothing matches)
   shownNumber.textContent = shown;
   totalNumber.textContent = total;
   countText.hidden = total === 0;
@@ -264,7 +264,7 @@ function update() {
     tile.setAttribute("aria-pressed", "false");
   }
 
-  // Read out by screen readers: the "Showing…" sentence, or "No events match your search"
+  // Read out by screen readers: the "Upcoming events: …" sentence, or "No events match your search"
   if (total === 0) {
     statusLine.textContent = noResults.querySelector("h3").textContent;
   } else {

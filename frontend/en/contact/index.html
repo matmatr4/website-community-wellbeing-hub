@@ -167,14 +167,14 @@
              Every error message is already written here, hidden; contact.js shows the ones needed -->
         <section class="contact-form card" aria-labelledby="form-title">
           <h2 id="form-title">Send us a message</h2>
-          <p>We’ll reply by email.</p>
-          <p class="contact-form__emergency">Please don’t use this form in an emergency. Call 112 or see <a href="../../en/emergency/"><strong>Emergency help</strong></a>.</p>
+          <p>We'll reply by email.</p>
+          <p class="contact-form__emergency">Please don't use this form in an emergency. Call 112 or see <a href="../../en/emergency/"><strong>Emergency help</strong></a>.</p>
 
           <!-- Error summary – shown after pressing Send if something needs fixing, with a link to each field -->
           <div class="error-summary" id="error-summary" tabindex="-1" hidden>
             <h3 class="error-summary__title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Please fix these to send your message</h3>
             <ul>
-              <li data-error="contact-name-required" hidden><a href="#contact-name">Enter your name</a></li>
+              <li data-error="contact-name-required" hidden><a href="#contact-name">Enter a full name</a></li>
               <li data-error="contact-name-format" hidden><a href="#contact-name">A name can only use letters, spaces, hyphens (-) and apostrophes ('). For example: Anna Kowalska</a></li>
               <li data-error="contact-email-required" hidden><a href="#contact-email">Enter an email address</a></li>
               <li data-error="contact-email-format" hidden><a href="#contact-email">Enter an email address with an @ and a dot. For example: name@example.com</a></li>
@@ -186,15 +186,15 @@
           </div>
 
           <!-- "Thank you for your message" – shown by contact.js when everything is filled in correctly -->
-          <p class="contact-sent" id="contact-sent" tabindex="-1" hidden><img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Thank you for your message. We’ll reply by email.</p>
+          <p class="contact-sent" id="contact-sent" tabindex="-1" hidden><img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Thank you for your message. We'll reply by email.</p>
 
           <form class="form" id="contact-form" method="post">
             <div class="form__field" id="field-contact-name">
-              <label for="contact-name">Your name</label>
+              <label for="contact-name">Full name</label>
               <input id="contact-name" name="name" type="text" autocomplete="name" required data-check="name" aria-describedby="contact-name-hint">
               <p class="form__hint" id="contact-name-hint">For example: Anna Kowalska</p>
               <div class="form__errors" aria-live="polite">
-                <p class="form__error" id="contact-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Enter your name</p>
+                <p class="form__error" id="contact-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Enter a full name</p>
                 <p class="form__error" id="contact-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> A name can only use letters, spaces, hyphens (-) and apostrophes ('). For example: Anna Kowalska</p>
               </div>
             </div>
@@ -212,7 +212,7 @@
             <div class="form__field" id="field-contact-phone">
               <label for="contact-phone">Phone number (optional)</label>
               <input id="contact-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="contact-phone-hint">
-              <p class="form__hint" id="contact-phone-hint">If you’d like us to call you back. Start with + and the country code. For example: +48 600 123 456</p>
+              <p class="form__hint" id="contact-phone-hint">If you'd like us to call you back. Start with + and the country code. For example: +48 600 123 456</p>
               <div class="form__errors" aria-live="polite">
                 <p class="form__error" id="contact-phone-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Enter a phone number starting with + and the country code. For example: +48 600 123 456</p>
               </div>
@@ -273,7 +273,7 @@
         <div class="map-consent" id="map-consent" data-map-src="https://www.google.com/maps?q=Rynek%2C+50-001+Wroc%C5%82aw&output=embed&hl=en" data-map-title="Map showing where the Hub is">
           <img class="icon map-consent__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
           <p>The map is provided by Google Maps. When it loads, Google may set cookies and collect information such as your IP address. We only load it if you agree.</p>
-          <p><a class="link-external" href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google’s privacy policy <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <p><a class="link-external" href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google's privacy policy <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a></p>
           <button class="btn btn--primary map-consent__button" type="button">Agree and show the map</button>
         </div>
         <p class="map-section__open"><a class="link-external" href="https://www.google.com/maps/search/?api=1&query=Rynek%2C+50-001+Wroc%C5%82aw" target="_blank" rel="noopener noreferrer">Open in Google Maps <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a></p>

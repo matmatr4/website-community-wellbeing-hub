@@ -174,8 +174,8 @@
           <div class="error-summary" id="error-summary" tabindex="-1" hidden>
             <h3 class="error-summary__title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Виправте ці поля, щоб надіслати повідомлення</h3>
             <ul>
-              <li data-error="contact-name-required" hidden><a href="#contact-name">Введіть ваше ім’я</a></li>
-              <li data-error="contact-name-format" hidden><a href="#contact-name">Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
+              <li data-error="contact-name-required" hidden><a href="#contact-name">Введіть імʼя та прізвище</a></li>
+              <li data-error="contact-name-format" hidden><a href="#contact-name">Імʼя може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
               <li data-error="contact-email-required" hidden><a href="#contact-email">Введіть електронну пошту</a></li>
               <li data-error="contact-email-format" hidden><a href="#contact-email">Введіть адресу з @ і крапкою. Наприклад: imya@example.com</a></li>
               <li data-error="contact-phone-format" hidden><a href="#contact-phone">Введіть номер телефону, що починається з + і коду країни. Наприклад: +48 600 123 456</a></li>
@@ -190,17 +190,17 @@
 
           <form class="form" id="contact-form" method="post">
             <div class="form__field" id="field-contact-name">
-              <label for="contact-name">Ваше імʼя</label>
+              <label for="contact-name">Імʼя та прізвище</label>
               <input id="contact-name" name="name" type="text" autocomplete="name" required data-check="name" aria-describedby="contact-name-hint">
               <p class="form__hint" id="contact-name-hint">Наприклад: Олена Шевченко</p>
               <div class="form__errors" aria-live="polite">
-                <p class="form__error" id="contact-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть ваше ім’я</p>
-                <p class="form__error" id="contact-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
+                <p class="form__error" id="contact-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть імʼя та прізвище</p>
+                <p class="form__error" id="contact-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Імʼя може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
               </div>
             </div>
 
             <div class="form__field" id="field-contact-email">
-              <label for="contact-email">Адреса електронної пошти</label>
+              <label for="contact-email">Електронна пошта</label>
               <input id="contact-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="contact-email-hint">
               <p class="form__hint" id="contact-email-hint">Наприклад: imya@example.com</p>
               <div class="form__errors" aria-live="polite">
@@ -233,7 +233,7 @@
               <legend>Як ми використовуємо ваші дані</legend>
               <ul class="form__consent-info">
                 <li>Ваше імʼя, адресу електронної пошти та номер телефону ми використовуємо лише для того, щоб відповісти на ваше повідомлення.</li>
-                <li>Їх бачать лише працівники центру. Ми ніколи не передаємо і не продаємо їх.</li>
+                <li>Їх бачать лише працівники Hub. Ми ніколи їх не передаємо і не продаємо.</li>
                 <li>Ми зберігаємо ваше повідомлення лише стільки, скільки потрібно, щоб на нього відповісти, а потім видаляємо його.</li>
                 <li>Ви можете будь-коли попросити нас показати, змінити або видалити ваші дані.</li>
               </ul>
@@ -251,7 +251,7 @@
               <div class="form__field" id="field-contact-consent-store">
                 <div class="form__check">
                   <input id="contact-consent-store" name="consent_store" type="checkbox" value="yes" required>
-                  <label for="contact-consent-store">Я погоджуюся, щоб центр зберігав мої дані, щоб відповісти на моє повідомлення.</label>
+                  <label for="contact-consent-store">Я погоджуюся, щоб Hub зберігав мої дані, щоб відповісти на моє повідомлення.</label>
                 </div>
                 <div class="form__errors" aria-live="polite">
                   <p class="form__error" id="contact-consent-store-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Позначте це поле, щоб ми могли зберегти ваші дані для відповіді</p>
@@ -270,7 +270,7 @@
       <section class="map-section" aria-labelledby="map-title">
         <h2 id="map-title">Як нас знайти</h2>
         <p>ul. Przykładowa 1, 50-001 Wrocław</p>
-        <div class="map-consent" id="map-consent" data-map-src="https://www.google.com/maps?q=Rynek%2C+50-001+Wroc%C5%82aw&output=embed&hl=uk" data-map-title="Карта з розташуванням центру">
+        <div class="map-consent" id="map-consent" data-map-src="https://www.google.com/maps?q=Rynek%2C+50-001+Wroc%C5%82aw&output=embed&hl=uk" data-map-title="Карта з розташуванням Hub">
           <img class="icon map-consent__icon" src="../../assets/icons/ocean/location-dot.svg" alt="" width="20" height="20">
           <p>Карту надає Google Maps. Після її завантаження Google може зберігати файли cookie і збирати інформацію, наприклад вашу IP-адресу. Ми завантажимо її, лише якщо ви погодитеся.</p>
           <p><a class="link-external" href="https://policies.google.com/privacy?hl=uk" target="_blank" rel="noopener noreferrer">Політика конфіденційності Google <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a></p>

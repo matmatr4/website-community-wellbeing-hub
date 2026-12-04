@@ -41,7 +41,7 @@ const activeFilters = document.querySelectorAll("#active-filters li[data-for]");
 const list = document.getElementById("news-list");
 // One card per article (they look the same as the services page's cards, so they share its class, service-card)
 const cards = document.querySelectorAll(".service-card");
-// "Showing 1–6 of 10 articles" – also gets focus on a page change
+// "Articles 1–6 (10 in total)" – also gets focus on a page change
 const countText = document.getElementById("news-count");
 // The 1 in that sentence
 const fromNumber = document.getElementById("news-from");
@@ -171,7 +171,7 @@ function showNews() {
     matching[i].hidden = false;
   }
 
-  // "Showing 1–6 of 10 articles" – only the numbers change (hidden when nothing matches)
+  // "Articles 1–6 (10 in total)" – only the numbers change (hidden when nothing matches)
   fromNumber.textContent = first + 1;
   toNumber.textContent = Math.min(last, matching.length);
   totalNumber.textContent = matching.length;
@@ -236,7 +236,7 @@ function update() {
   const total = showNews();
   showActiveFilters();
 
-  // Read out by screen readers: the "Showing…" sentence, or "No articles match your filters"
+  // Read out by screen readers: the "Articles 1–6 (10 in total)" sentence, or "No articles match your filters"
   if (total === 0) {
     statusLine.textContent = noResults.querySelector("h3").textContent;
   } else {
@@ -298,7 +298,7 @@ sortSelect.addEventListener("change", update);
 // 9. Numbered pages
 // -------------------------------------------------------------------------------------
 
-// Shows another page, then moves keyboard focus to "Showing 7–10 of 10 articles" above the cards.
+// Shows another page, then moves keyboard focus to "Articles 7–10 (10 in total)" above the cards.
 // focus() also scrolls the page there, and screen readers read the sentence out.
 function goToPage(number) {
   page = number;

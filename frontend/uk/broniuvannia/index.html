@@ -124,7 +124,7 @@
          All text is written here; booking.js only shows, hides and copies it -->
     <div class="container page booking">
 
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
         <ol>
           <li><a href="../../uk/">Головна</a></li>
           <li><a href="../../uk/broniuvannia/" aria-current="page">Бронювання</a></li>
@@ -151,14 +151,14 @@
               <li data-error="event-required" hidden><a href="#event">Оберіть захід</a></li>
               <li data-error="session-required" hidden><a href="#session-placeholder">Оберіть дату і час</a></li>
               <li data-error="who-required" hidden><a href="#who-me">Оберіть, для кого ви бронюєте</a></li>
-              <li data-error="attendee-name-required" hidden><a href="#attendee-name">Введіть ім’я та прізвище</a></li>
-              <li data-error="attendee-name-format" hidden><a href="#attendee-name">Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
+              <li data-error="attendee-name-required" hidden><a href="#attendee-name">Введіть імʼя та прізвище</a></li>
+              <li data-error="attendee-name-format" hidden><a href="#attendee-name">Імʼя може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
               <li data-error="attendee-email-required" hidden><a href="#attendee-email">Введіть електронну пошту</a></li>
               <li data-error="attendee-email-format" hidden><a href="#attendee-email">Введіть адресу з @ і крапкою. Наприклад: olena.shevchenko@example.com</a></li>
               <li data-error="attendee-phone-required" hidden><a href="#attendee-phone">Введіть номер телефону</a></li>
               <li data-error="attendee-phone-format" hidden><a href="#attendee-phone">Введіть номер телефону, що починається з + і коду країни. Наприклад: +48 600 123 456</a></li>
-              <li data-error="booker-name-required" hidden><a href="#booker-name">Людина, яка бронює: Введіть ім’я та прізвище</a></li>
-              <li data-error="booker-name-format" hidden><a href="#booker-name">Людина, яка бронює: Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
+              <li data-error="booker-name-required" hidden><a href="#booker-name">Людина, яка бронює: Введіть імʼя та прізвище</a></li>
+              <li data-error="booker-name-format" hidden><a href="#booker-name">Людина, яка бронює: Імʼя може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
               <li data-error="booker-email-required" hidden><a href="#booker-email">Людина, яка бронює: Введіть електронну пошту</a></li>
               <li data-error="booker-email-format" hidden><a href="#booker-email">Людина, яка бронює: Введіть адресу з @ і крапкою. Наприклад: olena.shevchenko@example.com</a></li>
               <li data-error="consent-privacy-required" hidden><a href="#consent-privacy">Позначте це поле, щоб прийняти політику конфіденційності</a></li>
@@ -177,7 +177,7 @@
               <h2 id="step-1-title" tabindex="-1">Оберіть захід</h2>
 
               <div class="form__field" id="field-event">
-                <label for="event">Захід <span class="form__required">(обов’язково)</span></label>
+                <label for="event">Захід <span class="form__required">(обовʼязково)</span></label>
                 <select id="event" name="event" required>
                   <option value="">Оберіть захід</option>
                   <option value="toddlers" data-place="Hub, ігрова кімната" data-cost="Безкоштовно">Ранок для батьків і малюків</option>
@@ -194,7 +194,7 @@
 
               <!-- Date and time – one list per event; only the list for the chosen event is shown -->
               <div class="form__field" id="field-session">
-                <label for="session-placeholder" id="session-label">Дата і час <span class="form__required">(обов’язково)</span></label>
+                <label for="session-placeholder" id="session-label">Дата і час <span class="form__required">(обовʼязково)</span></label>
                 <select class="session-select" id="session-placeholder" aria-describedby="session-hint" disabled>
                   <option value="">Спочатку оберіть захід</option>
                 </select>
@@ -235,7 +235,7 @@
               </div>
 
               <fieldset class="form__field form__group" id="field-who">
-                <legend>Для кого ви бронюєте? <span class="form__required">(обов’язково)</span></legend>
+                <legend>Для кого ви бронюєте? <span class="form__required">(обовʼязково)</span></legend>
                 <p class="form__hint" id="who-hint">Якщо ви бронюєте для іншої людини, ми попросимо її дані й ваші.</p>
                 <div class="form__check">
                   <input id="who-me" name="who" type="radio" value="me" required aria-describedby="who-hint">
@@ -264,16 +264,16 @@
               <fieldset class="booking-form__group">
                 <legend><span class="for-me">Ваші дані</span><span class="for-other" hidden>Дані людини, яка прийде</span></legend>
                 <div class="form__field" id="field-attendee-name">
-                  <label for="attendee-name">Ім’я та прізвище <span class="form__required">(обов’язково)</span></label>
+                  <label for="attendee-name">Імʼя та прізвище <span class="form__required">(обовʼязково)</span></label>
                   <input id="attendee-name" name="attendee_name" type="text" autocomplete="name" required aria-describedby="attendee-name-hint" data-check="name">
                   <p class="form__hint" id="attendee-name-hint">Наприклад: Олена Шевченко</p>
                   <div class="form__errors" aria-live="polite">
-                    <p class="form__error" id="attendee-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть ім’я та прізвище</p>
-                    <p class="form__error" id="attendee-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
+                    <p class="form__error" id="attendee-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть імʼя та прізвище</p>
+                    <p class="form__error" id="attendee-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Імʼя може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
                   </div>
                 </div>
                 <div class="form__field" id="field-attendee-email">
-                  <label for="attendee-email">Електронна пошта <span class="form__required">(обов’язково)</span></label>
+                  <label for="attendee-email">Електронна пошта <span class="form__required">(обовʼязково)</span></label>
                   <input id="attendee-email" name="attendee_email" type="email" autocomplete="email" required aria-describedby="attendee-email-hint" spellcheck="false">
                   <p class="form__hint" id="attendee-email-hint">Сюди ми надішлемо підтвердження. Наприклад: olena.shevchenko@example.com</p>
                   <div class="form__errors" aria-live="polite">
@@ -282,9 +282,9 @@
                   </div>
                 </div>
                 <div class="form__field" id="field-attendee-phone">
-                  <label for="attendee-phone">Номер телефону <span class="form__required">(обов’язково)</span></label>
+                  <label for="attendee-phone">Номер телефону <span class="form__required">(обовʼязково)</span></label>
                   <input id="attendee-phone" name="attendee_phone" type="tel" autocomplete="tel" required aria-describedby="attendee-phone-hint">
-                  <p class="form__hint" id="attendee-phone-hint">Лише щоб зв’язатися щодо цього бронювання. Почніть з + і коду країни. Наприклад: +48 600 123 456</p>
+                  <p class="form__hint" id="attendee-phone-hint">Лише щоб звʼязатися щодо цього бронювання. Почніть з + і коду країни. Наприклад: +48 600 123 456</p>
                   <div class="form__errors" aria-live="polite">
                     <p class="form__error" id="attendee-phone-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть номер телефону</p>
                     <p class="form__error" id="attendee-phone-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть номер телефону, що починається з + і коду країни. Наприклад: +48 600 123 456</p>
@@ -296,16 +296,16 @@
               <fieldset class="booking-form__group for-other" id="booker" hidden>
                 <legend>Ваші дані (того, хто бронює)</legend>
                 <div class="form__field" id="field-booker-name">
-                  <label for="booker-name">Ім’я та прізвище <span class="form__required">(обов’язково)</span></label>
+                  <label for="booker-name">Імʼя та прізвище <span class="form__required">(обовʼязково)</span></label>
                   <input id="booker-name" name="booker_name" type="text" autocomplete="name" required aria-describedby="booker-name-hint" data-check="name">
                   <p class="form__hint" id="booker-name-hint">Наприклад: Олена Шевченко</p>
                   <div class="form__errors" aria-live="polite">
-                    <p class="form__error" id="booker-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть ім’я та прізвище</p>
-                    <p class="form__error" id="booker-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
+                    <p class="form__error" id="booker-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть імʼя та прізвище</p>
+                    <p class="form__error" id="booker-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Імʼя може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
                   </div>
                 </div>
                 <div class="form__field" id="field-booker-email">
-                  <label for="booker-email">Електронна пошта <span class="form__required">(обов’язково)</span></label>
+                  <label for="booker-email">Електронна пошта <span class="form__required">(обовʼязково)</span></label>
                   <input id="booker-email" name="booker_email" type="email" autocomplete="email" required aria-describedby="booker-email-hint" spellcheck="false">
                   <p class="form__hint" id="booker-email-hint">Сюди ми надішлемо копію підтвердження. Наприклад: ivan.kovalenko@example.com</p>
                   <div class="form__errors" aria-live="polite">
@@ -318,8 +318,8 @@
               <fieldset class="form__consent">
                 <legend>Як ми використовуємо ці дані</legend>
                 <ul class="form__consent-info">
-                  <li>Лише для цього бронювання: щоб надіслати підтвердження і зв’язатися, якщо захід зміниться.</li>
-                  <li>Їх бачать лише працівники Hubu. Ми ніколи їх не передаємо і не продаємо.</li>
+                  <li>Лише для цього бронювання: щоб надіслати підтвердження і звʼязатися, якщо захід зміниться.</li>
+                  <li>Їх бачать лише працівники Hub. Ми ніколи їх не передаємо і не продаємо.</li>
                   <li>Ми видаляємо їх через 30 днів після заходу.</li>
                   <li>Ви будь-коли можете попросити переглянути, змінити чи видалити їх.</li>
                 </ul>
@@ -327,7 +327,7 @@
                 <div class="form__field" id="field-consent-privacy">
                   <div class="form__check">
                     <input id="consent-privacy" name="consent_privacy" type="checkbox" value="yes" required>
-                    <label for="consent-privacy">Я приймаю політику конфіденційності й погоджуюся, щоб Hub використав ці дані для цього бронювання. <span class="form__required">(обов’язково)</span></label>
+                    <label for="consent-privacy">Я приймаю політику конфіденційності й погоджуюся, щоб Hub використав ці дані для цього бронювання. <span class="form__required">(обовʼязково)</span></label>
                   </div>
                   <div class="form__errors" aria-live="polite">
                     <p class="form__error" id="consent-privacy-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Позначте це поле, щоб прийняти політику конфіденційності</p>
@@ -337,7 +337,7 @@
                 <div class="form__field" id="field-consent-attendee">
                   <div class="form__check">
                     <input id="consent-attendee" name="consent_attendee" type="checkbox" value="yes" required>
-                    <label for="consent-attendee">Людина, для якої я бронюю, погоджується на це бронювання і на використання її даних Hubом. <span class="form__required">(обов’язково)</span></label>
+                    <label for="consent-attendee">Людина, для якої я бронюю, погоджується на це бронювання і на те, що Hub використає її дані. <span class="form__required">(обовʼязково)</span></label>
                   </div>
                   <div class="form__errors" aria-live="polite">
                     <p class="form__error" id="consent-attendee-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Позначте це поле, щоб підтвердити згоду цієї людини</p>
@@ -347,7 +347,7 @@
                 <div class="form__field" id="field-consent-news">
                   <div class="form__check">
                     <input id="consent-news" name="consent_news" type="checkbox" value="yes">
-                    <label for="consent-news">Надсилайте мені листи про нові заходи (необов’язково). Я можу відмовитися від них будь-коли.</label>
+                    <label for="consent-news">Надсилайте мені листи про нові заходи (необовʼязково). Я можу відмовитися від них будь-коли.</label>
                   </div>
                 </div>
               </fieldset>
@@ -389,7 +389,7 @@
                 <div class="booking-review__person">
                   <h4>Людина, яка прийде</h4>
                   <dl class="booking-review">
-                    <div><dt>Ім’я та прізвище:</dt><dd class="show-attendee-name"></dd></div>
+                    <div><dt>Імʼя та прізвище:</dt><dd class="show-attendee-name"></dd></div>
                     <div><dt>Електронна пошта:</dt><dd class="show-attendee-email"></dd></div>
                     <div><dt>Номер телефону:</dt><dd class="show-attendee-phone"></dd></div>
                   </dl>
@@ -397,7 +397,7 @@
                 <div class="booking-review__person for-other" hidden>
                   <h4>Людина, яка бронює</h4>
                   <dl class="booking-review">
-                    <div><dt>Ім’я та прізвище:</dt><dd class="show-booker-name"></dd></div>
+                    <div><dt>Імʼя та прізвище:</dt><dd class="show-booker-name"></dd></div>
                     <div><dt>Електронна пошта:</dt><dd class="show-booker-email"></dd></div>
                   </dl>
                 </div>
@@ -451,12 +451,12 @@
           <section class="booking-guide" aria-labelledby="guide-title">
             <h2 id="guide-title">Як забронювати</h2>
             <p class="booking-guide__text" data-step="1">Оберіть захід, дату і час, а також для кого місце. Якщо ви перейшли зі сторінки заходу, його вже обрано – ви все одно можете його змінити.</p>
-            <p class="booking-guide__text" data-step="2">Введіть ім’я, електронну пошту й номер телефону людини, яка прийде. Якщо бронюєте для іншої людини, додайте також своє ім’я та пошту.</p>
+            <p class="booking-guide__text" data-step="2">Введіть імʼя, електронну пошту й номер телефону людини, яка прийде. Якщо бронюєте для іншої людини, додайте також своє імʼя та пошту.</p>
             <p class="booking-guide__text" data-step="3">Перевірте все. Натисніть «Змінити», щоб щось виправити, а потім «Надіслати бронювання».</p>
             <details class="booking-guide__more">
               <summary>Чого очікувати</summary>
               <ul>
-                <li>Ми просимо лише ім’я, електронну пошту й номер телефону – нічого більше.</li>
+                <li>Ми просимо лише імʼя, електронну пошту й номер телефону – нічого більше.</li>
                 <li>Що взяти з собою, вказано на сторінці кожного заходу і в листі з підтвердженням.</li>
                 <li>Не поспішайте. Нічого не зникне, якщо ви повернетеся на крок назад.</li>
                 <li>Після надсилання ви одразу отримаєте лист із підтвердженням і посиланням для скасування.</li>
