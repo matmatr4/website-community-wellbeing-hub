@@ -205,66 +205,18 @@
 
 
 /* -------------------------------------------------------------------------------------
-   5. Errors (Errors and validation row)
-   Red border, red message with a warning icon under the field, error summary at the top
+   5. Errors – the red border, messages and error summary are shared with the contact form
+   (style.css, 15. Forms). Only the parts used by the booking form are here.
 */
 
-.form__error {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin: var(--space-1) 0 0;
-  font-size: var(--text-small);
-  font-weight: var(--font-bold);
-  color: var(--color-red);
-}
-
-.form__error .icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.form__field--error input,
+/* Dropdowns get their border in section 4 (after style.css), so the red border is set again here */
 .form__field--error select {
   border-color: var(--color-red);
-}
-
-.form__field--error input[type="checkbox"] {
-  outline: 2px solid var(--color-red);
-  outline-offset: 2px;
 }
 
 /* Radio buttons keep their own colour; only a round red ring is added around them */
 .form .form__field--error input[type="radio"] {
   box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-red);
-}
-
-/* Error summary – red box at the top with links to each field */
-.error-summary {
-  margin-bottom: var(--space-3);
-  padding: var(--space-3);
-  background-color: var(--color-white);
-  border: 3px solid var(--color-red);
-  border-radius: var(--radius);
-}
-
-.error-summary__title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin-bottom: var(--space-1);
-  font-size: var(--text-h3);
-  color: var(--color-red);
-}
-
-.error-summary ul {
-  margin: 0;
-  padding-left: var(--space-3);
-}
-
-.error-summary a {
-  color: var(--color-red);
-  font-weight: var(--font-bold);
 }
 
 /* Double-booking warning in step 3 */

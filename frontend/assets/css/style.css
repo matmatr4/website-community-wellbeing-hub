@@ -638,6 +638,68 @@ a:hover {
 }
 
 
+/* Errors (booking and contact forms) – red border, red message with a warning icon under the field,
+   and an error summary at the top with a link to each field. Colour is never the only sign */
+.form__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  font-weight: var(--font-bold);
+  color: var(--color-red);
+}
+
+/* display: flex above would show hidden messages, so hidden ones are switched off again here */
+.form__error[hidden] {
+  display: none;
+}
+
+.form__error .icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form__field--error input,
+.form__field--error select,
+.form__field--error textarea {
+  border-color: var(--color-red);
+}
+
+.form__field--error input[type="checkbox"] {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* Error summary – red box at the top with links to each field */
+.error-summary {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-white);
+  border: 3px solid var(--color-red);
+  border-radius: var(--radius);
+}
+
+.error-summary__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+  font-size: var(--text-h3);
+  color: var(--color-red);
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: var(--space-3);
+}
+
+.error-summary a {
+  color: var(--color-red);
+  font-weight: var(--font-bold);
+}
+
+
 /* -------------------------------------------------------------------------------------
    16. Breadcrumbs
    "Home › Help › FAQ" – shown on pages below the main menu

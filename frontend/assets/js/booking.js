@@ -4,7 +4,7 @@
 //   - shows one step at a time and updates the progress indicator and booking guide
 //   - picks the event (and the date, if the link has one) from the link: booking/?event=yoga-0206 or ?event=yoga
 //   - shows the dates for the chosen event, and the extra fields for "someone else"
-//   - checks the fields when you leave them or press Next / Send (shows the error messages)
+//   - checks the fields when you leave them after typing, or press Next / Send (shows the error messages)
 //   - fills in the running summary (from step 2, updated when Next is pressed) and the "Check your booking" step
 //   - keeps what was typed while the browser tab is open (sessionStorage), so nothing is lost
 //   - shows the confirmation after Send booking (the backend will send the emails later)
@@ -16,6 +16,10 @@
 // -------------------------------------------------------------------------------------
 
 const form = document.getElementById("booking-form");
+// This file checks the form itself, so the browser's own error pop-ups are switched off.
+// (If this file doesn't load, the browser's checks still work.)
+form.noValidate = true;
+
 const steps = [document.getElementById("step-1"), document.getElementById("step-2"), document.getElementById("step-3")];
 const progress = [document.getElementById("progress-1"), document.getElementById("progress-2"), document.getElementById("progress-3")];
 const guideTexts = document.querySelectorAll(".booking-guide__text");
@@ -169,6 +173,27 @@ function updateSummary() {
 // Each field has its error messages already in the HTML, hidden:
 //   <p class="form__error" id="attendee-email-required">  – the field is empty
 //   <p class="form__error" id="attendee-email-format">    – the field is filled in wrongly
+//
+// What is checked on this page:
+//   Step 1
+//     Event                          – must be chosen
+//     Date and time                  – must be chosen
+//     Myself / Someone else          – one must be chosen
+//   Step 2
+//     Full name (person coming)      – required, name rule
+//     Email address (person coming)  – required, email rule
+//     Phone number (person coming)   – required, phone rule
+//     Full name (person booking)     – required, name rule   (only for "Someone else")
+//     Email address (person booking) – required, email rule  (only for "Someone else")
+//     Privacy policy box             – must be ticked
+//     "The person agrees" box        – must be ticked        (only for "Someone else")
+//     Emails about new events box    – optional, not checked
+// The rules (below):
+//   name rule  – letters in any language, spaces, hyphens, apostrophes and dots, starting with a letter
+//   email rule – something@something.something
+//   phone rule – + and the country code, then 9 to 15 digits in total (spaces, dashes and brackets are ignored)
+//
+// The same rules are in contact.js – if you change a rule here, change it there too.
 // -------------------------------------------------------------------------------------
 
 // Letters in any language (also Polish and Ukrainian), spaces, hyphens, apostrophes and dots
@@ -189,7 +214,10 @@ function problemWith(field) {
 
   const value = field.value.trim();
   if (value === "") {
-    return "required";
+    if (field.required) {
+      return "required";
+    }
+    return "";   // an optional field (like the phone number on the contact page) can be empty
   }
   if (field.dataset.check === "name" && !namePattern.test(value)) {
     return "format";
@@ -204,22 +232,24 @@ function problemWith(field) {
 }
 
 // Shows or hides the error messages under one field.
-// errorId is the start of the error messages' ids (e.g. "attendee-email"), problem is "required", "format" or ""
+// errorId is the start of the error messages' ids (e.g. "attendee-email"), problem is "required", "format" or "".
+// It's passed separately from the field because some fields share one set of messages: the date lists all use
+// "session-…" and both radio buttons use "who-…". (contact.js doesn't need this, so its showProblem has no errorId.)
 function showProblem(field, errorId, problem) {
   const required = document.getElementById(errorId + "-required");
   const format = document.getElementById(errorId + "-format");
   // The hint under the field (format example), e.g. "attendee-email-hint" or "session-hint"
-  let hint = document.getElementById(field.id + "-hint");
-  if (hint === null) {
-    hint = document.getElementById(errorId + "-hint");
-  }
+  const hint = document.getElementById(errorId + "-hint");
 
-  required.hidden = problem !== "required";
+  // Not every field has both messages (some have no "format" one)
+  if (required !== null) {
+    required.hidden = problem !== "required";
+  }
   if (format !== null) {
     format.hidden = problem !== "format";
   }
 
-  // Red border and warning icon (booking.css), and tell screen readers which message belongs to the field
+  // Red border (style.css), and tell screen readers which message belongs to the field
   document.getElementById("field-" + errorId).classList.toggle("form__field--error", problem !== "");
   if (problem === "") {
     field.removeAttribute("aria-invalid");
@@ -309,13 +339,14 @@ function checkStep(number) {
   return allFine;
 }
 
-// Error summary at the top: one line for each error message that is showing in this step
-function showErrorSummary(number) {
+// Error summary at the top: one line for each error message that is showing.
+// closest("[hidden]") looks at the message and every box around it, so a message counts as hidden
+// if it is hidden itself or sits in something hidden (another step, or the fields for "someone else").
+function showErrorSummary() {
   let anyErrors = false;
   for (const line of errorSummaryLines) {
     const message = document.getElementById(line.dataset.error);
-    const inThisStep = steps[number - 1].contains(message);   // steps are numbered 1–3, but the list starts at 0
-    line.hidden = !(inThisStep && !message.hidden);
+    line.hidden = message.closest("[hidden]") !== null;
     if (!line.hidden) {
       anyErrors = true;
     }
@@ -385,7 +416,7 @@ function next(number) {
     updateSummary();
     goToStep(number + 1, true);
   } else {
-    showErrorSummary(number);
+    showErrorSummary();
   }
 }
 
@@ -464,23 +495,20 @@ function whoChanged() {
 whoMe.addEventListener("change", whoChanged);
 whoOther.addEventListener("change", whoChanged);
 
-// Text fields: checked when you leave them; once an error shows, checked again while you type
-for (const field of document.querySelectorAll("#booking-form input[type=text], #booking-form input[type=email], #booking-form input[type=tel]")) {
-  field.addEventListener("blur", function () {
+// Details and consent boxes: each one is checked when it changes.
+// "change" fires when you leave a text field after typing in it, or when you tick or untick a box.
+// A field that already shows an error is also checked while typing, so the error goes away as soon
+// as it's fixed (otherwise it would vanish on the next click and move the page under the mouse).
+const fieldIds = ["attendee-name", "attendee-email", "attendee-phone", "booker-name", "booker-email", "consent-privacy", "consent-attendee"];
+for (const id of fieldIds) {
+  const field = document.getElementById(id);
+  field.addEventListener("change", function () {
     checkField(field);
   });
   field.addEventListener("input", function () {
     if (field.getAttribute("aria-invalid") === "true") {
       checkField(field);
     }
-  });
-}
-
-// Consent boxes: checked when ticked or unticked
-for (const id of ["consent-privacy", "consent-attendee"]) {
-  const box = document.getElementById(id);
-  box.addEventListener("change", function () {
-    checkField(box);
   });
 }
 
@@ -499,6 +527,8 @@ for (const line of errorSummaryLines) {
     event.preventDefault();
     // The link is "#attendee-email" – remove the # to get the field's id
     const field = document.getElementById(link.getAttribute("href").slice(1));
+    // "Choose a date and time" links to the empty placeholder list, but once an event is chosen
+    // that event's own date list is the one showing, so focus goes there instead
     if (field.id === "session-placeholder" && currentSessionSelect() !== null) {
       currentSessionSelect().focus();
     } else {
@@ -518,16 +548,18 @@ for (const line of errorSummaryLines) {
 // When the backend is ready:
 //   1. add action="/bookings" (its address) to the <form>
 //   2. send the form with fetch(form.action, { method: "POST", body: new FormData(form) })
-//      where the "nothing is sent yet" line is, and only show the confirmation if it worked
+//      after the safety check below, and only show the confirmation if it worked
 //      (otherwise show a "Your booking could not be sent" message)
 //   3. the backend checks everything again (same rules as section 5), checks the date isn't full
 //      or already booked by this email, saves the booking and sends the confirmation email
 // -------------------------------------------------------------------------------------
 
 form.addEventListener("submit", function (event) {
+  // Stop the browser sending the form and reloading the page – this file decides what happens instead
+  event.preventDefault();
+
   // Pressing Enter in a field also sends the form. Before step 3 it works like Next instead.
   if (currentStep !== 3) {
-    event.preventDefault();
     next(currentStep);
     return;
   }
@@ -536,14 +568,13 @@ form.addEventListener("submit", function (event) {
   // If something is missing, go back to that step and show what's wrong.
   for (const number of [1, 2]) {
     if (!checkStep(number)) {
-      event.preventDefault();
       goToStep(number, true);
-      showErrorSummary(number);
+      showErrorSummary();
       return;
     }
   }
 
-  event.preventDefault();   // nothing is sent yet – remove this line when the backend is ready
+  // (When the backend is ready, the form is sent here with fetch – see the comment above)
 
   // Remember this date as booked, for the double-booking warning
   const session = chosenSession();

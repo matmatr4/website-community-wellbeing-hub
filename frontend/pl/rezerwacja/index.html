@@ -168,7 +168,7 @@
 
           <!-- Sent to the backend later. Every field's name is what the backend receives, e.g. session=yoga-0213.
                "lang" tells the backend which language to write the confirmation email in. -->
-          <form class="form booking-form" id="booking-form" method="post" novalidate>
+          <form class="form booking-form" id="booking-form" method="post">
             <input type="hidden" name="lang" value="pl">
 
             <!-- Step 1 – event, date and time, and who the booking is for -->
@@ -234,15 +234,15 @@
                 </div>
               </div>
 
-              <fieldset class="form__field form__group" id="field-who" aria-describedby="who-hint">
+              <fieldset class="form__field form__group" id="field-who">
                 <legend>Dla kogo rezerwujesz? <span class="form__required">(wymagane)</span></legend>
                 <p class="form__hint" id="who-hint">Jeśli rezerwujesz dla innej osoby, poprosimy o jej dane i Twoje.</p>
                 <div class="form__check">
-                  <input id="who-me" name="who" type="radio" value="me" required>
+                  <input id="who-me" name="who" type="radio" value="me" required aria-describedby="who-hint">
                   <label for="who-me">Dla siebie</label>
                 </div>
                 <div class="form__check">
-                  <input id="who-other" name="who" type="radio" value="other">
+                  <input id="who-other" name="who" type="radio" value="other" aria-describedby="who-hint">
                   <label for="who-other">Dla innej osoby</label>
                 </div>
                 <div class="form__errors" aria-live="polite">

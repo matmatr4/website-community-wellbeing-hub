@@ -127,7 +127,7 @@
 
       <div class="contact-layout">
 
-        <!-- Contact details – 2 x 2 cards; phone first, as some users (like Krystyna) prefer to call -->
+        <!-- Contact details – 2 x 2 cards; phone first, as some people prefer to call -->
         <section class="contact-details" aria-labelledby="details-title">
           <h2 id="details-title">Наші контакти</h2>
           <ul class="contact-list" role="list">
@@ -162,34 +162,68 @@
           </ul>
         </section>
 
-        <!-- Contact form – static for now; sending is added later with the backend.
-             Hints sit below each field and are linked to it with aria-describedby -->
+        <!-- Contact form – contact.js only checks the fields; nothing is sent anywhere.
+             Hints sit below each field and are linked to it with aria-describedby.
+             Every error message is already written here, hidden; contact.js shows the ones needed -->
         <section class="contact-form card" aria-labelledby="form-title">
           <h2 id="form-title">Напишіть нам</h2>
           <p>Ми відповімо електронною поштою.</p>
           <p class="contact-form__emergency">Не користуйтеся формою в екстреній ситуації. Телефонуйте 112 або перегляньте сторінку <a href="../../uk/ekstrena-dopomoha/"><strong>Екстрена допомога</strong></a>.</p>
 
+          <!-- Error summary – shown after pressing Send if something needs fixing, with a link to each field -->
+          <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+            <h3 class="error-summary__title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Виправте ці поля, щоб надіслати повідомлення</h3>
+            <ul>
+              <li data-error="contact-name-required" hidden><a href="#contact-name">Введіть ваше ім’я</a></li>
+              <li data-error="contact-name-format" hidden><a href="#contact-name">Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</a></li>
+              <li data-error="contact-email-required" hidden><a href="#contact-email">Введіть електронну пошту</a></li>
+              <li data-error="contact-email-format" hidden><a href="#contact-email">Введіть адресу з @ і крапкою. Наприклад: imya@example.com</a></li>
+              <li data-error="contact-phone-format" hidden><a href="#contact-phone">Введіть номер телефону, що починається з + і коду країни. Наприклад: +48 600 123 456</a></li>
+              <li data-error="contact-message-required" hidden><a href="#contact-message">Напишіть ваше повідомлення</a></li>
+              <li data-error="contact-consent-policy-required" hidden><a href="#contact-consent-policy">Позначте це поле, щоб прийняти політику конфіденційності</a></li>
+              <li data-error="contact-consent-store-required" hidden><a href="#contact-consent-store">Позначте це поле, щоб ми могли зберегти ваші дані для відповіді</a></li>
+            </ul>
+          </div>
+
+          <!-- "Thank you for your message" – shown by contact.js when everything is filled in correctly -->
+          <p class="contact-sent" id="contact-sent" tabindex="-1" hidden><img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Дякуємо за повідомлення. Ми відповімо електронною поштою.</p>
+
           <form class="form" id="contact-form" method="post">
-            <div class="form__field">
+            <div class="form__field" id="field-contact-name">
               <label for="contact-name">Ваше імʼя</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required data-check="name" aria-describedby="contact-name-hint">
+              <p class="form__hint" id="contact-name-hint">Наприклад: Олена Шевченко</p>
+              <div class="form__errors" aria-live="polite">
+                <p class="form__error" id="contact-name-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть ваше ім’я</p>
+                <p class="form__error" id="contact-name-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Ім’я може містити лише літери, пробіли, дефіси (-) та апострофи ('). Наприклад: Олена Шевченко</p>
+              </div>
             </div>
 
-            <div class="form__field">
+            <div class="form__field" id="field-contact-email">
               <label for="contact-email">Адреса електронної пошти</label>
               <input id="contact-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="contact-email-hint">
               <p class="form__hint" id="contact-email-hint">Наприклад: imya@example.com</p>
+              <div class="form__errors" aria-live="polite">
+                <p class="form__error" id="contact-email-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть електронну пошту</p>
+                <p class="form__error" id="contact-email-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть адресу з @ і крапкою. Наприклад: imya@example.com</p>
+              </div>
             </div>
 
-            <div class="form__field">
+            <div class="form__field" id="field-contact-phone">
               <label for="contact-phone">Номер телефону (необовʼязково)</label>
               <input id="contact-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="contact-phone-hint">
-              <p class="form__hint" id="contact-phone-hint">Якщо хочете, щоб ми вам передзвонили. Наприклад: 600 123 456</p>
+              <p class="form__hint" id="contact-phone-hint">Якщо хочете, щоб ми вам передзвонили. Почніть з + і коду країни. Наприклад: +48 600 123 456</p>
+              <div class="form__errors" aria-live="polite">
+                <p class="form__error" id="contact-phone-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Введіть номер телефону, що починається з + і коду країни. Наприклад: +48 600 123 456</p>
+              </div>
             </div>
 
-            <div class="form__field">
+            <div class="form__field" id="field-contact-message">
               <label for="contact-message">Ваше повідомлення</label>
               <textarea id="contact-message" name="message" rows="6" required></textarea>
+              <div class="form__errors" aria-live="polite">
+                <p class="form__error" id="contact-message-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Напишіть ваше повідомлення</p>
+              </div>
             </div>
 
             <!-- Privacy: what happens to the details, in short sentences, then two required consents
@@ -205,13 +239,23 @@
               </ul>
               <p class="form__consent-more">Усі подробиці у нашій <a href="../../uk/polityka-konfidentsiinosti/">політиці конфіденційності</a>.</p>
 
-              <div class="form__check">
-                <input id="contact-consent-policy" name="consent_policy" type="checkbox" required>
-                <label for="contact-consent-policy">Я приймаю політику конфіденційності.</label>
+              <div class="form__field" id="field-contact-consent-policy">
+                <div class="form__check">
+                  <input id="contact-consent-policy" name="consent_policy" type="checkbox" value="yes" required>
+                  <label for="contact-consent-policy">Я приймаю політику конфіденційності.</label>
+                </div>
+                <div class="form__errors" aria-live="polite">
+                  <p class="form__error" id="contact-consent-policy-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Позначте це поле, щоб прийняти політику конфіденційності</p>
+                </div>
               </div>
-              <div class="form__check">
-                <input id="contact-consent-store" name="consent_store" type="checkbox" required>
-                <label for="contact-consent-store">Я погоджуюся, щоб центр зберігав мої дані, щоб відповісти на моє повідомлення.</label>
+              <div class="form__field" id="field-contact-consent-store">
+                <div class="form__check">
+                  <input id="contact-consent-store" name="consent_store" type="checkbox" value="yes" required>
+                  <label for="contact-consent-store">Я погоджуюся, щоб центр зберігав мої дані, щоб відповісти на моє повідомлення.</label>
+                </div>
+                <div class="form__errors" aria-live="polite">
+                  <p class="form__error" id="contact-consent-store-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Позначте це поле, щоб ми могли зберегти ваші дані для відповіді</p>
+                </div>
               </div>
             </fieldset>
 
