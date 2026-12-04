@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/policy.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,7 +116,83 @@
   </header>
 
   <main id="main">
-    <!-- Accessibility statement page content goes here -->
+    <!-- Accessibility statement page: a long text page in plain language. "In short" at the top,
+         then links to each section, then the sections. No JavaScript. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../en/">Home</a></li>
+          <li>Help</li>
+          <li><a href="../../en/accessibility/" aria-current="page">Accessibility statement</a></li>
+        </ol>
+      </nav>
+
+      <h1 id="a11y-deklaracja">Accessibility statement</h1>
+      <p class="policy-updated">Last updated: <time datetime="2026-12-04">4 December 2026</time></p>
+      <p class="page__intro">We want everyone to be able to use this website, including people who use a screen reader, a keyboard or zoom.</p>
+
+      <!-- The main points first, for people who only read the top -->
+      <section class="policy-short" aria-labelledby="policy-short">
+        <h2 id="policy-short">In short</h2>
+        <ul>
+          <li>The website is partly accessible. Only the Google map on the Contact page may not be.</li>
+          <li>You can use it with a keyboard, a screen reader or zoom up to 400%.</li>
+          <li>If something doesn't work for you, tell us and we will help within 7 days.</li>
+        </ul>
+      </section>
+
+      <!-- Links to each section further down the page -->
+      <nav class="policy-toc" aria-labelledby="policy-toc">
+        <h2 id="policy-toc">On this page</h2>
+        <ol>
+          <li><a href="#about">About this statement</a></li>
+          <li><a href="#status">How accessible this website is</a></li>
+          <li><a href="#features">What you can do on this website</a></li>
+          <li><a href="#prepared">How we prepared this statement</a></li>
+          <li><a href="#a11y-kontakt">Feedback and contact details</a></li>
+          <li><a href="#a11y-architektura">Accessibility of our building</a></li>
+          <li><a href="#a11y-aplikacje">Mobile apps</a></li>
+        </ol>
+      </nav>
+
+      <section class="policy-section" aria-labelledby="about">
+        <h2 id="about">About this statement</h2>
+        <p id="a11y-wstep"><span id="a11y-podmiot">The Community Wellbeing Hub</span> is committed to making its website accessible, in line with the Polish Act of 4 April 2019 on the digital accessibility of websites and mobile applications of public bodies. This statement applies to the <a id="a11y-url" href="../../en/">Community Wellbeing Hub website</a>.</p><ul><li>Website published: <time id="a11y-data-publikacja" datetime="2026-12-04">4 December 2026</time></li><li>Last major update: <time id="a11y-data-aktualizacja" datetime="2026-12-04">4 December 2026</time></li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="status">
+        <h2 id="status">How accessible this website is</h2>
+        <p id="a11y-status">This website is partly compliant with the Act of 4 April 2019, because of the content listed below. It was built to meet WCAG 2.2 at level AA, which includes everything in WCAG 2.1 AA that the law asks for.</p><h3>Content that may not be accessible</h3><ul><li>The map on the <a href="../../en/contact/">Contact page</a> comes from Google, and we can't change how it works. The same page gives the address and opening hours as text, and a link to open the map in Google Maps.</li><li>Partner websites that we link to are not run by us, so this statement doesn't cover them.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="features">
+        <h2 id="features">What you can do on this website</h2>
+        <ul><li>Use every part of it with a keyboard only. The keyboard focus is always visible.</li><li>Skip straight to the main content with the first link on each page.</li><li>Zoom up to 200% without losing anything, and up to 400% without scrolling sideways.</li><li>Use a screen reader: pages have headings, form fields have labels, and images have descriptions where they matter.</li><li>Read the whole website in English, Polish or Ukrainian.</li><li>Take your time: nothing moves on its own, and there are no time limits. The booking form keeps what you have typed if you leave and come back in the same tab.</li><li>Rely on more than colour: errors and messages always have an icon and words too.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="prepared">
+        <h2 id="prepared">How we prepared this statement</h2>
+        <p>We prepared this statement on <time id="a11y-data-sporzadzenie" datetime="2026-12-04">4 December 2026</time> and last checked it on the same day. It is based on our own check of the website (self-assessment), using automatic tests with axe and manual tests with a keyboard and zoom.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-kontakt">
+        <h2 id="a11y-kontakt">Feedback and contact details</h2>
+        <p>If something on this website is hard to use, please tell us. Contact our <span id="a11y-osoba">accessibility coordinator</span> by email at <span id="a11y-email"><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></span> or by phone on <span id="a11y-telefon"><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></span>.</p><div id="a11y-procedura"><h3>Ask us to make something accessible</h3><p>Anyone can ask us to make this website, or part of it, accessible. In your request, please give:</p><ul><li>your name and how we can contact you</li><li>which page or part of the page you mean</li><li>how you would like to get the information, if you have a preference.</li></ul><p>We will reply as soon as we can, and within 7 days. If we need more time, we will tell you when we can do it, which will be within 2 months. If we can't make it accessible, we will offer you another way to get the information.</p><h3>If you are not happy with our reply</h3><p>You can send us a complaint in the same way. If you are still not happy after that, you can ask the Commissioner for Human Rights (<span lang="pl">Rzecznik Praw Obywatelskich</span>) for help: <a class="link-external" href="https://formularze.brpo.gov.pl/en" target="_blank" rel="noopener noreferrer">formularze.brpo.gov.pl <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (opens in a new tab)</span></a>.</p></div>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-architektura">
+        <h2 id="a11y-architektura">Accessibility of our building</h2>
+        <ul><li>The Community Wellbeing Hub is at ul. Przykładowa 1, 50-001 Wrocław. The entrance has no steps.</li><li>Staff at reception can help you find your way and get to the right room.</li><li>You can come in with an assistance dog.</li><li>If you need a Polish Sign Language interpreter, tell us at least 3 working days before your visit and we will arrange one free of charge.</li><li>Each event lists its own accessibility, for example step-free access or sign language. See the <a href="../../en/events/">Events page</a>.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-aplikacje">
+        <h2 id="a11y-aplikacje">Mobile apps</h2>
+        <p>The Hub doesn't have a mobile app.</p>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

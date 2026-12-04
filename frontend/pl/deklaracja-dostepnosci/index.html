@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/policy.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści głównej</a>
@@ -115,7 +116,83 @@
   </header>
 
   <main id="main">
-    <!-- Accessibility statement page content goes here -->
+    <!-- Deklaracja dostępności page: a long text page in plain language. "In short" at the top,
+         then links to each section, then the sections. No JavaScript. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+        <ol>
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li>Pomoc</li>
+          <li><a href="../../pl/deklaracja-dostepnosci/" aria-current="page">Deklaracja dostępności</a></li>
+        </ol>
+      </nav>
+
+      <h1 id="a11y-deklaracja">Deklaracja dostępności</h1>
+      <p class="policy-updated">Ostatnia aktualizacja: <time datetime="2026-12-04">4 grudnia 2026</time></p>
+      <p class="page__intro">Chcemy, aby z tej strony mógł korzystać każdy, także osoby, które używają czytnika ekranu, klawiatury lub powiększenia.</p>
+
+      <!-- The main points first, for people who only read the top -->
+      <section class="policy-short" aria-labelledby="policy-short">
+        <h2 id="policy-short">W skrócie</h2>
+        <ul>
+          <li>Strona jest częściowo dostępna. Niedostępna może być tylko mapa Google na stronie Kontakt.</li>
+          <li>Możesz z niej korzystać za pomocą klawiatury, czytnika ekranu lub powiększenia do 400%.</li>
+          <li>Jeśli coś nie działa, daj nam znać, a pomożemy w ciągu 7 dni.</li>
+        </ul>
+      </section>
+
+      <!-- Links to each section further down the page -->
+      <nav class="policy-toc" aria-labelledby="policy-toc">
+        <h2 id="policy-toc">Na tej stronie</h2>
+        <ol>
+          <li><a href="#about">O deklaracji</a></li>
+          <li><a href="#status">Stan dostępności cyfrowej</a></li>
+          <li><a href="#features">Co możesz zrobić na tej stronie</a></li>
+          <li><a href="#prepared">Przygotowanie deklaracji dostępności</a></li>
+          <li><a href="#a11y-kontakt">Informacje zwrotne i dane kontaktowe</a></li>
+          <li><a href="#a11y-architektura">Dostępność architektoniczna</a></li>
+          <li><a href="#a11y-aplikacje">Aplikacje mobilne</a></li>
+        </ol>
+      </nav>
+
+      <section class="policy-section" aria-labelledby="about">
+        <h2 id="about">O deklaracji</h2>
+        <p id="a11y-wstep"><span id="a11y-podmiot"><span lang="en">Community Wellbeing Hub</span></span> zobowiązuje się zapewnić dostępność swojej strony internetowej zgodnie z ustawą z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklaracja dostępności dotyczy <a id="a11y-url" href="../../pl/">strony internetowej <span lang="en">Community Wellbeing Hub</span></a>.</p><ul><li>Data publikacji strony internetowej: <time id="a11y-data-publikacja" datetime="2026-12-04">4 grudnia 2026</time></li><li>Data ostatniej istotnej aktualizacji: <time id="a11y-data-aktualizacja" datetime="2026-12-04">4 grudnia 2026</time></li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="status">
+        <h2 id="status">Stan dostępności cyfrowej</h2>
+        <p id="a11y-status">Strona internetowa jest częściowo zgodna z ustawą z dnia 4 kwietnia 2019 r. z powodu treści wymienionych poniżej. Została zbudowana zgodnie z WCAG 2.2 na poziomie AA, które obejmuje wszystkie wymagania WCAG 2.1 AA wskazane w ustawie.</p><h3>Treści, które mogą być niedostępne</h3><ul><li>Mapa na <a href="../../pl/kontakt/">stronie Kontakt</a> pochodzi od Google i nie mamy wpływu na jej działanie. Na tej samej stronie adres i godziny otwarcia są podane tekstem, jest też link, który otwiera mapę w Google Maps.</li><li>Strony partnerów, do których prowadzą linki, nie są prowadzone przez nas, więc ta deklaracja ich nie obejmuje.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="features">
+        <h2 id="features">Co możesz zrobić na tej stronie</h2>
+        <ul><li>Korzystać z całej strony tylko za pomocą klawiatury. Zaznaczenie z klawiatury jest zawsze widoczne.</li><li>Przejść od razu do treści głównej za pomocą pierwszego linku na każdej stronie.</li><li>Powiększyć stronę do 200% bez utraty treści i do 400% bez przewijania w bok.</li><li>Używać czytnika ekranu: strony mają nagłówki, pola formularzy mają etykiety, a ważne obrazy mają opisy.</li><li>Czytać całą stronę po angielsku, polsku lub ukraińsku.</li><li>Nie spieszyć się: nic nie porusza się samo i nie ma limitów czasu. Formularz rezerwacji pamięta, co wpisano, jeśli wyjdziesz i wrócisz w tej samej karcie.</li><li>Nie polegać tylko na kolorze: błędy i komunikaty zawsze mają też ikonę i opis słowami.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="prepared">
+        <h2 id="prepared">Przygotowanie deklaracji dostępności</h2>
+        <p>Deklarację sporządziliśmy <time id="a11y-data-sporzadzenie" datetime="2026-12-04">4 grudnia 2026</time> i tego samego dnia ostatnio ją sprawdziliśmy. Przygotowaliśmy ją na podstawie samooceny strony: testów automatycznych w axe i testów ręcznych z klawiaturą i powiększeniem.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-kontakt">
+        <h2 id="a11y-kontakt">Informacje zwrotne i dane kontaktowe</h2>
+        <p>Jeśli coś na tej stronie jest trudne w użyciu, daj nam znać. Skontaktuj się z naszym <span id="a11y-osoba">koordynatorem do spraw dostępności</span> mailowo: <span id="a11y-email"><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></span> lub telefonicznie: <span id="a11y-telefon"><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></span>.</p><div id="a11y-procedura"><h3>Żądanie zapewnienia dostępności</h3><p>Każdy ma prawo zażądać zapewnienia dostępności cyfrowej tej strony lub jej części. W żądaniu podaj:</p><ul><li>swoje imię i nazwisko oraz dane kontaktowe</li><li>o którą stronę lub jej część chodzi</li><li>w jaki sposób chcesz otrzymać informacje, jeśli masz preferencje.</li></ul><p>Odpowiemy niezwłocznie, nie później niż w ciągu 7 dni. Jeśli potrzebujemy więcej czasu, poinformujemy Cię, kiedy to zrobimy, nie później niż w ciągu 2 miesięcy. Jeśli nie możemy zapewnić dostępności, zaproponujemy inny sposób dostępu do informacji.</p><h3>Skargi</h3><p>Jeśli nie zgadzasz się z naszą odpowiedzią, możesz złożyć do nas skargę w ten sam sposób. Jeśli nadal masz zastrzeżenia, możesz poprosić o pomoc Rzecznika Praw Obywatelskich: <a class="link-external" href="https://formularze.brpo.gov.pl" target="_blank" rel="noopener noreferrer">formularze.brpo.gov.pl <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>.</p></div>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-architektura">
+        <h2 id="a11y-architektura">Dostępność architektoniczna</h2>
+        <ul><li><span lang="en">Community Wellbeing Hub</span> mieści się przy ul. Przykładowej 1, 50-001 Wrocław. Do wejścia nie prowadzą schody.</li><li>Pracownicy recepcji pomogą Ci się odnaleźć i dotrzeć do właściwej sali.</li><li>Możesz wejść z psem asystującym.</li><li>Jeśli potrzebujesz tłumacza polskiego języka migowego, daj nam znać co najmniej 3 dni robocze przed wizytą, a bezpłatnie go zapewnimy.</li><li>Przy każdym wydarzeniu podajemy jego dostępność, na przykład wejście bez schodów lub język migowy. Zobacz <a href="../../pl/wydarzenia/">stronę Wydarzenia</a>.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-aplikacje">
+        <h2 id="a11y-aplikacje">Aplikacje mobilne</h2>
+        <p>Hub nie ma aplikacji mobilnej.</p>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

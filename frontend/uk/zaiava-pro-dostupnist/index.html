@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/header.css">
   <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/policy.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -115,7 +116,83 @@
   </header>
 
   <main id="main">
-    <!-- Accessibility statement page content goes here -->
+    <!-- Заява про доступність page: a long text page in plain language. "In short" at the top,
+         then links to each section, then the sections. No JavaScript. -->
+    <div class="container page">
+
+      <!-- Breadcrumb: Help has no page of its own, so it is plain text -->
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
+        <ol>
+          <li><a href="../../uk/">Головна</a></li>
+          <li>Допомога</li>
+          <li><a href="../../uk/zaiava-pro-dostupnist/" aria-current="page">Заява про доступність</a></li>
+        </ol>
+      </nav>
+
+      <h1 id="a11y-deklaracja">Заява про доступність</h1>
+      <p class="policy-updated">Останнє оновлення: <time datetime="2026-12-04">4 грудня 2026</time></p>
+      <p class="page__intro">Ми хочемо, щоб цим сайтом міг користуватися кожен, зокрема люди, які використовують програму зчитування з екрана, клавіатуру чи збільшення.</p>
+
+      <!-- The main points first, for people who only read the top -->
+      <section class="policy-short" aria-labelledby="policy-short">
+        <h2 id="policy-short">Коротко</h2>
+        <ul>
+          <li>Сайт частково доступний. Недоступною може бути лише карта Google на сторінці «Контакти».</li>
+          <li>Ним можна користуватися за допомогою клавіатури, програми зчитування з екрана або збільшення до 400%.</li>
+          <li>Якщо щось не працює, повідомте нас, і ми допоможемо протягом 7 днів.</li>
+        </ul>
+      </section>
+
+      <!-- Links to each section further down the page -->
+      <nav class="policy-toc" aria-labelledby="policy-toc">
+        <h2 id="policy-toc">На цій сторінці</h2>
+        <ol>
+          <li><a href="#about">Про цю заяву</a></li>
+          <li><a href="#status">Наскільки доступний цей сайт</a></li>
+          <li><a href="#features">Що можна робити на цьому сайті</a></li>
+          <li><a href="#prepared">Як ми підготували цю заяву</a></li>
+          <li><a href="#a11y-kontakt">Зворотний звʼязок і контакти</a></li>
+          <li><a href="#a11y-architektura">Доступність будівлі</a></li>
+          <li><a href="#a11y-aplikacje">Мобільні застосунки</a></li>
+        </ol>
+      </nav>
+
+      <section class="policy-section" aria-labelledby="about">
+        <h2 id="about">Про цю заяву</h2>
+        <p id="a11y-wstep"><span id="a11y-podmiot"><span lang="en">Community Wellbeing Hub</span></span> зобовʼязується забезпечити доступність свого сайту відповідно до польського Закону від 4 квітня 2019 року про цифрову доступність сайтів і мобільних застосунків публічних органів. Ця заява стосується <a id="a11y-url" href="../../uk/">сайту <span lang="en">Community Wellbeing Hub</span></a>.</p><ul><li>Дата публікації сайту: <time id="a11y-data-publikacja" datetime="2026-12-04">4 грудня 2026</time></li><li>Дата останнього значного оновлення: <time id="a11y-data-aktualizacja" datetime="2026-12-04">4 грудня 2026</time></li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="status">
+        <h2 id="status">Наскільки доступний цей сайт</h2>
+        <p id="a11y-status">Цей сайт частково відповідає Закону від 4 квітня 2019 року через вміст, наведений нижче. Його створено відповідно до WCAG 2.2 на рівні AA, що охоплює всі вимоги WCAG 2.1 AA, яких вимагає закон.</p><h3>Вміст, який може бути недоступним</h3><ul><li>Карта на <a href="../../uk/kontakty/">сторінці «Контакти»</a> надходить від Google, і ми не можемо змінити те, як вона працює. На тій самій сторінці адресу й години роботи наведено текстом, а також є посилання, яке відкриває карту в Google Maps.</li><li>Сайти партнерів, на які ми даємо посилання, ведемо не ми, тому ця заява на них не поширюється.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="features">
+        <h2 id="features">Що можна робити на цьому сайті</h2>
+        <ul><li>Користуватися всім сайтом лише за допомогою клавіатури. Фокус клавіатури завжди видно.</li><li>Одразу перейти до основного вмісту за допомогою першого посилання на кожній сторінці.</li><li>Збільшити сторінку до 200% без втрати вмісту і до 400% без прокручування вбік.</li><li>Користуватися програмою зчитування з екрана: сторінки мають заголовки, поля форм мають підписи, а важливі зображення мають описи.</li><li>Читати весь сайт англійською, польською чи українською.</li><li>Не поспішати: ніщо не рухається саме, і немає обмежень у часі. Форма бронювання запамʼятовує введене, якщо ви вийдете й повернетеся в тій самій вкладці.</li><li>Не покладатися лише на колір: помилки й повідомлення завжди мають також значок і пояснення словами.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="prepared">
+        <h2 id="prepared">Як ми підготували цю заяву</h2>
+        <p>Ми підготували цю заяву <time id="a11y-data-sporzadzenie" datetime="2026-12-04">4 грудня 2026</time> і того самого дня востаннє її перевірили. Вона ґрунтується на нашій власній перевірці сайту (самооцінці): автоматичних тестах в axe і ручних тестах із клавіатурою та збільшенням.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-kontakt">
+        <h2 id="a11y-kontakt">Зворотний звʼязок і контакти</h2>
+        <p>Якщо чимось на цьому сайті важко користуватися, повідомте нас. Звʼяжіться з нашим <span id="a11y-osoba">координатором із питань доступності</span> електронною поштою: <span id="a11y-email"><a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a></span> або телефоном: <span id="a11y-telefon"><a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a></span>.</p><div id="a11y-procedura"><h3>Запит на забезпечення доступності</h3><p>Кожен може попросити нас зробити доступним цей сайт або його частину. У запиті вкажіть:</p><ul><li>своє імʼя та прізвище і як з вами звʼязатися</li><li>про яку сторінку чи її частину йдеться</li><li>як ви хочете отримати інформацію, якщо маєте побажання.</li></ul><p>Ми відповімо якнайшвидше, не пізніше ніж за 7 днів. Якщо нам потрібно більше часу, ми повідомимо, коли зможемо це зробити, – не пізніше ніж за 2 місяці. Якщо ми не можемо забезпечити доступність, то запропонуємо інший спосіб отримати інформацію.</p><h3>Якщо вас не влаштовує наша відповідь</h3><p>Ви можете надіслати нам скаргу так само. Якщо й після цього вас щось не влаштовує, можна звернутися по допомогу до Уповноваженого з прав людини (<span lang="pl">Rzecznik Praw Obywatelskich</span>): <a class="link-external" href="https://formularze.brpo.gov.pl/en" target="_blank" rel="noopener noreferrer">formularze.brpo.gov.pl <img class="icon" src="../../assets/icons/ocean/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (відкривається в новій вкладці)</span></a>.</p></div>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-architektura">
+        <h2 id="a11y-architektura">Доступність будівлі</h2>
+        <ul><li><span lang="en">Community Wellbeing Hub</span> розташований за адресою ul. Przykładowa 1, 50-001 Wrocław. До входу не ведуть сходи.</li><li>Працівники рецепції допоможуть зорієнтуватися і дістатися потрібної кімнати.</li><li>Можна заходити із собакою-помічником.</li><li>Якщо вам потрібен перекладач польської жестової мови, повідомте нас щонайменше за 3 робочі дні до візиту, і ми безкоштовно його забезпечимо.</li><li>Для кожного заходу вказано його доступність, наприклад вхід без сходів чи жестову мову. Див. <a href="../../uk/zakhody/">сторінку «Заходи»</a>.</li></ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="a11y-aplikacje">
+        <h2 id="a11y-aplikacje">Мобільні застосунки</h2>
+        <p>Hub не має мобільного застосунку.</p>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

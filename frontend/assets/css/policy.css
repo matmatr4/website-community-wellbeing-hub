@@ -1,0 +1,100 @@
+/* -------------------------------------------------------------------------------------
+   Privacy policy and accessibility statement – only loaded on those six pages
+   Long text pages, so every line is kept to a readable width.
+   1. Title and date   2. "In short" box   3. List of sections   4. Sections
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. Title and last updated date.
+   Some titles have one very long word (Ukrainian "конфіденційності"), which is split with a hyphen on narrow phones.
+*/
+
+h1 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* The date sits right under the title, in the quieter blue-grey */
+
+.policy-updated {
+  margin-top: calc(var(--space-1) * -1);
+  color: var(--color-blue-grey);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. "In short" – the main points in a pale-sky box, so they are seen first
+*/
+
+.policy-short {
+  max-width: 65ch;
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+.policy-short h2 {
+  margin-top: 0;
+}
+
+.policy-short ul {
+  margin-bottom: 0;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. List of sections – links that jump down the page
+*/
+
+.policy-toc {
+  margin-top: var(--space-5);
+}
+
+.policy-toc ol {
+  margin-bottom: 0;
+}
+
+/* Each link is at least 44px tall, so it is easy to tap */
+.policy-toc a {
+  display: inline-block;
+  padding-block: 10px;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Sections – the same gap between each one, text kept to a readable width.
+   A jumped-to heading keeps a little space above it.
+*/
+
+.policy-section {
+  max-width: 65ch;
+  margin-top: var(--space-6);
+}
+
+.policy-section h2 {
+  scroll-margin-top: var(--space-3);
+}
+
+.policy-section h3 {
+  margin-top: var(--space-4);
+}
+
+.policy-section li + li {
+  margin-top: var(--space-1);
+}
+
+/* Long email addresses and web addresses wrap instead of sticking out */
+.policy-section a {
+  overflow-wrap: anywhere;
+}
+
+/* Links to other websites sit inside sentences here, so they wrap like normal text */
+.policy-section .link-external {
+  display: inline;
+}
+
+.policy-section .link-external .icon {
+  vertical-align: -0.2em;
+}
