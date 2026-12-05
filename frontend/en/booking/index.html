@@ -275,9 +275,9 @@
                   </div>
                 </div>
                 <div class="form__field" id="field-attendee-email">
-                  <label for="attendee-email">Email address <span class="form__required">(required)</span></label>
+                  <label for="attendee-email">Email address<span class="for-me"> <span class="form__required">(required)</span></span><span class="for-other" hidden> <span class="form__required">(optional)</span></span></label>
                   <input id="attendee-email" name="attendee_email" type="email" autocomplete="email" required aria-describedby="attendee-email-hint" spellcheck="false">
-                  <p class="form__hint" id="attendee-email-hint">We send the confirmation here. For example: anna.kowalska@example.com</p>
+                  <p class="form__hint" id="attendee-email-hint"><span class="for-me">We send the confirmation here. For example: anna.kowalska@example.com</span><span class="for-other" hidden>Optional, if they don't have an email address. We then send the confirmation only to you. For example: anna.kowalska@example.com</span></p>
                   <div class="form__errors" aria-live="polite">
                     <p class="form__error" id="attendee-email-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Enter an email address</p>
                     <p class="form__error" id="attendee-email-format" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Enter an email address with an @ and a dot. For example: anna.kowalska@example.com</p>
@@ -453,7 +453,7 @@
           <section class="booking-guide" aria-labelledby="guide-title">
             <h2 id="guide-title">Booking guide</h2>
             <p class="booking-guide__text" data-step="1">Choose the event, the date and time, and who the place is for. If you came from an event, it's already chosen – you can still change it.</p>
-            <p class="booking-guide__text" data-step="2">Enter the name, email address and phone number of the person coming. If you book for someone else, add your name and email too.</p>
+            <p class="booking-guide__text" data-step="2">Enter the name, email address and phone number of the person coming. If you book for someone else, add your name and email too. Their email is optional if they don't have one.</p>
             <p class="booking-guide__text" data-step="3">Check everything. Use Edit to change anything, then press Send booking.</p>
             <details class="booking-guide__more">
               <summary>What to expect</summary>
@@ -482,6 +482,7 @@
 
           <!-- The words for "not chosen yet", copied by booking.js into empty lines of the summary -->
           <p id="not-yet" hidden>Not chosen yet</p>
+          <p id="not-given" hidden>Not given</p>
         </aside>
       </div>
     </div>

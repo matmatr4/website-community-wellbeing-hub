@@ -64,6 +64,8 @@ const forMe = document.querySelectorAll(".for-me");
 const doubleBooking = document.getElementById("double-booking");
 // "Not chosen yet" in this language – shown in the summary until something is chosen
 const notYet = document.getElementById("not-yet").textContent;
+// "Not given" in this language – shown for the attendee's email when it was left empty (allowed when booking for someone else)
+const notGiven = document.getElementById("not-given").textContent;
 
 
 // -------------------------------------------------------------------------------------
@@ -129,6 +131,14 @@ function showWhoFor() {
   document.getElementById("booker").disabled = !whoOther.checked;
   document.getElementById("consent-attendee").disabled = !whoOther.checked;
 
+  // The attendee's email is only required when booking for yourself (someone else may not have one).
+  // If it already shows an error, it's checked again, so "Enter an email address" goes away when it's no longer needed.
+  const attendeeEmail = document.getElementById("attendee-email");
+  attendeeEmail.required = !whoOther.checked;
+  if (attendeeEmail.getAttribute("aria-invalid") === "true") {
+    checkField(attendeeEmail);
+  }
+
   for (const element of forOther) {
     element.hidden = !whoOther.checked;
   }
@@ -180,10 +190,13 @@ function updateSummary() {
   const fields = ["attendee-name", "attendee-email", "attendee-phone", "booker-name", "booker-email"];
   for (const id of fields) {
     const value = document.getElementById(id).value.trim();
-    if (value === "") {
-      show("show-" + id, notYet);
-    } else {
+    if (value !== "") {
       show("show-" + id, value);
+    } else if (id === "attendee-email" && whoOther.checked) {
+      // Someone else's email may be left empty on purpose
+      show("show-" + id, notGiven);
+    } else {
+      show("show-" + id, notYet);
     }
   }
 
@@ -599,7 +612,7 @@ for (const line of errorSummaryLines) {
 // 9. Send booking – for now shows the confirmation; later the form is sent to the backend
 //
 // The form already sends everything the backend needs (field names in the HTML):
-//   lang, event, session (e.g. "yoga-0213" – the id the database saves), who ("me" / "other"), attendee_name, attendee_email, attendee_phone, booker_name, booker_email (only for "other"), consent_privacy, consent_attendee (only for "other"), consent_news ("yes" or not sent)
+//   lang, event, session (e.g. "yoga-0213" – the id the database saves), who ("me" / "other"), attendee_name, attendee_email (can be empty for "other"), attendee_phone, booker_name, booker_email (only for "other"), consent_privacy, consent_attendee (only for "other"), consent_news ("yes" or not sent)
 // When the backend is ready:
 //   1. add action="/bookings" (its address) to the <form>
 //   2. send the form with fetch(form.action, { method: "POST", body: new FormData(form) }) after the safety check below, and only show the confirmation if it worked (otherwise show a "Your booking could not be sent" message)
