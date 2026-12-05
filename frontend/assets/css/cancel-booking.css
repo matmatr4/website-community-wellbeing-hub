@@ -1,0 +1,180 @@
+/* -------------------------------------------------------------------------------------
+   Cancel your booking – only loaded on the three "Cancel your booking" pages
+   1. The box in the middle   2. The booking's details   3. Buttons   4. Warning pop-up   5. Answers
+*/
+
+
+/* -------------------------------------------------------------------------------------
+   1. The box in the middle – a card centred on the page, with space under the header
+*/
+
+.cancel-booking {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .cancel-booking {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+.cancel-booking__box {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .cancel-booking__box { padding: var(--space-5); }
+}
+
+.cancel-booking__box h1 {
+  margin-top: 0;
+}
+
+/* Focus is moved to the answer box by script; it doesn't need an outline of its own */
+.cancel-booking__box:focus {
+  outline: none;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   2. The booking's details – label above its value on phones, side by side from tablet
+*/
+
+.cancel-booking__details {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-pale-sky);
+  border-radius: var(--radius);
+}
+
+.cancel-booking__row {
+  padding: var(--space-1) 0;
+}
+
+.cancel-booking__row + .cancel-booking__row {
+  border-top: 1px solid var(--color-white);
+}
+
+.cancel-booking__row dd {
+  margin: 0;
+  font-weight: var(--font-bold);
+  /* A long email address wraps instead of sticking out */
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .cancel-booking__row {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: var(--space-2);
+  }
+}
+
+
+/* -------------------------------------------------------------------------------------
+   3. Buttons – side by side, stacked on narrow phones.
+   The cancelling buttons are red, so they can't be mistaken for the usual yellow "go ahead" buttons.
+*/
+
+.cancel-booking__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.btn--danger {
+  color: var(--color-white);
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+}
+
+.btn--danger:hover {
+  color: var(--color-white);
+  background-color: var(--color-ocean);
+  border-color: var(--color-ocean);
+}
+
+
+/* -------------------------------------------------------------------------------------
+   4. Warning pop-up – red top border and warning icon (colour never on its own)
+*/
+
+.cancel-dialog {
+  width: min(32rem, calc(100% - 2 * var(--space-2)));
+  padding: var(--space-4) var(--space-3);
+  color: var(--color-ocean);
+  background-color: var(--color-white);
+  border: 0;
+  border-top: 6px solid var(--color-red);
+  border-radius: var(--radius);
+}
+
+/* The page behind the pop-up */
+.cancel-dialog::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.cancel-dialog__title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: 0;
+  color: var(--color-red);
+}
+
+.cancel-dialog__title .icon {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+
+.cancel-dialog form {
+  margin: 0;
+}
+
+
+/* -------------------------------------------------------------------------------------
+   5. Answers – "Booking cancelled" in green, "We couldn't cancel" in red, each with its icon
+*/
+
+.cancel-booking__result {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+/* The icon stays next to the first line when the heading wraps on phones */
+.cancel-booking__result .icon {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+
+.cancel-booking__done {
+  border-top: 6px solid var(--color-green);
+}
+
+.cancel-booking__done .cancel-booking__result {
+  color: var(--color-green);
+}
+
+.cancel-booking__invalid {
+  border-top: 6px solid var(--color-red);
+}
+
+.cancel-booking__invalid .cancel-booking__result {
+  color: var(--color-red);
+}
+
+/* display: flex above would show them while hidden, so hidden switches them off again */
+.cancel-booking__box[hidden] {
+  display: none;
+}
+
+/* The long email address in the error boxes can't fit on a 320px phone in one piece, so it may break onto the next line */
+.cancel-booking__box a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}

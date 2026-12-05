@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odwołaj rezerwację - Community Wellbeing Hub Wrocław</title>
+  <meta name="description" content="Odwołaj rezerwację - Community Wellbeing Hub Wrocław: bezpłatne wydarzenia, grupy i usługi wsparcia we Wrocławiu.">
+
+  <!-- Language versions (replace with full https:// URLs once the site is hosted) -->
+  <link rel="alternate" hreflang="pl" href="../../pl/odwolaj-rezerwacje/">
+  <link rel="alternate" hreflang="en" href="../../en/cancel-booking/">
+  <link rel="alternate" hreflang="uk" href="../../uk/skasuvaty-broniuvannia/">
+  <link rel="alternate" hreflang="x-default" href="../../">
+  <!-- Not listed by search engines -->
+  <meta name="robots" content="noindex">
+
+  <!-- Marks that JS works, so the mobile menu can collapse (header.css) -->
+  <script>
+    // Add the class "js" to <html>. Runs before the page is drawn, so the mobile menu starts closed without flashing open first
+    document.documentElement.classList.add("js");
+  </script>
+
+  <!-- Menu button script – "defer" runs it after the page has loaded -->
+  <script src="../../assets/js/menu.js" defer></script>
+
+  <!-- Browser tab icon -->
+  <link rel="icon" href="../../assets/icons/logo/logo.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/header.css">
+  <link rel="stylesheet" href="../../assets/css/footer.css">
+  <link rel="stylesheet" href="../../assets/css/cancel-booking.css">
+  <script src="../../assets/js/cancel-booking.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści głównej</a>
+
+  <!-- Emergency signpost – on every page.
+       Links to other websites open in a new tab (target="_blank"); rel="noopener noreferrer" stops the
+       other site from controlling this tab, and hidden text tells screen-reader users about the new tab -->
+  <div class="emergency-banner" role="region" aria-label="Informacje alarmowe">
+    <div class="container">
+      <!-- Shorter wording below desktop width (1100px) so the banner doesn't fill the screen; only one version is shown and read out.
+           "Call 112" sits in a no-wrap span, so 112 never ends up alone on a line -->
+      <span class="emergency-banner__message">
+        <img class="icon" src="../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+        <span class="emergency-banner__long">To nie jest strona ratunkowa. W nagłym wypadku <span class="emergency-banner__call">dzwoń <a href="tel:112"><strong>112</strong></a></span></span>
+        <span class="emergency-banner__short">To nie jest strona ratunkowa. <span class="emergency-banner__call">Dzwoń <a href="tel:112"><strong>112</strong></a></span></span>
+      </span>
+      <span class="emergency-banner__divider" aria-hidden="true">|</span>
+      <a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">
+        Telefony zaufania
+        <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20">
+        <span class="visually-hidden">(otwiera się w nowej karcie)</span>
+      </a>
+      <span class="emergency-banner__divider" aria-hidden="true">|</span>
+      <a href="../../pl/pilna-pomoc/"><strong>Pilna pomoc</strong></a>
+    </div>
+  </div>
+
+  <!-- Language switcher – visible at every width, links to the same page in each language -->
+  <nav class="lang-bar" aria-label="Język">
+    <div class="container">
+      <ul>
+        <li><a href="../../pl/odwolaj-rezerwacje/" hreflang="pl" lang="pl" aria-current="true">PL<span class="visually-hidden"> - Polski</span></a></li>
+        <li><a href="../../en/cancel-booking/" hreflang="en" lang="en">EN<span class="visually-hidden"> - English</span></a></li>
+        <li><a href="../../uk/skasuvaty-broniuvannia/" hreflang="uk" lang="uk">UA<span class="visually-hidden"> - Українська</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a class="logo" href="../../pl/">
+        <img class="logo__mark" src="../../assets/icons/logo/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text" lang="en"><span>Community</span> <span>Wellbeing Hub</span></span>
+      </a>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary" href="../../pl/rezerwacja/">Zarezerwuj</a>
+        <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span class="menu-toggle__open">
+            <img class="icon" src="../../assets/icons/ocean/bars.svg" alt="" width="20" height="20">
+            Menu
+          </span>
+          <span class="menu-toggle__close">
+            <img class="icon" src="../../assets/icons/ocean/xmark.svg" alt="" width="20" height="20">
+            Zamknij
+          </span>
+        </button>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="Menu główne">
+        <ul class="main-nav__list">
+          <li><a href="../../pl/">Strona główna</a></li>
+          <li><a href="../../pl/wydarzenia/">Wydarzenia</a></li>
+          <li><a href="../../pl/uslugi/">Usługi</a></li>
+          <li><a href="../../pl/kontakt/">Kontakt</a></li>
+          <li><a href="../../pl/aktualnosci/">Aktualności</a></li>
+          <li><a href="../../pl/o-nas/">O nas</a></li>
+          <li>
+            <details class="nav-dropdown">
+              <summary class="nav-dropdown__toggle">
+                Pomoc
+                <img class="icon nav-dropdown__arrow" src="../../assets/icons/ocean/chevron-down.svg" alt="" width="20" height="20">
+              </summary>
+              <ul class="nav-dropdown__menu">
+                <li><a href="../../pl/najczestsze-pytania/">Najczęstsze pytania</a></li>
+                <li><a href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a></li>
+                <li><a href="../../pl/pilna-pomoc/">Pilna pomoc</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Cancel your booking: opened by the link in the confirmation email, which carries only a secret key (token) for the booking:
+         /en/cancel-booking/?token=…  (cancel-booking.js reads it, gets the booking's details from the backend and sends the cancellation)
+         The page opens on "This link doesn't work"; the question only replaces it once the backend has sent the booking's details.
+         1. The question with the booking's details   2. A warning pop-up after "Yes"
+         3. "Booking cancelled"   4. "This link doesn't work" – the boxes are shown and hidden by cancel-booking.js -->
+    <div class="container page cancel-booking">
+
+      <!-- 1. The question: is this the booking to cancel? Hidden until the backend has sent the details, which replace the "-" -->
+      <section class="card cancel-booking__box" id="cancel-question" aria-labelledby="cancel-title" hidden>
+        <h1 id="cancel-title">Odwołać rezerwację?</h1>
+        <p>Sprawdź, czy to rezerwacja, którą chcesz odwołać.</p>
+        <dl class="cancel-booking__details">
+          <div class="cancel-booking__row">
+            <dt>Wydarzenie</dt>
+            <dd class="show-event">-</dd>
+          </div>
+          <div class="cancel-booking__row">
+            <dt>Data</dt>
+            <dd class="show-date">-</dd>
+          </div>
+          <div class="cancel-booking__row">
+            <dt>Godzina</dt>
+            <dd class="show-time">-</dd>
+          </div>
+          <div class="cancel-booking__row">
+            <dt>Miejsce</dt>
+            <dd class="show-place">-</dd>
+          </div>
+          <div class="cancel-booking__row">
+            <dt>Rezerwacja dla</dt>
+            <dd class="show-name">-</dd>
+          </div>
+          <div class="cancel-booking__row">
+            <dt>Adres e-mail</dt>
+            <dd class="show-email">-</dd>
+          </div>
+          <div class="cancel-booking__row">
+            <dt>Numer rezerwacji</dt>
+            <dd class="show-reference">-</dd>
+          </div>
+        </dl>
+        <div class="cancel-booking__actions">
+          <button class="btn btn--danger" type="button" id="cancel-yes">Tak, odwołaj rezerwację</button>
+          <a class="btn" href="../../pl/">Zachowaj rezerwację</a>
+        </div>
+      </section>
+
+      <!-- 2. Warning pop-up after "Yes": cancelling can't be undone. "No, go back" closes it without JavaScript (form method="dialog") -->
+      <dialog class="cancel-dialog" id="cancel-warning" aria-labelledby="warning-title" aria-describedby="warning-text">
+        <h2 class="cancel-dialog__title" id="warning-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> Tego nie można cofnąć</h2>
+        <p id="warning-text">Twoje miejsce dostanie ktoś inny. Jeśli zmienisz zdanie, trzeba będzie zarezerwować ponownie, o ile zostaną wolne miejsca.</p>
+        <div class="cancel-booking__actions">
+          <button class="btn btn--danger" type="button" id="cancel-confirm">Tak, odwołaj moją rezerwację</button>
+          <form method="dialog">
+            <button class="btn" type="submit">Nie, wróć</button>
+          </form>
+        </div>
+      </dialog>
+
+      <!-- 3. Booking cancelled – shown when the backend says it worked -->
+      <section class="card cancel-booking__box cancel-booking__done" id="cancel-done" aria-labelledby="done-title" tabindex="-1" hidden>
+        <h1 class="cancel-booking__result" id="done-title"><img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="24" height="24"> Rezerwacja odwołana</h1>
+        <p>Twoja rezerwacja na wydarzenie „<span class="show-event">-</span>” (<span class="show-date">-</span>) została odwołana. Potwierdzenie wysłaliśmy na adres <span class="show-email">-</span>.</p>
+        <div class="cancel-booking__actions">
+          <a class="btn btn--primary" href="../../pl/wydarzenia/">Znajdź inne wydarzenie</a>
+          <a class="btn" href="../../pl/">Przejdź do strony głównej</a>
+        </div>
+      </section>
+
+      <!-- 4. The link doesn't work: no token in it, or no booking with that token (already cancelled, or the link was cut off).
+           Shown when the page opens, so it is what stays if the booking's details never arrive -->
+      <section class="card cancel-booking__box cancel-booking__invalid" id="cancel-invalid" aria-labelledby="invalid-title" tabindex="-1">
+        <h1 class="cancel-booking__result" id="invalid-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> Ten link nie działa</h1>
+        <p>Ta rezerwacja mogła już zostać odwołana albo link jest niepełny. Sprawdź link w e-mailu z potwierdzeniem albo skontaktuj się z nami pod numerem <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> lub <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>, a odwołamy ją za Ciebie.</p>
+        <div class="cancel-booking__actions">
+          <a class="btn btn--primary" href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a>
+          <a class="btn" href="../../pl/">Przejdź do strony głównej</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Placeholder contact details – replace with the Hub's real ones.
+             &nbsp; (non-breaking space) keeps the phone number on one line -->
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Kontakt z nami</h2>
+          <address class="footer-contact">
+            <ul class="footer-list">
+              <li>
+                <img class="icon" src="../../assets/icons/white/location-dot.svg" alt="" width="20" height="20">
+                <span>ul. Przykładowa 1<br>50-001 Wrocław</span>
+              </li>
+              <li>
+                <img class="icon" src="../../assets/icons/white/phone.svg" alt="" width="20" height="20">
+                <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a>
+              </li>
+              <li>
+                <img class="icon" src="../../assets/icons/white/envelope.svg" alt="" width="20" height="20">
+                <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>
+              </li>
+              <li>
+                <img class="icon" src="../../assets/icons/white/clock.svg" alt="" width="20" height="20">
+                <span>Od poniedziałku do piątku, od 9:00 do 17:00<br>W soboty od 10:00 do 14:00</span>
+              </li>
+            </ul>
+          </address>
+        </section>
+
+        <nav aria-labelledby="footer-pages">
+          <h2 id="footer-pages">Strony</h2>
+          <ul class="footer-list">
+            <li><a href="../../pl/">Strona główna</a></li>
+            <li><a href="../../pl/wydarzenia/">Wydarzenia</a></li>
+            <li><a href="../../pl/uslugi/">Usługi</a></li>
+            <li><a href="../../pl/rezerwacja/">Zarezerwuj wydarzenie</a></li>
+            <li><a href="../../pl/aktualnosci/">Aktualności i historie</a></li>
+            <li><a href="../../pl/o-nas/">O nas</a></li>
+            <li><a href="../../pl/kontakt/">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-help">
+          <h2 id="footer-help">Pomoc i informacje</h2>
+          <ul class="footer-list">
+            <li><a href="../../pl/najczestsze-pytania/">Najczęstsze pytania</a></li>
+            <li><a href="../../pl/jak-odwolac-rezerwacje/">Jak odwołać rezerwację</a></li>
+            <li><a href="../../pl/polityka-prywatnosci/">Polityka prywatności</a></li>
+            <li><a href="../../pl/deklaracja-dostepnosci/">Deklaracja dostępności</a></li>
+          </ul>
+        </nav>
+
+        <!-- Urgent help – red like the emergency banner and with the same links (112, crisis helplines, emergency help page),
+             so it is recognised as the same thing -->
+        <section class="footer-urgent" aria-labelledby="footer-urgent">
+          <h2 id="footer-urgent">
+            <img class="icon" src="../../assets/icons/white/triangle-exclamation.svg" alt="" width="20" height="20">
+            Potrzebujesz pilnej pomocy?
+          </h2>
+          <p>To nie jest strona ratunkowa.</p>
+          <ul class="footer-list">
+            <!-- Only the number is the link; the small phone icon comes after it, like the icon after "Crisis helplines" -->
+            <li>
+              Numer alarmowy:
+              <a href="tel:112"><strong>112</strong> <img class="icon footer-urgent__phone" src="../../assets/icons/white/phone.svg" alt="" width="16" height="16"></a>
+            </li>
+            <li>
+              <a href="https://findahelpline.com/countries/pl" target="_blank" rel="noopener noreferrer">
+                Telefony zaufania
+                <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20">
+                <span class="visually-hidden">(otwiera się w nowej karcie)</span>
+              </a>
+            </li>
+            <li><a href="../../pl/pilna-pomoc/"><strong>Pilna pomoc</strong></a></li>
+          </ul>
+        </section>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Community Wellbeing Hub, Wrocław</p>
+        <p>Ikony: <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener noreferrer">Font Awesome <img class="icon" src="../../assets/icons/white/arrow-up-right-from-square.svg" alt="" width="20" height="20"><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a> (CC BY 4.0)</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
