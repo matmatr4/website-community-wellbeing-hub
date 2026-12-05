@@ -168,6 +168,16 @@ function updateSummary() {
     show("show-cost", eventOption.dataset.cost);
   }
 
+  // How paying works: "free – nothing to pay" or "pay on the day at reception" (data-free is on the event's <option>)
+  const isFree = eventSelect.value !== "" && eventOption.dataset.free === "yes";
+  const isPaid = eventSelect.value !== "" && eventOption.dataset.free === "no";
+  for (const note of document.querySelectorAll(".pay-free")) {
+    note.hidden = !isFree;
+  }
+  for (const note of document.querySelectorAll(".pay-paid")) {
+    note.hidden = !isPaid;
+  }
+
   // Date and time (kept on the date's <option>)
   if (session === null) {
     show("show-date", notYet);
@@ -649,6 +659,8 @@ form.addEventListener("submit", function (event) {
     document.getElementById("done-name").textContent = document.getElementById("attendee-name").value.trim();
     document.getElementById("done-email").textContent = document.getElementById("attendee-email").value.trim();
   }
+  // "We've also sent a copy to the person coming" – only if they gave an email address
+  document.getElementById("done-copy").hidden = !whoOther.checked || document.getElementById("attendee-email").value.trim() === "";
 
   // Hide the form, mark every step as done, show the confirmation (the summary stays beside it)
   form.hidden = true;

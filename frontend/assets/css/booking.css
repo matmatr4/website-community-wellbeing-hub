@@ -319,6 +319,18 @@
   overflow-wrap: anywhere;
 }
 
+/* How paying works – a plain (not bold) line under the cost on step 3 and in the running summary, and a paragraph on the confirmation */
+.booking-list .booking-pay,
+.booking-review .booking-pay {
+  margin-top: 4px;
+  font-weight: var(--font-regular);
+}
+
+/* On step 3 the cost and its label share a line, so the note starts its own line under them */
+.booking-review .booking-pay {
+  flex-basis: 100%;
+}
+
 /* Label above its value (running summary) */
 .booking-list {
   margin: var(--space-2) 0 0;

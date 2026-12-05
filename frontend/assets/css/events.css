@@ -695,6 +695,13 @@
   .event-details__photo { aspect-ratio: 5 / 2; }
 }
 
+/* Desktop (details page only, not the pop-ups): the photo gets shorter on lower screens,
+   so the title, key information and "Book this event" fit on the first screen without scrolling.
+   100vh is the screen height; about 640px is everything else above the bottom of the Book button. */
+@media (min-width: 1024px) {
+  .page.event-details > .event-details__photo { max-height: max(140px, calc(100vh - 640px)); }
+}
+
 /* Key information (place, cost, group size, equipment) – label above each value: 2 columns, 4 on desktop */
 .event-details__info {
   display: grid;

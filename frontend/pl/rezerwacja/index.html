@@ -180,12 +180,12 @@
                 <label for="event">Wydarzenie <span class="form__required">(wymagane)</span></label>
                 <select id="event" name="event" required>
                   <option value="">Wybierz wydarzenie</option>
-                  <option value="toddlers" data-place="Hub, sala zabaw" data-cost="Bezpłatnie">Poranek dla rodziców i maluchów</option>
-                  <option value="stress" data-place="Online – link wyślemy e-mailem" data-cost="Bezpłatnie">Jak radzić sobie ze stresem (online)</option>
-                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Bezpłatnie">Grupa spacerowa</option>
-                  <option value="parents" data-place="Hub, sala 2" data-cost="Bezpłatnie">Grupa wsparcia dla samodzielnych rodziców</option>
-                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Bezpłatnie">Joga w parku</option>
-                  <option value="art" data-place="Hub, pracownia" data-cost="25 zł">Warsztaty arteterapii</option>
+                  <option value="toddlers" data-place="Hub, sala zabaw" data-cost="Bezpłatnie" data-free="yes">Poranek dla rodziców i maluchów</option>
+                  <option value="stress" data-place="Online – link wyślemy e-mailem" data-cost="Bezpłatnie" data-free="yes">Jak radzić sobie ze stresem (online)</option>
+                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Bezpłatnie" data-free="yes">Grupa spacerowa</option>
+                  <option value="parents" data-place="Hub, sala 2" data-cost="Bezpłatnie" data-free="yes">Grupa wsparcia dla samodzielnych rodziców</option>
+                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Bezpłatnie" data-free="yes">Joga w parku</option>
+                  <option value="art" data-place="Hub, pracownia" data-cost="25 zł" data-free="no">Warsztaty arteterapii</option>
                 </select>
                 <div class="form__errors" aria-live="polite">
                   <p class="form__error" id="event-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Wybierz wydarzenie</p>
@@ -378,7 +378,7 @@
                   <div><dt>Data:</dt><dd class="show-date"></dd></div>
                   <div><dt>Godzina:</dt><dd class="show-time"></dd></div>
                   <div><dt>Miejsce:</dt><dd class="show-place"></dd></div>
-                  <div><dt>Koszt:</dt><dd class="show-cost"></dd></div>
+                  <div><dt>Koszt:</dt><dd class="show-cost"></dd><dd class="booking-pay pay-free" hidden>To wydarzenie jest bezpłatne – nic nie płacisz, ani teraz, ani później.</dd><dd class="booking-pay pay-paid" hidden>Zapłacisz w dniu wydarzenia w recepcji, kartą lub gotówką. Teraz nic nie płacisz.</dd></div>
                   <div><dt>Rezerwacja dla:</dt><dd class="show-who"></dd></div>
                 </dl>
               </div>
@@ -425,7 +425,8 @@
               <img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Rezerwacja potwierdzona
             </h2>
             <p>Dziękujemy, <span id="done-name"></span>. Wysłaliśmy e-mail z potwierdzeniem na adres <span id="done-email"></span>.</p>
-            <p class="for-other" hidden>Kopię wysłaliśmy też osobie, która przyjdzie.</p>
+            <p id="done-copy" hidden>Kopię wysłaliśmy też osobie, która przyjdzie.</p>
+            <p class="booking-pay pay-free" hidden>To wydarzenie jest bezpłatne – nic nie płacisz, ani teraz, ani później.</p><p class="booking-pay pay-paid" hidden>Koszt: <span class="show-cost"></span>. Zapłacisz w dniu wydarzenia w recepcji, kartą lub gotówką. Teraz nic nie płacisz.</p>
 
             <h3>Co dalej</h3>
             <ul>
@@ -473,7 +474,7 @@
               <div><dt>Data</dt><dd class="show-date">Jeszcze nie wybrano</dd></div>
               <div><dt>Godzina</dt><dd class="show-time">Jeszcze nie wybrano</dd></div>
               <div><dt>Miejsce</dt><dd class="show-place">Jeszcze nie wybrano</dd></div>
-              <div><dt>Koszt</dt><dd class="show-cost">Jeszcze nie wybrano</dd></div>
+              <div><dt>Koszt</dt><dd class="show-cost">Jeszcze nie wybrano</dd><dd class="booking-pay pay-free" hidden>To wydarzenie jest bezpłatne – nic nie płacisz, ani teraz, ani później.</dd><dd class="booking-pay pay-paid" hidden>Zapłacisz w dniu wydarzenia w recepcji, kartą lub gotówką. Teraz nic nie płacisz.</dd></div>
               <div><dt>Rezerwacja dla</dt><dd class="show-who">Jeszcze nie wybrano</dd></div>
               <div><dt>Osoba, która przyjdzie</dt><dd class="show-attendee-name">Jeszcze nie wybrano</dd></div>
               <div class="for-other" hidden><dt>Osoba rezerwująca</dt><dd class="show-booker-name">Jeszcze nie wybrano</dd></div>

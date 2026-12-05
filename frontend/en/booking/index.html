@@ -180,12 +180,12 @@
                 <label for="event">Event <span class="form__required">(required)</span></label>
                 <select id="event" name="event" required>
                   <option value="">Choose an event</option>
-                  <option value="toddlers" data-place="Hub, play room" data-cost="Free">Parent and toddler morning</option>
-                  <option value="stress" data-place="Online – we email you the link" data-cost="Free">Coping with stress (online)</option>
-                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Free">Walking group</option>
-                  <option value="parents" data-place="Hub, room 2" data-cost="Free">Single parents&#x27; support group</option>
-                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Free">Park yoga</option>
-                  <option value="art" data-place="Hub, art studio" data-cost="25 zł">Art therapy workshop</option>
+                  <option value="toddlers" data-place="Hub, play room" data-cost="Free" data-free="yes">Parent and toddler morning</option>
+                  <option value="stress" data-place="Online – we email you the link" data-cost="Free" data-free="yes">Coping with stress (online)</option>
+                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Free" data-free="yes">Walking group</option>
+                  <option value="parents" data-place="Hub, room 2" data-cost="Free" data-free="yes">Single parents&#x27; support group</option>
+                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Free" data-free="yes">Park yoga</option>
+                  <option value="art" data-place="Hub, art studio" data-cost="25 zł" data-free="no">Art therapy workshop</option>
                 </select>
                 <div class="form__errors" aria-live="polite">
                   <p class="form__error" id="event-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Choose an event</p>
@@ -378,7 +378,7 @@
                   <div><dt>Date:</dt><dd class="show-date"></dd></div>
                   <div><dt>Time:</dt><dd class="show-time"></dd></div>
                   <div><dt>Place:</dt><dd class="show-place"></dd></div>
-                  <div><dt>Cost:</dt><dd class="show-cost"></dd></div>
+                  <div><dt>Cost:</dt><dd class="show-cost"></dd><dd class="booking-pay pay-free" hidden>This event is free – there's nothing to pay, now or later.</dd><dd class="booking-pay pay-paid" hidden>Pay on the day at reception, by card or cash. There's nothing to pay now.</dd></div>
                   <div><dt>Booking for:</dt><dd class="show-who"></dd></div>
                 </dl>
               </div>
@@ -425,7 +425,8 @@
               <img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Booking confirmed
             </h2>
             <p>Thank you, <span id="done-name"></span>. We've sent a confirmation email to <span id="done-email"></span>.</p>
-            <p class="for-other" hidden>We've also sent a copy to the person coming.</p>
+            <p id="done-copy" hidden>We've also sent a copy to the person coming.</p>
+            <p class="booking-pay pay-free" hidden>This event is free – there's nothing to pay, now or later.</p><p class="booking-pay pay-paid" hidden>Cost: <span class="show-cost"></span>. Pay on the day at reception, by card or cash. There's nothing to pay now.</p>
 
             <h3>What happens next</h3>
             <ul>
@@ -473,7 +474,7 @@
               <div><dt>Date</dt><dd class="show-date">Not chosen yet</dd></div>
               <div><dt>Time</dt><dd class="show-time">Not chosen yet</dd></div>
               <div><dt>Place</dt><dd class="show-place">Not chosen yet</dd></div>
-              <div><dt>Cost</dt><dd class="show-cost">Not chosen yet</dd></div>
+              <div><dt>Cost</dt><dd class="show-cost">Not chosen yet</dd><dd class="booking-pay pay-free" hidden>This event is free – there's nothing to pay, now or later.</dd><dd class="booking-pay pay-paid" hidden>Pay on the day at reception, by card or cash. There's nothing to pay now.</dd></div>
               <div><dt>Booking for</dt><dd class="show-who">Not chosen yet</dd></div>
               <div><dt>Person coming</dt><dd class="show-attendee-name">Not chosen yet</dd></div>
               <div class="for-other" hidden><dt>Person booking</dt><dd class="show-booker-name">Not chosen yet</dd></div>

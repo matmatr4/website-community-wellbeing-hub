@@ -180,12 +180,12 @@
                 <label for="event">Захід <span class="form__required">(обовʼязково)</span></label>
                 <select id="event" name="event" required>
                   <option value="">Оберіть захід</option>
-                  <option value="toddlers" data-place="Hub, ігрова кімната" data-cost="Безкоштовно">Ранок для батьків і малюків</option>
-                  <option value="stress" data-place="Онлайн – посилання надішлемо на пошту" data-cost="Безкоштовно">Як упоратися зі стресом (онлайн)</option>
-                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Безкоштовно">Група прогулянок</option>
-                  <option value="parents" data-place="Hub, кімната 2" data-cost="Безкоштовно">Група підтримки для батьків-одинаків</option>
-                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Безкоштовно">Йога в парку</option>
-                  <option value="art" data-place="Hub, студія" data-cost="25 zł">Майстерня арттерапії</option>
+                  <option value="toddlers" data-place="Hub, ігрова кімната" data-cost="Безкоштовно" data-free="yes">Ранок для батьків і малюків</option>
+                  <option value="stress" data-place="Онлайн – посилання надішлемо на пошту" data-cost="Безкоштовно" data-free="yes">Як упоратися зі стресом (онлайн)</option>
+                  <option value="walk" data-place="Bulwar Dunikowskiego" data-cost="Безкоштовно" data-free="yes">Група прогулянок</option>
+                  <option value="parents" data-place="Hub, кімната 2" data-cost="Безкоштовно" data-free="yes">Група підтримки для батьків-одинаків</option>
+                  <option value="yoga" data-place="Park Szczytnicki" data-cost="Безкоштовно" data-free="yes">Йога в парку</option>
+                  <option value="art" data-place="Hub, студія" data-cost="25 zł" data-free="no">Майстерня арттерапії</option>
                 </select>
                 <div class="form__errors" aria-live="polite">
                   <p class="form__error" id="event-required" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> Оберіть захід</p>
@@ -378,7 +378,7 @@
                   <div><dt>Дата:</dt><dd class="show-date"></dd></div>
                   <div><dt>Час:</dt><dd class="show-time"></dd></div>
                   <div><dt>Місце:</dt><dd class="show-place"></dd></div>
-                  <div><dt>Вартість:</dt><dd class="show-cost"></dd></div>
+                  <div><dt>Вартість:</dt><dd class="show-cost"></dd><dd class="booking-pay pay-free" hidden>Цей захід безкоштовний – нічого не потрібно платити ні зараз, ні пізніше.</dd><dd class="booking-pay pay-paid" hidden>Оплата в день заходу на рецепції, карткою або готівкою. Зараз нічого платити не потрібно.</dd></div>
                   <div><dt>Бронювання для:</dt><dd class="show-who"></dd></div>
                 </dl>
               </div>
@@ -425,7 +425,8 @@
               <img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Бронювання підтверджено
             </h2>
             <p>Дякуємо, <span id="done-name"></span>. Ми надіслали лист із підтвердженням на <span id="done-email"></span>.</p>
-            <p class="for-other" hidden>Копію ми також надіслали людині, яка прийде.</p>
+            <p id="done-copy" hidden>Копію ми також надіслали людині, яка прийде.</p>
+            <p class="booking-pay pay-free" hidden>Цей захід безкоштовний – нічого не потрібно платити ні зараз, ні пізніше.</p><p class="booking-pay pay-paid" hidden>Вартість: <span class="show-cost"></span>. Оплата в день заходу на рецепції, карткою або готівкою. Зараз нічого платити не потрібно.</p>
 
             <h3>Що далі</h3>
             <ul>
@@ -473,7 +474,7 @@
               <div><dt>Дата</dt><dd class="show-date">Ще не обрано</dd></div>
               <div><dt>Час</dt><dd class="show-time">Ще не обрано</dd></div>
               <div><dt>Місце</dt><dd class="show-place">Ще не обрано</dd></div>
-              <div><dt>Вартість</dt><dd class="show-cost">Ще не обрано</dd></div>
+              <div><dt>Вартість</dt><dd class="show-cost">Ще не обрано</dd><dd class="booking-pay pay-free" hidden>Цей захід безкоштовний – нічого не потрібно платити ні зараз, ні пізніше.</dd><dd class="booking-pay pay-paid" hidden>Оплата в день заходу на рецепції, карткою або готівкою. Зараз нічого платити не потрібно.</dd></div>
               <div><dt>Бронювання для</dt><dd class="show-who">Ще не обрано</dd></div>
               <div><dt>Людина, яка прийде</dt><dd class="show-attendee-name">Ще не обрано</dd></div>
               <div class="for-other" hidden><dt>Людина, яка бронює</dt><dd class="show-booker-name">Ще не обрано</dd></div>
