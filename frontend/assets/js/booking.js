@@ -406,6 +406,15 @@ function markProgress(i, isDone, isCurrent) {
   }
 }
 
+// Double-booking warning on step 3: shown if this email has already booked this date of this event.
+// There is no database yet, so for now the warning always stays hidden.
+// When the backend is ready, ask it here whether this date already has a booking with this email (attendee_email, or booker_email when that is empty), and show the warning if it does.
+// e.g.
+// fetch("/bookings/check?session=yoga-0213&email=anna.kowalska@example.com")
+function checkDoubleBooking() {
+  doubleBooking.hidden = true;
+}
+
 // Shows one step and updates everything around it; moveFocus moves keyboard focus to the step's heading
 function goToStep(number, moveFocus) {
   currentStep = number;
@@ -425,15 +434,9 @@ function goToStep(number, moveFocus) {
     text.hidden = text.dataset.step !== String(number);
   }
 
-  // Step 3: warn if this date was already booked in this browser
+  // Step 3: show the double-booking warning if this email has already booked this date
   if (number === 3) {
-    const session = chosenSession();
-    // The dates booked before in this tab, separated by spaces ("" if none yet)
-    let booked = sessionStorage.getItem("booked");
-    if (booked === null) {
-      booked = "";
-    }
-    doubleBooking.hidden = session === null || !booked.split(" ").includes(session.value);
+    checkDoubleBooking();
   }
 
   // Hide old errors, and remember the step for a reload
@@ -600,7 +603,7 @@ for (const line of errorSummaryLines) {
 // When the backend is ready:
 //   1. add action="/bookings" (its address) to the <form>
 //   2. send the form with fetch(form.action, { method: "POST", body: new FormData(form) }) after the safety check below, and only show the confirmation if it worked (otherwise show a "Your booking could not be sent" message)
-//   3. the backend checks everything again (same rules as section 5), checks the date isn't full or already booked by this email, saves the booking and sends the confirmation email
+//   3. the backend checks everything again (same rules as section 5), checks the date isn't full, saves the booking and sends the confirmation email
 // -------------------------------------------------------------------------------------
 
 form.addEventListener("submit", function (event) {
@@ -624,15 +627,6 @@ form.addEventListener("submit", function (event) {
   }
 
   // (When the backend is ready, the form is sent here with fetch – see the comment above)
-
-  // Remember this date as booked, for the double-booking warning
-  const session = chosenSession();
-  // The dates booked before in this tab, separated by spaces ("" if none yet)
-  let booked = sessionStorage.getItem("booked");
-  if (booked === null) {
-    booked = "";
-  }
-  sessionStorage.setItem("booked", booked + " " + session.value);
 
   // "Thank you, [name]. We've sent a confirmation email to [email]." – to the booker if booking for someone else
   if (whoOther.checked) {
