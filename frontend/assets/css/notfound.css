@@ -1,0 +1,50 @@
+/* -------------------------------------------------------------------------------------
+   Page not found (404) – only loaded on the 404 pages
+   Everything is centred, with a large gap under the header so the message stands on its own.
+   The two buttons sit side by side (stacked on narrow phones), the error code is small and quiet at the bottom.
+*/
+
+.notfound {
+  padding-top: calc(var(--space-8) * 1.5);
+  padding-bottom: var(--space-8);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .notfound {
+    padding-top: calc(var(--space-8) * 3);
+    padding-bottom: calc(var(--space-8) * 2);
+  }
+}
+
+/* A bigger title than on other pages: it is the only message on the page */
+.notfound h1 {
+  margin-bottom: var(--space-4);
+  font-size: 2.5rem;
+  line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+  .notfound h1 { font-size: 3.5rem; }
+}
+
+/* The text keeps a readable width and sits in the middle */
+.notfound > p {
+  max-width: 65ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.notfound__code {
+  margin-top: var(--space-8);
+  font-size: var(--text-small);
+  color: var(--color-blue-grey);
+}
