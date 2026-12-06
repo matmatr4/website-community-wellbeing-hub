@@ -153,6 +153,13 @@
   margin-top: 0.2em;
 }
 
+/* On small phones the result headings are one size smaller, so long words (e.g. Ukrainian "завантажити") fit on a line */
+@media (max-width: 479px) {
+  .cancel-booking__result {
+    font-size: var(--text-h2);
+  }
+}
+
 .cancel-booking__done {
   border-top: 6px solid var(--color-green);
 }

@@ -35,7 +35,8 @@ db.exec(`
     booker_name    TEXT,
     booker_email   TEXT,
     consent_news   INTEGER NOT NULL DEFAULT 0,
-    created_at     TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at     TEXT NOT NULL DEFAULT (datetime('now')),
+    cancelled_at   TEXT
   )
 `);
 
@@ -50,6 +51,7 @@ db.exec(`
 //   booker_...     the person who booked for someone else; empty when who is "me"
 //   consent_news   1 if they agreed to emails about future events, otherwise 0
 //   created_at     when the booking was saved (UTC)
+//   cancelled_at   when the booking was cancelled (UTC); empty (null) while the booking is still on
 
 // Shows in the terminal where the database is
 console.log("Database ready: " + databaseFile);

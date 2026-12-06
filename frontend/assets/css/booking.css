@@ -425,6 +425,11 @@
   height: 1.1em;
 }
 
+/* The long email address in the note under the confirmation can't fit on a 320px phone in one piece, so it may break onto the next line */
+.booking-done a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
 .booking-done h3 {
   margin-top: var(--space-4);
 }

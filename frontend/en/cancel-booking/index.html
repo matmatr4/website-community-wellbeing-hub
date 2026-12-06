@@ -127,7 +127,8 @@
          /en/cancel-booking/?token=…  (cancel-booking.js reads it, gets the booking's details from the backend and sends the cancellation)
          The page opens on "This link doesn't work"; the question only replaces it once the backend has sent the booking's details.
          1. The question with the booking's details   2. A warning pop-up after "Yes"
-         3. "Booking cancelled"   4. "This link doesn't work" – the boxes are shown and hidden by cancel-booking.js -->
+         3. "Booking cancelled"   4. "This link doesn't work"   5. "We couldn't load your booking"   6. "We couldn't cancel your booking"
+         – the boxes are shown and hidden by cancel-booking.js -->
     <div class="container page cancel-booking">
 
       <!-- 1. The question: is this the booking to cancel? Hidden until the backend has sent the details, which replace the "-" -->
@@ -185,7 +186,8 @@
       <!-- 3. Booking cancelled – shown when the backend says it worked -->
       <section class="card cancel-booking__box cancel-booking__done" id="cancel-done" aria-labelledby="done-title" tabindex="-1" hidden>
         <h1 class="cancel-booking__result" id="done-title"><img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="24" height="24"> Booking cancelled</h1>
-        <p>Your booking for <span class="show-event">-</span> on <span class="show-date">-</span> has been cancelled. We have sent a confirmation to <span class="show-email">-</span>.</p>
+        <p>Your booking for <span class="show-event">-</span> on <span class="show-date">-</span> has been cancelled. We're sending a confirmation email to <span class="show-email">-</span>.</p>
+        <p>If you don't receive it in the next few minutes, contact us on <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> or <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a> and we'll confirm the cancellation for you.</p>
         <div class="cancel-booking__actions">
           <a class="btn btn--primary" href="../../en/events/">Find another event</a>
           <a class="btn" href="../../en/">Go to the homepage</a>
@@ -200,6 +202,26 @@
         <div class="cancel-booking__actions">
           <a class="btn btn--primary" href="../../en/cancel/">How to cancel a booking</a>
           <a class="btn" href="../../en/">Go to the homepage</a>
+        </div>
+      </section>
+
+      <!-- 5. Loading the booking failed: the backend answered with an error (500) or couldn't be reached – the link itself may be fine -->
+      <section class="card cancel-booking__box cancel-booking__invalid" id="cancel-load-failed" aria-labelledby="load-failed-title" tabindex="-1" hidden>
+        <h1 class="cancel-booking__result" id="load-failed-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> We couldn't load your booking</h1>
+        <p>Something went wrong while getting your booking's details. Your link may still be fine, so please try again in a few minutes, or contact us on <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> or <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a> and we will cancel it for you.</p>
+        <div class="cancel-booking__actions">
+          <a class="btn" href="../../en/">Go to the homepage</a>
+        </div>
+      </section>
+
+      <!-- 6. Cancelling failed: the backend answered with an error (500) or couldn't be reached – the booking is unchanged.
+           "Try again" opens the warning pop-up again -->
+      <section class="card cancel-booking__box cancel-booking__invalid" id="cancel-failed" aria-labelledby="cancel-failed-title" tabindex="-1" hidden>
+        <h1 class="cancel-booking__result" id="cancel-failed-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> We couldn't cancel your booking</h1>
+        <p>Something went wrong, so nothing has changed: your place is still booked. Please try again, or contact us on <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> or <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a> and we will cancel it for you.</p>
+        <div class="cancel-booking__actions">
+          <button class="btn btn--danger" type="button" id="cancel-retry">Try again</button>
+          <a class="btn" href="../../en/">Keep my booking</a>
         </div>
       </section>
 

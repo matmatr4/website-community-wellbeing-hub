@@ -1,7 +1,7 @@
 // The server for the Community Wellbeing Hub website
 //   - shows the website itself (the frontend folder), so the pages and the requests come from the same address
-//   - reads the booking form when it is sent
 //   - opens the database (database.js), which makes data/bookings.db if it doesn't exist yet
+//   - connects the booking requests (/api/bookings…) to their functions in routes/bookings.js
 // Start it with "npm start" (in the backend folder), then open http://localhost:3000
 
 // Node's tool for joining folder names into one path
@@ -10,7 +10,7 @@ const path = require("path");
 const express = require("express");
 // The database from database.js (loading it also makes the data folder, the file and the table if they are missing)
 const db = require("./database");
-// The functions that save a booking and check for a double booking, from routes/bookings.js, its a connection for this file to understand which method is meant
+// The booking functions from routes/bookings.js (save, check, load, cancel), its a connection for this file to understand which method is meant
 const bookings = require("./routes/bookings");
 
 // Makes the server; every setting and request below is added to "app"
@@ -43,6 +43,15 @@ app.post("/api/bookings", bookings.saveBooking);
 
 // The double booking check (method GET) is handled by checkBooking in routes/bookings.js
 app.get("/api/bookings/check", bookings.checkBooking);
+
+// The next two have :token in the address – Express puts that part of the address in request.params.token.
+// They come after /api/bookings/check, so "check" isn't taken for a token.
+
+// A booking's details for the Cancel your booking page (method GET)
+app.get("/api/bookings/:token", bookings.getBooking);
+
+// Cancelling a booking (method DELETE)
+app.delete("/api/bookings/:token", bookings.cancelBooking);
 
 
 // -------------------------------------------------------------------------------------

@@ -1,18 +1,19 @@
-// Saving a booking: POST /api/bookings (connected in server.js)
-//   1. reads the booking form's fields
-//   2. checks how many times the attendee's or the booker's email has already booked this session:
-//      it is still saved after 1 or 2 earlier bookings (the booking page warns about it), but refused after 3
-//   3. makes the booking's reference (shown to the user) and token (the secret for the cancellation link)
-//   4. saves the booking in the database
-//   5. answers: 201 and the reference if it was saved, 409 if the email has booked this session 3 times already, 500 if any step broke (nothing is saved then)
-// The fields are not checked again here: the checks happen in the browser (booking.js).
-// A real site would check them here too, because anyone can send a request without the website.
-// Not done yet: the confirmation email with the cancellation link
+// Everything about bookings (all connected in server.js):
+//   saveBooking    POST   /api/bookings          save a booking, then send the confirmation email
+//   checkBooking   GET    /api/bookings/check    how many times an email has booked a session (step 3 warning)
+//   getBooking     GET    /api/bookings/:token   a booking's details, for the Cancel your booking page
+//   cancelBooking  DELETE /api/bookings/:token   cancel a booking, then send the cancellation email
+// :token is the booking's secret from the cancellation link. Cancelled bookings are kept in the database (cancelled_at is set),
+// but they no longer count anywhere and their link stops working.
 
 // Node's tool for making random values that can't be guessed
 const crypto = require("crypto");
 // The database from database.js (".." because this file is one folder down, in routes)
 const db = require("../database");
+// The two emails, from email.js
+const email = require("../email");
+// Each session's event name, date, time and place, in each language
+const events = require("../events.json");
 
 
 // -------------------------------------------------------------------------------------
@@ -62,18 +63,32 @@ function makeToken() {
   return crypto.randomBytes(32).toString("hex");
 }
 
-// Counts the bookings of a session where this email is the attendee's or the booker's (lower() ignores capital letters)
-function countBookings(session, email) {
+// Counts the bookings of a session (not cancelled) where this email is the attendee's or the booker's (lower() ignores capital letters)
+function countBookings(session, emailAddress) {
   const result = db.prepare(`
     SELECT COUNT(*) AS total FROM bookings
-    WHERE session = ? AND (lower(attendee_email) = lower(?) OR lower(booker_email) = lower(?))
-  `).get(session, email, email);
+    WHERE session = ? AND cancelled_at IS NULL AND (lower(attendee_email) = lower(?) OR lower(booker_email) = lower(?))
+  `).get(session, emailAddress, emailAddress);
   return result.total;
+}
+
+// Finds a booking that isn't cancelled by its token; gives undefined if there is none
+function findBooking(token) {
+  return db.prepare("SELECT * FROM bookings WHERE token = ? AND cancelled_at IS NULL").get(token);
 }
 
 
 // -------------------------------------------------------------------------------------
-// 3. The request
+// 3. Saving a booking: POST /api/bookings
+//   1. reads the booking form's fields
+//   2. checks how many times the attendee's or the booker's email has already booked this session:
+//      it is still saved after 1 or 2 earlier bookings (the booking page warns about it), but refused after 3
+//   3. makes the booking's reference (in the email and on the cancel page) and token (the secret for the cancellation link)
+//   4. saves the booking and answers 201; 409 if the limit is reached; 500 if any step broke (nothing is saved then)
+//   5. then sends the confirmation email. The answer doesn't wait for it: if the email fails, only the terminal shows it
+//      (the page tells people to contact the hub if no email arrives)
+// The fields are not checked again here: the checks happen in the browser (booking.js).
+// A real site would check them here too, because anyone can send a request without the website.
 // -------------------------------------------------------------------------------------
 
 function saveBooking(request, response) {
@@ -116,8 +131,7 @@ function saveBooking(request, response) {
     }
 
     // ---- Double booking check: how many times have the attendee's and the booker's email already booked this session? ----
-    // Each email is counted in earlier bookings of the same session, as the attendee's or the booker's email (lower() ignores capital letters).
-    //   - 1 or 2 earlier bookings: the booking is still saved (the user was warned they'll have two places), and it is shown in the terminal
+    //   - 1 or 2 earlier bookings: the booking is still saved (the user was warned on step 3), and it is shown in the terminal
     //   - 3 earlier bookings (maxBookingsPerEmail): the booking is refused with error 409 (conflict) and nothing is saved
 
     // 1. The attendee's email (if they gave one)
@@ -159,18 +173,28 @@ function saveBooking(request, response) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(reference, token, lang, session, who, attendeeName, savedAttendeeEmail, attendeePhone, savedBookerName, savedBookerEmail, savedConsentNews);
 
-    // Shows the new booking in the terminal (the token too, until the email exists, so the cancellation link can be tried)
-    console.log("Booking saved: " + reference + " for " + session + " (token " + token + ")");
+    // Shows the new booking in the terminal
+    console.log("Booking saved: " + reference + " for " + session);
 
-    // Saved: answer 201 (created) with the reference
-    response.status(201).json({ reference: reference });
+    // The booking just saved, as one row (the email needs all its details)
+    const booking = db.prepare("SELECT * FROM bookings WHERE token = ?").get(token);
+
+    // Saved: answer 201 (created)
+    response.sendStatus(201);
+
+    // ---- Then send the confirmation email ----
+    // The answer above doesn't wait for the email. If sending fails, only the terminal shows it
+    email.sendBookingEmail(booking).catch(function (error) {
+      console.error("Booking email not sent: " + error.message);
+    });
   } catch (error) {
-    // Something broke: show why in the terminal
+    // Something broke before or while saving: show why in the terminal
     console.error("Booking not saved: " + error.message);
     // and answer with error 500 (server error)
     response.sendStatus(500);
   }
 }
+
 
 // -------------------------------------------------------------------------------------
 // 4. Checking for a double booking before sending: GET /api/bookings/check?session=…&attendee_email=…&booker_email=…
@@ -206,11 +230,93 @@ function checkBooking(request, response) {
 
     response.json({ bookings: bookings, limitReached: bookings >= maxBookingsPerEmail });
   } catch (error) {
-    // Something broke: show why in the terminal and answer with error 500
     console.error("Booking check failed: " + error.message);
     response.sendStatus(500);
   }
 }
 
-// Lets server.js use these two functions
-module.exports = { saveBooking: saveBooking, checkBooking: checkBooking };
+
+// -------------------------------------------------------------------------------------
+// 5. A booking's details for the Cancel your booking page: GET /api/bookings/:token?lang=en
+// Answers e.g. { "event": "Park yoga", "date": "Saturday 13 February", "time": "10:00–11:00", "place": "Park Szczytnicki",
+//                "name": "Anna Kowalska", "email": "anna@example.com", "reference": "WH-7K3M9P" }
+// in the page's language (lang), 404 if there is no booking with this token (or it is cancelled), 500 if something broke
+// -------------------------------------------------------------------------------------
+
+function getBooking(request, response) {
+  try {
+    // The token from the address (request.params.token is the part in place of :token)
+    const booking = findBooking(request.params.token);
+    if (booking === undefined) {
+      response.sendStatus(404);
+      return;
+    }
+
+    // The page's language; if it is missing or wrong, the language the booking was made in
+    let lang = readField(request.query, "lang");
+    if (lang !== "pl" && lang !== "en" && lang !== "uk") {
+      lang = booking.lang;
+    }
+    const session = events[booking.session][lang];
+
+    // The email the booking belongs to: the booker's when booking for someone else, otherwise the attendee's
+    let contactEmail = booking.attendee_email;
+    if (booking.who === "other") {
+      contactEmail = booking.booker_email;
+    }
+
+    response.json({
+      event: session.event,
+      date: session.date,
+      time: session.time,
+      place: session.place,
+      name: booking.attendee_name,
+      email: contactEmail,
+      reference: booking.reference
+    });
+  } catch (error) {
+    console.error("Booking not loaded: " + error.message);
+    response.sendStatus(500);
+  }
+}
+
+
+// -------------------------------------------------------------------------------------
+// 6. Cancelling: DELETE /api/bookings/:token
+// Marks the booking as cancelled (it stays in the database), answers 200, then sends the cancellation email.
+// 404 if there is no booking with this token (or it is already cancelled), 500 if something broke (nothing is changed then)
+// -------------------------------------------------------------------------------------
+
+function cancelBooking(request, response) {
+  try {
+    const booking = findBooking(request.params.token);
+    if (booking === undefined) {
+      response.sendStatus(404);
+      return;
+    }
+
+    // Writes the date and time it was cancelled
+    db.prepare("UPDATE bookings SET cancelled_at = datetime('now') WHERE id = ?").run(booking.id);
+    console.log("Booking cancelled: " + booking.reference);
+
+    // Cancelled: answer 200 (OK)
+    response.sendStatus(200);
+
+    // After answering, the cancellation email. If it fails the booking is still cancelled; the terminal shows why.
+    email.sendCancelledEmail(booking).catch(function (error) {
+      console.error("Cancellation email not sent: " + error.message);
+    });
+  } catch (error) {
+    console.error("Booking not cancelled: " + error.message);
+    response.sendStatus(500);
+  }
+}
+
+
+// Lets server.js use these functions
+module.exports = {
+  saveBooking: saveBooking,
+  checkBooking: checkBooking,
+  getBooking: getBooking,
+  cancelBooking: cancelBooking
+};

@@ -1,0 +1,202 @@
+{
+  "art-0206": {
+    "en": {
+      "event": "Art therapy workshop",
+      "date": "Saturday 6 February",
+      "time": "14:00–16:00",
+      "place": "Hub, art studio"
+    },
+    "pl": {
+      "event": "Warsztaty arteterapii",
+      "date": "Sobota 6 lutego",
+      "time": "14:00–16:00",
+      "place": "Hub, pracownia"
+    },
+    "uk": {
+      "event": "Майстерня арттерапії",
+      "date": "Субота 6 лютого",
+      "time": "14:00–16:00",
+      "place": "Hub, студія"
+    }
+  },
+  "parents-0203": {
+    "en": {
+      "event": "Single parents' support group",
+      "date": "Wednesday 3 February",
+      "time": "17:30–19:00",
+      "place": "Hub, room 2"
+    },
+    "pl": {
+      "event": "Grupa wsparcia dla samodzielnych rodziców",
+      "date": "Środa 3 lutego",
+      "time": "17:30–19:00",
+      "place": "Hub, sala 2"
+    },
+    "uk": {
+      "event": "Група підтримки для батьків-одинаків",
+      "date": "Середа 3 лютого",
+      "time": "17:30–19:00",
+      "place": "Hub, кімната 2"
+    }
+  },
+  "parents-0210": {
+    "en": {
+      "event": "Single parents' support group",
+      "date": "Wednesday 10 February",
+      "time": "17:30–19:00",
+      "place": "Hub, room 2"
+    },
+    "pl": {
+      "event": "Grupa wsparcia dla samodzielnych rodziców",
+      "date": "Środa 10 lutego",
+      "time": "17:30–19:00",
+      "place": "Hub, sala 2"
+    },
+    "uk": {
+      "event": "Група підтримки для батьків-одинаків",
+      "date": "Середа 10 лютого",
+      "time": "17:30–19:00",
+      "place": "Hub, кімната 2"
+    }
+  },
+  "stress-0201": {
+    "en": {
+      "event": "Coping with stress (online)",
+      "date": "Monday 1 February",
+      "time": "19:00–20:00",
+      "place": "Online – we email you the link"
+    },
+    "pl": {
+      "event": "Jak radzić sobie ze stresem (online)",
+      "date": "Poniedziałek 1 lutego",
+      "time": "19:00–20:00",
+      "place": "Online – link wyślemy e-mailem"
+    },
+    "uk": {
+      "event": "Як упоратися зі стресом (онлайн)",
+      "date": "Понеділок 1 лютого",
+      "time": "19:00–20:00",
+      "place": "Онлайн – посилання надішлемо на пошту"
+    }
+  },
+  "stress-0208": {
+    "en": {
+      "event": "Coping with stress (online)",
+      "date": "Monday 8 February",
+      "time": "19:00–20:00",
+      "place": "Online – we email you the link"
+    },
+    "pl": {
+      "event": "Jak radzić sobie ze stresem (online)",
+      "date": "Poniedziałek 8 lutego",
+      "time": "19:00–20:00",
+      "place": "Online – link wyślemy e-mailem"
+    },
+    "uk": {
+      "event": "Як упоратися зі стресом (онлайн)",
+      "date": "Понеділок 8 лютого",
+      "time": "19:00–20:00",
+      "place": "Онлайн – посилання надішлемо на пошту"
+    }
+  },
+  "toddlers-0201": {
+    "en": {
+      "event": "Parent and toddler morning",
+      "date": "Monday 1 February",
+      "time": "10:00–11:30",
+      "place": "Hub, play room"
+    },
+    "pl": {
+      "event": "Poranek dla rodziców i maluchów",
+      "date": "Poniedziałek 1 lutego",
+      "time": "10:00–11:30",
+      "place": "Hub, sala zabaw"
+    },
+    "uk": {
+      "event": "Ранок для батьків і малюків",
+      "date": "Понеділок 1 лютого",
+      "time": "10:00–11:30",
+      "place": "Hub, ігрова кімната"
+    }
+  },
+  "toddlers-0208": {
+    "en": {
+      "event": "Parent and toddler morning",
+      "date": "Monday 8 February",
+      "time": "10:00–11:30",
+      "place": "Hub, play room"
+    },
+    "pl": {
+      "event": "Poranek dla rodziców i maluchów",
+      "date": "Poniedziałek 8 lutego",
+      "time": "10:00–11:30",
+      "place": "Hub, sala zabaw"
+    },
+    "uk": {
+      "event": "Ранок для батьків і малюків",
+      "date": "Понеділок 8 лютого",
+      "time": "10:00–11:30",
+      "place": "Hub, ігрова кімната"
+    }
+  },
+  "walk-0202": {
+    "en": {
+      "event": "Walking group",
+      "date": "Tuesday 2 February",
+      "time": "11:00–12:00",
+      "place": "Bulwar Dunikowskiego"
+    },
+    "pl": {
+      "event": "Grupa spacerowa",
+      "date": "Wtorek 2 lutego",
+      "time": "11:00–12:00",
+      "place": "Bulwar Dunikowskiego"
+    },
+    "uk": {
+      "event": "Група прогулянок",
+      "date": "Вівторок 2 лютого",
+      "time": "11:00–12:00",
+      "place": "Bulwar Dunikowskiego"
+    }
+  },
+  "walk-0209": {
+    "en": {
+      "event": "Walking group",
+      "date": "Tuesday 9 February",
+      "time": "11:00–12:00",
+      "place": "Bulwar Dunikowskiego"
+    },
+    "pl": {
+      "event": "Grupa spacerowa",
+      "date": "Wtorek 9 lutego",
+      "time": "11:00–12:00",
+      "place": "Bulwar Dunikowskiego"
+    },
+    "uk": {
+      "event": "Група прогулянок",
+      "date": "Вівторок 9 лютого",
+      "time": "11:00–12:00",
+      "place": "Bulwar Dunikowskiego"
+    }
+  },
+  "yoga-0213": {
+    "en": {
+      "event": "Park yoga",
+      "date": "Saturday 13 February",
+      "time": "10:00–11:00",
+      "place": "Park Szczytnicki"
+    },
+    "pl": {
+      "event": "Joga w parku",
+      "date": "Sobota 13 lutego",
+      "time": "10:00–11:00",
+      "place": "Park Szczytnicki"
+    },
+    "uk": {
+      "event": "Йога в парку",
+      "date": "Субота 13 лютого",
+      "time": "10:00–11:00",
+      "place": "Park Szczytnicki"
+    }
+  }
+}

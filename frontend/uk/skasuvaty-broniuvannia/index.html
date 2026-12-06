@@ -127,7 +127,8 @@
          /en/cancel-booking/?token=…  (cancel-booking.js reads it, gets the booking's details from the backend and sends the cancellation)
          The page opens on "This link doesn't work"; the question only replaces it once the backend has sent the booking's details.
          1. The question with the booking's details   2. A warning pop-up after "Yes"
-         3. "Booking cancelled"   4. "This link doesn't work" – the boxes are shown and hidden by cancel-booking.js -->
+         3. "Booking cancelled"   4. "This link doesn't work"   5. "We couldn't load your booking"   6. "We couldn't cancel your booking"
+         – the boxes are shown and hidden by cancel-booking.js -->
     <div class="container page cancel-booking">
 
       <!-- 1. The question: is this the booking to cancel? Hidden until the backend has sent the details, which replace the "-" -->
@@ -185,7 +186,8 @@
       <!-- 3. Booking cancelled – shown when the backend says it worked -->
       <section class="card cancel-booking__box cancel-booking__done" id="cancel-done" aria-labelledby="done-title" tabindex="-1" hidden>
         <h1 class="cancel-booking__result" id="done-title"><img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="24" height="24"> Бронювання скасовано</h1>
-        <p>Ваше бронювання на захід «<span class="show-event">-</span>» (<span class="show-date">-</span>) скасовано. Ми надіслали підтвердження на <span class="show-email">-</span>.</p>
+        <p>Ваше бронювання на захід «<span class="show-event">-</span>» (<span class="show-date">-</span>) скасовано. Ми надсилаємо лист із підтвердженням на <span class="show-email">-</span>.</p>
+        <p>Якщо протягом кількох хвилин ви його не отримаєте, звʼяжіться з нами за номером <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> чи на <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>, і ми підтвердимо скасування за вас.</p>
         <div class="cancel-booking__actions">
           <a class="btn btn--primary" href="../../uk/zakhody/">Знайти інший захід</a>
           <a class="btn" href="../../uk/">Перейти на головну сторінку</a>
@@ -200,6 +202,26 @@
         <div class="cancel-booking__actions">
           <a class="btn btn--primary" href="../../uk/yak-skasuvaty-broniuvannia/">Як скасувати бронювання</a>
           <a class="btn" href="../../uk/">Перейти на головну сторінку</a>
+        </div>
+      </section>
+
+      <!-- 5. Loading the booking failed: the backend answered with an error (500) or couldn't be reached – the link itself may be fine -->
+      <section class="card cancel-booking__box cancel-booking__invalid" id="cancel-load-failed" aria-labelledby="load-failed-title" tabindex="-1" hidden>
+        <h1 class="cancel-booking__result" id="load-failed-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> Не вдалося завантажити бронювання</h1>
+        <p>Під час отримання даних бронювання сталася помилка. Ваше посилання може бути правильним, тож спробуйте ще раз за кілька хвилин або звʼяжіться з нами за номером <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> чи на <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>, і ми скасуємо його за вас.</p>
+        <div class="cancel-booking__actions">
+          <a class="btn" href="../../uk/">Перейти на головну сторінку</a>
+        </div>
+      </section>
+
+      <!-- 6. Cancelling failed: the backend answered with an error (500) or couldn't be reached – the booking is unchanged.
+           "Try again" opens the warning pop-up again -->
+      <section class="card cancel-booking__box cancel-booking__invalid" id="cancel-failed" aria-labelledby="cancel-failed-title" tabindex="-1" hidden>
+        <h1 class="cancel-booking__result" id="cancel-failed-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> Не вдалося скасувати бронювання</h1>
+        <p>Сталася помилка, тож нічого не змінилося: ваше місце досі заброньоване. Спробуйте ще раз або звʼяжіться з нами за номером <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> чи на <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>, і ми скасуємо його за вас.</p>
+        <div class="cancel-booking__actions">
+          <button class="btn btn--danger" type="button" id="cancel-retry">Спробувати ще раз</button>
+          <a class="btn" href="../../uk/">Залишити бронювання</a>
         </div>
       </section>
 
