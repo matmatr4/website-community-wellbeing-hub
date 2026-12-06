@@ -8,7 +8,7 @@
 //   - fills in the running summary (from step 2, updated when Next is pressed) and the "Check your booking" step
 //   - keeps what was typed while the browser tab is open (sessionStorage), so nothing is lost
 //   - on step 3, asks the backend whether this email has already booked this date (double booking warning, or "limit reached")
-//   - sends the booking to the backend, then shows the confirmation, "limit reached" or "couldn't be sent"
+//   - sends the booking to the backend (showing "Sending…" on the button meanwhile), then shows the confirmation, "limit reached" or "couldn't be sent"
 //   - "Go back" on step 1 returns to the page before on this site, or else to the homepage
 // =====================================================================================
 
@@ -67,6 +67,8 @@ const doubleBooking = document.getElementById("double-booking");
 const bookingLimit = document.getElementById("booking-limit");
 // "Your booking couldn't be sent" – when the backend answers with an error or can't be reached
 const sendFailed = document.getElementById("send-failed");
+// "Send booking" – switched off and showing "Sending…" while the booking is being sent
+const sendButton = document.getElementById("send-booking");
 // "Not chosen yet" in this language – shown in the summary until something is chosen
 const notYet = document.getElementById("not-yet").textContent;
 // "Not given" in this language – shown for the attendee's email when it was left empty (allowed when booking for someone else)
@@ -699,6 +701,15 @@ function showConfirmation() {
   title.focus({ preventScroll: true });
 }
 
+// Switches "Send booking" to "Sending…" (isSending true) and back (false).
+// While sending it is switched off, so the booking can't be sent twice, and aria-busy tells screen readers it's working.
+function setSending(isSending) {
+  sendButton.disabled = isSending;
+  sendButton.setAttribute("aria-busy", String(isSending));
+  sendButton.querySelector(".btn__label").hidden = isSending;
+  sendButton.querySelector(".btn__busy").hidden = !isSending;
+}
+
 // Shows one of the messages on step 3 ("limit reached" or "couldn't be sent") and moves keyboard focus to it
 function showSendProblem(message) {
   doubleBooking.hidden = true;
@@ -729,13 +740,16 @@ form.addEventListener("submit", function (event) {
     }
   }
 
-  // Hide "couldn't be sent" from an earlier try
+  // Hide "couldn't be sent" from an earlier try, and show "Sending…" until the answer comes
   sendFailed.hidden = true;
+  setSending(true);
 
   // Sends the form's fields as name=value pairs (what the backend reads), e.g. lang=en&session=yoga-0213&…
   // Switched-off fields (the booker's, when booking for yourself) aren't included
   fetch("/api/bookings", { method: "POST", body: new URLSearchParams(new FormData(form)) })
     .then(function (response) {
+      // The answer came: the button goes back to "Send booking"
+      setSending(false);
       if (response.status === 201) {
         showConfirmation();
       } else if (response.status === 409) {
@@ -746,6 +760,7 @@ form.addEventListener("submit", function (event) {
     })
     .catch(function () {
       // No answer at all (the backend isn't running, or no internet)
+      setSending(false);
       showSendProblem(sendFailed);
     });
 });

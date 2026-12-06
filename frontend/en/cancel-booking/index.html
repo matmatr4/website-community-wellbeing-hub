@@ -176,7 +176,8 @@
         <h2 class="cancel-dialog__title" id="warning-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> This can't be undone</h2>
         <p id="warning-text">Your place will go to someone else. If you change your mind, you will need to book again, if places are left.</p>
         <div class="cancel-booking__actions">
-          <button class="btn btn--danger" type="button" id="cancel-confirm">Yes, cancel my booking</button>
+          <!-- While the cancellation is being sent, cancel-booking.js switches the button off and shows "Cancelling…" instead of its label -->
+          <button class="btn btn--danger" type="button" id="cancel-confirm"><span class="btn__label">Yes, cancel my booking</span><span class="btn__busy" hidden>Cancelling…</span></button>
           <form method="dialog">
             <button class="btn" type="submit">No, go back</button>
           </form>

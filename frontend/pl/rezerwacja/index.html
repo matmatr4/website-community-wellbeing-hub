@@ -423,7 +423,8 @@
 
               <div class="booking-step__buttons">
                 <button class="btn" type="button" id="back-3">Wstecz</button>
-                <button class="btn btn--primary" type="submit">Wyślij rezerwację</button>
+                <!-- While the booking is being sent, booking.js switches the button off and shows "Sending…" instead of its label -->
+                <button class="btn btn--primary" type="submit" id="send-booking"><span class="btn__label">Wyślij rezerwację</span><span class="btn__busy" hidden>Wysyłanie…</span></button>
               </div>
             </section>
           </form>

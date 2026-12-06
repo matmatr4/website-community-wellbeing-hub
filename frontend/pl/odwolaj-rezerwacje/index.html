@@ -176,7 +176,8 @@
         <h2 class="cancel-dialog__title" id="warning-title"><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="24" height="24"> Tego nie można cofnąć</h2>
         <p id="warning-text">Twoje miejsce dostanie ktoś inny. Jeśli zmienisz zdanie, trzeba będzie zarezerwować ponownie, o ile zostaną wolne miejsca.</p>
         <div class="cancel-booking__actions">
-          <button class="btn btn--danger" type="button" id="cancel-confirm">Tak, odwołaj moją rezerwację</button>
+          <!-- While the cancellation is being sent, cancel-booking.js switches the button off and shows "Cancelling…" instead of its label -->
+          <button class="btn btn--danger" type="button" id="cancel-confirm"><span class="btn__label">Tak, odwołaj moją rezerwację</span><span class="btn__busy" hidden>Odwoływanie…</span></button>
           <form method="dialog">
             <button class="btn" type="submit">Nie, wróć</button>
           </form>

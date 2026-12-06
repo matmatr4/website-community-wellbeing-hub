@@ -33,6 +33,19 @@ app.use(express.static(frontendFolder));
 // Reads forms sent as name=value pairs (what booking.js will send) and puts their fields in request.body
 app.use(express.urlencoded({ extended: false }));
 
+// Demonstration delay: sending a booking (POST) or a cancellation (DELETE) waits 2 seconds before it is handled.
+// On a local computer the answer is almost instant, so without it the "Sending…" and "Cancelling…" buttons can't be seen.
+// Only these two are slowed down: the step 3 check and loading the cancel page (GET) stay fast. Remove this on a real site.
+const demoDelay = 2000;
+app.use("/api", function (request, response, next) {
+  if (request.method === "POST" || request.method === "DELETE") {
+    // next() passes the request on to its route; setTimeout runs it after demoDelay milliseconds
+    setTimeout(next, demoDelay);
+  } else {
+    next();
+  }
+});
+
 
 // -------------------------------------------------------------------------------------
 // 2. Requests from the website (the API)

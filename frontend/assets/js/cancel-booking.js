@@ -2,7 +2,7 @@
 // Cancel your booking – cancel-booking.js
 // The page opened by the cancellation link in the confirmation email.
 //   - "Yes, cancel booking" opens a warning pop-up, because cancelling can't be undone
-//   - "Yes, cancel my booking" in the pop-up sends the cancellation to the backend
+//   - "Yes, cancel my booking" in the pop-up sends the cancellation to the backend (showing "Cancelling…" on the button meanwhile)
 //   - when the answer comes, "Booking cancelled" (or "We couldn't cancel your booking", with Try again) replaces the question
 //   - the link only carries a secret token; the booking's details and the cancellation go through the backend with it
 //   - the page opens on "This link doesn't work"; the question only replaces it once the backend has sent the booking's details
@@ -127,10 +127,23 @@ function bookingLoaded(booking) {
 // The backend marks the booking as cancelled and answers 200, 404 if there is no such booking (e.g. already cancelled), or 500 if something broke
 // -------------------------------------------------------------------------------------
 
+// Switches "Yes, cancel my booking" to "Cancelling…" (isSending true) and back (false).
+// While sending it is switched off, so the cancellation can't be sent twice, and aria-busy tells screen readers it's working.
+function setSending(isSending) {
+  confirmButton.disabled = isSending;
+  confirmButton.setAttribute("aria-busy", String(isSending));
+  confirmButton.querySelector(".btn__label").hidden = isSending;
+  confirmButton.querySelector(".btn__busy").hidden = !isSending;
+}
+
 // Sends the cancellation, then closes the pop-up and shows the answer
 function sendCancellation() {
+  // "Cancelling…" until the answer comes
+  setSending(true);
   fetch("/api/bookings/" + encodeURIComponent(token), { method: "DELETE" })
     .then(function (response) {
+      // The answer came: the button goes back to its label (it is needed again for Try again), and the pop-up closes
+      setSending(false);
       warning.close();
       if (response.ok) {
         // 200: cancelled
@@ -145,6 +158,7 @@ function sendCancellation() {
     })
     .catch(function () {
       // No answer at all (no internet, or the server isn't running): also "We couldn't cancel your booking"
+      setSending(false);
       warning.close();
       showAnswer(cancelFailedBox);
     });

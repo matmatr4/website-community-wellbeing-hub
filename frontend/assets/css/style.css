@@ -520,6 +520,13 @@ a:hover {
   background-color: var(--color-pale-sky);
 }
 
+/* A button that is switched off while something is being sent (booking, cancelling): slightly faded,
+   and it ignores the mouse, so hovering doesn't change it and it can't be pressed again */
+.btn:disabled {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
 /* .btn--primary – main action only (e.g. Book Now), sunflower yellow */
 .btn--primary {
   background-color: var(--color-sunflower);
