@@ -1,2 +1,11 @@
 .DS_Store
 notes.txt
+
+# Packages, made again by "npm install"
+backend/node_modules/
+
+# The database: holds people's personal details, and is made again when the server starts
+backend/data/
+
+# Settings and secrets (passwords, keys); .env.example is uploaded instead
+.env
