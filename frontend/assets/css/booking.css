@@ -245,6 +245,11 @@
   margin-top: 3px;
 }
 
+/* The long email address in the "limit reached" and "couldn't be sent" messages can't fit on a 320px phone in one piece, so it may break onto the next line */
+.booking-warning a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
 
 /* -------------------------------------------------------------------------------------
    6. Check your booking (step 3) and the running summary – label and value lists

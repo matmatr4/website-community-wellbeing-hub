@@ -10,6 +10,8 @@ const path = require("path");
 const express = require("express");
 // The database from database.js (loading it also makes the data folder, the file and the table if they are missing)
 const db = require("./database");
+// The functions that save a booking and check for a double booking, from routes/bookings.js, its a connection for this file to understand which method is meant
+const bookings = require("./routes/bookings");
 
 // Makes the server; every setting and request below is added to "app"
 const app = express();
@@ -36,15 +38,11 @@ app.use(express.urlencoded({ extended: false }));
 // 2. Requests from the website (the API)
 // -------------------------------------------------------------------------------------
 
-// ========================= PLACEHOLDER: saving a booking =========================
-// app.post("/api/bookings", function (request, response) {
-//   1. check the fields again (same rules as booking.js)
-//   2. make the reference and the token
-//   3. save the booking: db.prepare("INSERT INTO bookings (...) VALUES (?, ?, ...)").run(...)
-//   4. send the confirmation email with the cancellation link
-//   5. answer with the reference, or with status 500 if something went wrong
-// });
-// ================================================================================
+// A booking form sent to /api/bookings (method POST) is handled by saveBooking in routes/bookings.js
+app.post("/api/bookings", bookings.saveBooking);
+
+// The double booking check (method GET) is handled by checkBooking in routes/bookings.js
+app.get("/api/bookings/check", bookings.checkBooking);
 
 
 // -------------------------------------------------------------------------------------

@@ -7,7 +7,8 @@
 //   - checks the fields when you leave them after typing, or press Next / Send (shows the error messages)
 //   - fills in the running summary (from step 2, updated when Next is pressed) and the "Check your booking" step
 //   - keeps what was typed while the browser tab is open (sessionStorage), so nothing is lost
-//   - shows the confirmation after Send booking (the backend will send the emails later)
+//   - on step 3, asks the backend whether this email has already booked this date (double booking warning, or "limit reached")
+//   - sends the booking to the backend, then shows the confirmation, "limit reached" or "couldn't be sent"
 //   - "Go back" on step 1 returns to the page before on this site, or else to the homepage
 // =====================================================================================
 
@@ -62,6 +63,10 @@ const forMe = document.querySelectorAll(".for-me");
 // ---- Step 3 ----
 // "You've already booked this date" warning
 const doubleBooking = document.getElementById("double-booking");
+// "This email has booked this date 3 times already" – the most allowed
+const bookingLimit = document.getElementById("booking-limit");
+// "Your booking couldn't be sent" – when the backend answers with an error or can't be reached
+const sendFailed = document.getElementById("send-failed");
 // "Not chosen yet" in this language – shown in the summary until something is chosen
 const notYet = document.getElementById("not-yet").textContent;
 // "Not given" in this language – shown for the attendee's email when it was left empty (allowed when booking for someone else)
@@ -429,13 +434,47 @@ function markProgress(i, isDone, isCurrent) {
   }
 }
 
-// Double-booking warning on step 3: shown if this email has already booked this date of this event.
-// There is no database yet, so for now the warning always stays hidden.
-// When the backend is ready, ask it here whether this date already has a booking with this email (attendee_email, or booker_email when that is empty), and show the warning if it does.
-// e.g.
-// fetch("/bookings/check?session=yoga-0213&email=anna.kowalska@example.com")
+// Double-booking warning on step 3: asks the backend how many times the attendee's or the booker's email has already booked this date.
+//   - 1 or 2 times: shows "You have already booked this event for this date" (the booking can still be sent)
+//   - 3 times (the most allowed): shows "limit reached" (the backend would refuse the booking)
+// If the backend can't be reached, nothing is shown – the backend checks again when the booking is sent.
 function checkDoubleBooking() {
+  // Hidden until the answer comes
   doubleBooking.hidden = true;
+  bookingLimit.hidden = true;
+
+  // No date chosen (can't happen after Next, but checked so nothing breaks): nothing to ask
+  if (currentSessionSelect() === null) {
+    return;
+  }
+
+  // The values to check: the chosen date, the attendee's email, and the booker's email when booking for someone else
+  const check = new URLSearchParams();
+  check.append("session", currentSessionSelect().value);
+  check.append("attendee_email", document.getElementById("attendee-email").value.trim());
+  if (whoOther.checked) {
+    check.append("booker_email", document.getElementById("booker-email").value.trim());
+  }
+
+  // e.g. /api/bookings/check?session=yoga-0213&attendee_email=anna%40example.com
+  fetch("/api/bookings/check?" + check.toString())
+    .then(function (response) {
+      // Error 500, or any other answer that isn't OK: show nothing
+      if (!response.ok) {
+        return;
+      }
+      // The answer is e.g. { "bookings": 1, "limitReached": false }
+      return response.json().then(function (answer) {
+        if (answer.limitReached) {
+          bookingLimit.hidden = false;
+        } else if (answer.bookings > 0) {
+          doubleBooking.hidden = false;
+        }
+      });
+    })
+    .catch(function () {
+      // The backend can't be reached (e.g. the page is opened with Live Server): show nothing
+    });
 }
 
 // Shows one step and updates everything around it; moveFocus moves keyboard focus to the step's heading
@@ -462,8 +501,9 @@ function goToStep(number, moveFocus) {
     checkDoubleBooking();
   }
 
-  // Hide old errors, and remember the step for a reload
+  // Hide old errors (also "couldn't be sent" from an earlier try), and remember the step for a reload
   errorSummary.hidden = true;
+  sendFailed.hidden = true;
   sessionStorage.setItem("booking-step", number);
 
   // Scroll to the step's heading and move keyboard focus there (focus without jumping again)
@@ -619,38 +659,18 @@ for (const line of errorSummaryLines) {
 
 
 // -------------------------------------------------------------------------------------
-// 9. Send booking – for now shows the confirmation; later the form is sent to the backend
+// 9. Send booking – sends the form to the backend (POST /api/bookings) and shows its answer
 //
-// The form already sends everything the backend needs (field names in the HTML):
+// The form sends everything the backend needs (field names in the HTML):
 //   lang, event, session (e.g. "yoga-0213" – the id the database saves), who ("me" / "other"), attendee_name, attendee_email (can be empty for "other"), attendee_phone, booker_name, booker_email (only for "other"), consent_privacy, consent_attendee (only for "other"), consent_news ("yes" or not sent)
-// When the backend is ready:
-//   1. add action="/bookings" (its address) to the <form>
-//   2. send the form with fetch(form.action, { method: "POST", body: new FormData(form) }) after the safety check below, and only show the confirmation if it worked (otherwise show a "Your booking could not be sent" message)
-//   3. the backend checks everything again (same rules as section 5), checks the date isn't full, saves the booking and sends the confirmation email
+// The backend answers:
+//   201 – saved: show the confirmation
+//   409 – this email has booked this date 3 times already: show "limit reached"
+//   anything else (500), or no answer at all: show "Your booking couldn't be sent"
 // -------------------------------------------------------------------------------------
 
-form.addEventListener("submit", function (event) {
-  // Stop the browser sending the form and reloading the page – this file decides what happens instead
-  event.preventDefault();
-
-  // Pressing Enter in a field also sends the form. Before step 3 it works like Next instead.
-  if (currentStep !== 3) {
-    next(currentStep);
-    return;
-  }
-
-  // Safety check: step 1 and 2 were checked by Next, but check them again before sending.
-  // If something is missing, go back to that step and show what's wrong.
-  for (const number of [1, 2]) {
-    if (!checkStep(number)) {
-      goToStep(number, true);
-      showErrorSummary();
-      return;
-    }
-  }
-
-  // (When the backend is ready, the form is sent here with fetch – see the comment above)
-
+// The booking was saved: hide the form and show the confirmation
+function showConfirmation() {
   // "Thank you, [name]. We've sent a confirmation email to [email]." – to the booker if booking for someone else
   if (whoOther.checked) {
     document.getElementById("done-name").textContent = document.getElementById("booker-name").value.trim();
@@ -677,6 +697,57 @@ form.addEventListener("submit", function (event) {
   const title = document.getElementById("done-title");
   title.scrollIntoView();
   title.focus({ preventScroll: true });
+}
+
+// Shows one of the messages on step 3 ("limit reached" or "couldn't be sent") and moves keyboard focus to it
+function showSendProblem(message) {
+  doubleBooking.hidden = true;
+  bookingLimit.hidden = true;
+  sendFailed.hidden = true;
+  message.hidden = false;
+  message.scrollIntoView({ block: "center" });
+  message.focus({ preventScroll: true });
+}
+
+form.addEventListener("submit", function (event) {
+  // Stop the browser sending the form and reloading the page – this file decides what happens instead
+  event.preventDefault();
+
+  // Pressing Enter in a field also sends the form. Before step 3 it works like Next instead.
+  if (currentStep !== 3) {
+    next(currentStep);
+    return;
+  }
+
+  // Safety check: step 1 and 2 were checked by Next, but check them again before sending.
+  // If something is missing, go back to that step and show what's wrong.
+  for (const number of [1, 2]) {
+    if (!checkStep(number)) {
+      goToStep(number, true);
+      showErrorSummary();
+      return;
+    }
+  }
+
+  // Hide "couldn't be sent" from an earlier try
+  sendFailed.hidden = true;
+
+  // Sends the form's fields as name=value pairs (what the backend reads), e.g. lang=en&session=yoga-0213&…
+  // Switched-off fields (the booker's, when booking for yourself) aren't included
+  fetch("/api/bookings", { method: "POST", body: new URLSearchParams(new FormData(form)) })
+    .then(function (response) {
+      if (response.status === 201) {
+        showConfirmation();
+      } else if (response.status === 409) {
+        showSendProblem(bookingLimit);
+      } else {
+        showSendProblem(sendFailed);
+      }
+    })
+    .catch(function () {
+      // No answer at all (the backend isn't running, or no internet)
+      showSendProblem(sendFailed);
+    });
 });
 
 // Print or save as PDF (the browser's print window has "Save as PDF")

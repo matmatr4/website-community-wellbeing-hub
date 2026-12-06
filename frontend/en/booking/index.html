@@ -412,8 +412,14 @@
                 </dl>
               </div>
 
-              <!-- Shown if the database says this email has already booked this date (booking.js, checkDoubleBooking) -->
+              <!-- Shown if the database says this email has already booked this date 1 or 2 times (booking.js, checkDoubleBooking) -->
               <p class="booking-warning" id="double-booking" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> You have already booked this event for this date. If you send this booking, you'll have two places.</p>
+              <!-- Shown if this email has booked this date 3 times already, the most allowed: on step 3, or when the backend refuses the booking (409).
+                   The text is in a span, so the links stay in the sentence (.booking-warning is a flex box) -->
+              <p class="booking-warning" id="booking-limit" tabindex="-1" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> <span>This email has already been used to book this event for this date 3 times, which is the most we can take. If you need another place, call us on <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> or email <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>.</span></p>
+              <!-- Shown when the booking couldn't be sent: the backend answered with an error (500) or couldn't be reached.
+                   role="alert" makes screen readers read it out as soon as it appears -->
+              <p class="booking-warning" id="send-failed" role="alert" tabindex="-1" hidden><img class="icon" src="../../assets/icons/red/triangle-exclamation.svg" alt="" width="20" height="20"> <span>Your booking couldn't be sent, so nothing was booked. Please try again in a few minutes, or book by phone on <a href="tel:+48710000000">+48&nbsp;71&nbsp;000&nbsp;00&nbsp;00</a> or by email at <a href="mailto:contact@wellbeinghub.example">contact@wellbeinghub.example</a>.</span></p>
 
               <div class="booking-step__buttons">
                 <button class="btn" type="button" id="back-3">Back</button>
@@ -422,8 +428,7 @@
             </section>
           </form>
 
-          <!-- Confirmation – shown after Send booking.
-               Later the backend saves the booking, makes the booking number and sends the emails -->
+          <!-- Confirmation – shown when the backend has saved the booking (booking.js, after Send booking) -->
           <section class="booking-done card" id="booking-done" aria-labelledby="done-title" hidden>
             <h2 class="booking-done__title" id="done-title" tabindex="-1">
               <img class="icon" src="../../assets/icons/green/circle-check.svg" alt="" width="20" height="20"> Booking confirmed
