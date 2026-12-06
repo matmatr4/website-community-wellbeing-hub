@@ -3,6 +3,7 @@
 //   - the test account is made by itself when the server starts (this needs an internet connection)
 //   - after each email, the terminal shows a preview link: open it to see the email as it would arrive
 //   - the emails are written in the language the booking was made in (pl, en or uk)
+//   - each email also has a styled version (made by makeHtml from the same lines); email apps that can't show it show the plain text
 // Other files use it with: const email = require("./email");
 
 // Nodemailer: the package that sends emails
@@ -46,6 +47,8 @@ const texts = {
     event: "Event", date: "Date", time: "Time", place: "Place", bookedFor: "Booked for", reference: "Booking reference",
     cancelHow: "To cancel this booking, open this link:",
     bookAgain: "If you would like to book again:",
+    cancelButton: "Cancel my booking",
+    bookButton: "Book an event",
     questions: "If you have any questions, call us on {phone} or email {email}.",
     signature: "Community Wellbeing Hub Wrocław"
   },
@@ -59,6 +62,8 @@ const texts = {
     event: "Wydarzenie", date: "Data", time: "Godzina", place: "Miejsce", bookedFor: "Rezerwacja dla", reference: "Numer rezerwacji",
     cancelHow: "Aby odwołać tę rezerwację, otwórz ten link:",
     bookAgain: "Jeśli chcesz zarezerwować ponownie:",
+    cancelButton: "Odwołaj rezerwację",
+    bookButton: "Zarezerwuj wydarzenie",
     questions: "Jeśli masz pytania, zadzwoń pod numer {phone} lub napisz na {email}.",
     signature: "Community Wellbeing Hub Wrocław"
   },
@@ -72,6 +77,8 @@ const texts = {
     event: "Захід", date: "Дата", time: "Час", place: "Місце", bookedFor: "Бронювання для", reference: "Номер бронювання",
     cancelHow: "Щоб скасувати це бронювання, відкрийте це посилання:",
     bookAgain: "Якщо бажаєте забронювати знову:",
+    cancelButton: "Скасувати бронювання",
+    bookButton: "Забронювати захід",
     questions: "Якщо у вас є запитання, зателефонуйте нам за номером {phone} або напишіть на {email}.",
     signature: "Community Wellbeing Hub Wrocław"
   }
@@ -106,13 +113,13 @@ nodemailer.createTestAccount()
 // 4. Helpers
 // -------------------------------------------------------------------------------------
 
-// Sends one email, and shows its preview link in the terminal.
+// Sends one email (the plain text and the styled version), and shows its preview link in the terminal.
 // Gives back a promise: it fails (and the caller's catch runs) if the email couldn't be sent.
-function sendEmail(to, subject, text) {
+function sendEmail(to, subject, text, html) {
   if (transporter === null) {
     return Promise.reject(new Error("the Ethereal test inbox isn't ready"));
   }
-  return transporter.sendMail({ from: sender, to: to, subject: subject, text: text })
+  return transporter.sendMail({ from: sender, to: to, subject: subject, text: text, html: html })
     .then(function (info) {
       console.log("Email sent to " + to + ": " + nodemailer.getTestMessageUrl(info));
     });
@@ -156,6 +163,49 @@ function recipients(booking) {
   return people;
 }
 
+// Makes text safe to put into HTML: a name typed as <b>Anna</b> is shown as typed, never turned into HTML
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// The styled version of an email, made from the same lines as the plain text, in the site's colours.
+// Email apps ignore CSS files, so every style is written on its element (style="…").
+// Each line becomes a paragraph, except:
+//   - a detail line like "Event: Park yoga" shows the label in grey and the value in bold
+//   - the link line becomes a button with buttonText on it (the link is also written out under it)
+function makeHtml(lines, buttonText) {
+  let content = "";
+  for (const line of lines) {
+    if (line === "") {
+      // Empty lines are only spacing in the plain text; paragraphs already have space between them
+      continue;
+    }
+    if (line.startsWith("http")) {
+      content = content +
+        '<p><a href="' + line + '" style="display:inline-block;padding:12px 24px;background-color:#F5B700;color:#0B3C5D;font-weight:bold;text-decoration:none;border:2px solid #0B3C5D;border-radius:8px;">' + escapeHtml(buttonText) + '</a></p>' +
+        '<p style="font-size:14px;color:#4A6275;word-break:break-all;">' + line + '</p>';
+    } else if (line.includes(": ")) {
+      // Split "Event: Park yoga" at the first ": " into the label and the value
+      const label = line.slice(0, line.indexOf(": "));
+      const value = line.slice(line.indexOf(": ") + 2);
+      content = content + '<p style="margin:4px 0;"><span style="color:#4A6275;">' + escapeHtml(label) + ':</span> <strong>' + escapeHtml(value) + '</strong></p>';
+    } else {
+      content = content + '<p>' + escapeHtml(line) + '</p>';
+    }
+  }
+
+  // A white card on a pale blue background, with a dark blue bar on top
+  return '<div style="background-color:#E3F0FA;padding:24px 12px;">' +
+    '<div style="max-width:560px;margin:0 auto;background-color:#FFFFFF;border:1px solid #C9D6E2;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#0B3C5D;">' +
+    '<div style="background-color:#0B3C5D;color:#FFFFFF;padding:16px 24px;font-size:20px;font-weight:bold;border-radius:8px 8px 0 0;">Community Wellbeing Hub Wrocław</div>' +
+    '<div style="padding:8px 24px 24px;">' + content + '</div>' +
+    '</div></div>';
+}
+
 
 // -------------------------------------------------------------------------------------
 // 5. The two emails (booking is one row from the database)
@@ -184,7 +234,9 @@ async function sendBookingEmail(booking) {
     lines = lines.concat(detailLines(booking, t, session));
     lines.push("", t.cancelHow, cancelLink);
     lines = lines.concat(endLines(t));
-    sending.push(sendEmail(person.email, subject, lines.join("\n")));
+    // The same lines, styled, with a "Cancel my booking" button
+    const html = makeHtml(lines, t.cancelButton);
+    sending.push(sendEmail(person.email, subject, lines.join("\n"), html));
   }
   return Promise.all(sending);
 }
@@ -202,7 +254,9 @@ async function sendCancelledEmail(booking) {
     lines = lines.concat(detailLines(booking, t, session));
     lines.push("", t.bookAgain, bookingLink);
     lines = lines.concat(endLines(t));
-    sending.push(sendEmail(person.email, subject, lines.join("\n")));
+    // The same lines, styled, with a "Book an event" button
+    const html = makeHtml(lines, t.bookButton);
+    sending.push(sendEmail(person.email, subject, lines.join("\n"), html));
   }
   return Promise.all(sending);
 }
