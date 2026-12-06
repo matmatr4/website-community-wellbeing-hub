@@ -1,0 +1,30 @@
+# Settings for an Apache server (most shared hosting). Has no effect when the site is opened locally, e.g. with Live Server.
+
+# Every page is saved as UTF-8 (Polish and Ukrainian letters)
+AddDefaultCharset UTF-8
+
+# The app details file for phones (site.webmanifest) is sent with its proper type
+AddType application/manifest+json .webmanifest
+
+# A folder address (/en/events/) opens the index.html inside it
+DirectoryIndex index.html
+
+# Don't show a list of files when a folder has no index.html
+Options -Indexes
+
+# Page not found: the 404 page in the language of the address, or the English one at the root for any other address
+ErrorDocument 404 /404.html
+<If "%{REQUEST_URI} =~ m#^/pl/#">
+  ErrorDocument 404 /pl/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/en/#">
+  ErrorDocument 404 /en/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/uk/#">
+  ErrorDocument 404 /uk/404.html
+</If>
+
+# Once the site has a certificate: send every http:// visit to https:// (remove the # in front of the 3 lines below)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

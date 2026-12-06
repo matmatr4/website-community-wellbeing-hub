@@ -18,8 +18,12 @@
   <!-- Menu button script – "defer" runs it after the page has loaded -->
   <script src="/assets/js/menu.js" defer></script>
 
-  <!-- Browser tab icon -->
+  <!-- Browser tab icon: the SVG logo, and favicon.ico for browsers that can't show SVG icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/icons/logo/logo.svg" type="image/svg+xml">
+  <!-- Icon when the site is added to a phone's home screen (iPhone), and the app details for other phones (site.webmanifest) -->
+  <link rel="apple-touch-icon" href="/assets/icons/logo/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/header.css">

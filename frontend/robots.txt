@@ -1,0 +1,18 @@
+# Rules for search engines and other crawlers. Well-behaved crawlers follow them; spam bots ignore them, so they are not a protection.
+User-agent: *
+Allow: /
+
+# The booking form and Cancel your booking (pl, en, uk): forms, not information, so there is nothing for crawlers there
+Disallow: /pl/rezerwacja/
+Disallow: /pl/odwolaj-rezerwacje/
+Disallow: /en/booking/
+Disallow: /en/cancel-booking/
+Disallow: /uk/broniuvannia/
+Disallow: /uk/skasuvaty-broniuvannia/
+
+# Addresses of the backend (once it exists): requests, not pages, so there is nothing to list
+Disallow: /api/
+Disallow: /cancel/
+
+# The list of all pages (the address is a placeholder until the site is hosted)
+Sitemap: https://www.wellbeinghub.example/sitemap.xml

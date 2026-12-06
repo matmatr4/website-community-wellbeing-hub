@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page search engines should list, with its versions in the other languages (hreflang).
+     Built from the pages themselves; the 404 and Cancel your booking pages are left out (noindex).
+     The address https://www.wellbeinghub.example is a placeholder until the site is hosted. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/aktualnosci/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/aktualnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/novyny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/deklaracja-dostepnosci/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/deklaracja-dostepnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zaiava-pro-dostupnist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/jak-odwolac-rezerwacje/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/jak-odwolac-rezerwacje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/cancel/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/yak-skasuvaty-broniuvannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/kontakt/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/kontakty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/najczestsze-pytania/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/najczestsze-pytania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/chasti-zapytannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/o-nas/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/pro-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/pilna-pomoc/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/pilna-pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/emergency/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/ekstrena-dopomoha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/polityka-prywatnosci/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/polityka-konfidentsiinosti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/uslugi/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/art/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/art/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/art/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/parents/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/parents/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/parents/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/parents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/stress/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/stress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/stress/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/stress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/toddlers/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/walk/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/walk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/walk/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/walk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/pl/wydarzenia/yoga/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/pro-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/accessibility/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/deklaracja-dostepnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zaiava-pro-dostupnist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/cancel/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/jak-odwolac-rezerwacje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/cancel/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/yak-skasuvaty-broniuvannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/kontakty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/emergency/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/pilna-pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/emergency/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/ekstrena-dopomoha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/najczestsze-pytania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/chasti-zapytannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/news/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/aktualnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/novyny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/polityka-konfidentsiinosti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/art/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/art/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/art/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/parents/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/parents/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/parents/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/parents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/stress/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/stress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/stress/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/stress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/toddlers/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/walk/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/walk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/walk/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/walk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/en/events/yoga/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/chasti-zapytannia/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/najczestsze-pytania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/chasti-zapytannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/ekstrena-dopomoha/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/pilna-pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/emergency/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/ekstrena-dopomoha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/kontakty/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/kontakty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/novyny/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/aktualnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/novyny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/polityka-konfidentsiinosti/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/polityka-prywatnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/polityka-konfidentsiinosti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/posluhy/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/uslugi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/posluhy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/pro-nas/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/pro-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/yak-skasuvaty-broniuvannia/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/jak-odwolac-rezerwacje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/cancel/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/yak-skasuvaty-broniuvannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zaiava-pro-dostupnist/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/deklaracja-dostepnosci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/accessibility/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zaiava-pro-dostupnist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/art/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/art/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/art/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/parents/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/parents/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/parents/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/parents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/stress/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/stress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/stress/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/stress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/toddlers/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/toddlers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/walk/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/walk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/walk/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/walk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+  <url>
+    <loc>https://www.wellbeinghub.example/uk/zakhody/yoga/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.wellbeinghub.example/pl/wydarzenia/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellbeinghub.example/en/events/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.wellbeinghub.example/uk/zakhody/yoga/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellbeinghub.example/"/>
+  </url>
+</urlset>

@@ -1,0 +1,40 @@
+# Community Wellbeing Hub Wrocław
+
+> Local wellbeing events (most of them free), groups and support services in Wrocław, Poland, for residents of all ages, including older people and Ukrainian refugees. The site is in Polish, English and Ukrainian.
+
+People can browse events by date, book a place for themselves or for someone else (for example a parent without an email address) through the booking form, and find local support services. This is not an emergency service: in an emergency, call 112.
+
+Every page exists in three languages with the same content: Polish under /pl/, English under /en/, Ukrainian under /uk/. The links below are the English versions.
+
+The address https://www.wellbeinghub.example is a placeholder until the site is hosted.
+
+## Main pages
+
+- [Home](https://www.wellbeinghub.example/en/): Start page: quick links for what people need today (events, booking, services, emergency help) and how booking works.
+- [Events](https://www.wellbeinghub.example/en/events/): Calendar of events in February with a search and filters for category, cost and equipment; each event links to its details page.
+- [Services](https://www.wellbeinghub.example/en/services/): Events and local support services (crisis line, information point for migrants, senior centre, helplines) with their details.
+- [News](https://www.wellbeinghub.example/en/news/): News and stories from the hub, which can be sorted and filtered by type and category.
+- [Emergency help](https://www.wellbeinghub.example/en/emergency/): What to do in an emergency (call 112), crisis helplines and non-urgent medical help in Wrocław. This site is not an emergency service.
+- [About](https://www.wellbeinghub.example/en/about/): What the hub offers, where to find it, opening hours and its mission.
+- [Contact](https://www.wellbeinghub.example/en/contact/): Address, phone, email, opening hours and a contact form.
+- [FAQ](https://www.wellbeinghub.example/en/faq/): Answers about booking, cancelling, costs, personal details and what happens at events.
+- [How to cancel](https://www.wellbeinghub.example/en/cancel/): How to cancel a booking: with the link in the confirmation email, by phone or by email.
+
+## Events
+
+- [Art therapy workshop](https://www.wellbeinghub.example/en/events/art/): Express how you feel through painting and drawing. No artistic skills needed.
+- [Single parents' support group](https://www.wellbeinghub.example/en/events/parents/): Meet other single parents, share what works and get support from a family worker. Free childcare in the next room.
+- [Coping with stress (online)](https://www.wellbeinghub.example/en/events/stress/): A practical online session with tips you can use straight away. Camera can stay off.
+- [Parent and toddler morning](https://www.wellbeinghub.example/en/events/toddlers/): Play, songs and a cup of tea for parents and children under 4. Toys are provided.
+- [Walking group](https://www.wellbeinghub.example/en/events/walk/): An easy one-hour walk along the river with time to chat. Everyone sets their own pace.
+- [Park yoga](https://www.wellbeinghub.example/en/events/yoga/): Gentle yoga in the open air for all levels. Bring a mat and warm layers.
+
+## Other languages
+
+- [Polski](https://www.wellbeinghub.example/pl/): Strona główna po polsku
+- [Українська](https://www.wellbeinghub.example/uk/): Головна сторінка українською
+
+## Optional
+
+- [Privacy policy](https://www.wellbeinghub.example/en/privacy/): What personal details the site collects (bookings, event emails, messages), how long they are kept and your rights.
+- [Accessibility statement](https://www.wellbeinghub.example/en/accessibility/): The site is built to meet WCAG 2.2 AA; lists the known limitations and how to report a problem.
