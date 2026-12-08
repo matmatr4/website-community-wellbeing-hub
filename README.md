@@ -36,6 +36,21 @@ website-community-wellbeing-hub/
    - cancelling (`DELETE /api/bookings/:token`) marks the booking as cancelled in the database (`cancelled_at`); it no longer counts and its link stops working
    - a cancellation email is sent after that, in the same way; if cancelling itself fails, the page says so and offers "Try again"
 
+## What the terminal shows
+
+| Message | When |
+|---|---|
+| `Database ready: …/bookings.db` | the server starts |
+| `Server running: http://localhost:3000` | the server starts |
+| `Email ready: Ethereal test inbox …` / `Email not ready: …` | the test inbox was (or wasn't) created |
+| `Booking saved: WH-… for <session>` | a booking was saved |
+| `Double booking: <email> already has 1 booking(s) for <session>` | saved, but the email had booked this date before |
+| `Booking refused: <email> already has 3 bookings for <session>` | the 4th booking was refused (409) |
+| `Email sent to <email>: https://ethereal.email/message/…` | an email was sent; open the link to read it |
+| `Booking cancelled: WH-…` | a booking was cancelled |
+| `Booking email not sent: …` / `Cancellation email not sent: …` | the email failed (the booking or cancellation itself still worked) |
+| `Booking not saved` / `Booking check failed` / `Booking not loaded` / `Booking not cancelled: …` | a server error (500) |
+
 ## Emails: Ethereal (test inbox)
 
 The emails are sent to [Ethereal](https://ethereal.email), a fake inbox made for testing: nothing reaches a real person, and no email account is needed. The server creates a test account by itself when it starts, so it needs an internet connection.

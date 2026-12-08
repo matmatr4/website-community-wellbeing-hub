@@ -38,8 +38,8 @@ const contactEmail = "contact@wellbeinghub.example";
 
 const texts = {
   en: {
-    bookedSubject: "Booking confirmed: {event}, {date}",
-    cancelledSubject: "Booking cancelled: {event}, {date}",
+    bookedSubject: "Booking confirmed: {date}",
+    cancelledSubject: "Booking cancelled: {date}",
     hello: "Hello {name},",
     booked: "Your booking is confirmed.",
     bookedForYou: "{booker} has booked this place for you.",
@@ -53,8 +53,8 @@ const texts = {
     signature: "Community Wellbeing Hub Wrocław"
   },
   pl: {
-    bookedSubject: "Rezerwacja potwierdzona: {event}, {date}",
-    cancelledSubject: "Rezerwacja odwołana: {event}, {date}",
+    bookedSubject: "Rezerwacja potwierdzona: {date}",
+    cancelledSubject: "Rezerwacja odwołana: {date}",
     hello: "Dzień dobry, {name},",
     booked: "Twoja rezerwacja jest potwierdzona.",
     bookedForYou: "{booker} zarezerwował(a) dla Ciebie to miejsce.",
@@ -68,8 +68,8 @@ const texts = {
     signature: "Community Wellbeing Hub Wrocław"
   },
   uk: {
-    bookedSubject: "Бронювання підтверджено: {event}, {date}",
-    cancelledSubject: "Бронювання скасовано: {event}, {date}",
+    bookedSubject: "Бронювання підтверджено: {date}",
+    cancelledSubject: "Бронювання скасовано: {date}",
     hello: "Вітаємо, {name}!",
     booked: "Ваше бронювання підтверджено.",
     bookedForYou: "{booker} забронював(-ла) для вас це місце.",
@@ -218,7 +218,8 @@ async function sendBookingEmail(booking) {
   const t = texts[booking.lang];
   const session = events[booking.session][booking.lang];
   const cancelLink = siteAddress + "/" + booking.lang + "/" + cancelPage[booking.lang] + "/?token=" + booking.token;
-  const subject = t.bookedSubject.replace("{event}", session.event).replace("{date}", session.date);
+  // The subject only has the date: the event's name could show what kind of event it is on a lock screen or in a shared inbox
+  const subject = t.bookedSubject.replace("{date}", session.date);
 
   // One email per person; Promise.all waits for all of them, and fails if any of them fails
   const sending = [];
@@ -246,7 +247,8 @@ async function sendCancelledEmail(booking) {
   const t = texts[booking.lang];
   const session = events[booking.session][booking.lang];
   const bookingLink = siteAddress + "/" + booking.lang + "/" + bookingPage[booking.lang] + "/";
-  const subject = t.cancelledSubject.replace("{event}", session.event).replace("{date}", session.date);
+  // Only the date in the subject, the same as in the booking email
+  const subject = t.cancelledSubject.replace("{date}", session.date);
 
   const sending = [];
   for (const person of recipients(booking)) {
